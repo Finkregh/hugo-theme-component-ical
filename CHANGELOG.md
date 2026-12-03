@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.12.1](https://github.com/finkregh/hugo-theme-component-ical/compare/7ba0ddc61e40f12bded03779e80b81eb31a47ac1..v0.12.1) - 2026-12-03
+#### Bug Fixes
+- (**ci**) use namespace import for ESM-only js-yaml v5 - ([63ac809](https://github.com/finkregh/hugo-theme-component-ical/commit/63ac809e7a073594ccee89b522b2effe8982d87b)) - Oluf Lorenzen
+- (**deps**) update dependency stylelint-config-standard to v41 - ([0ffe712](https://github.com/finkregh/hugo-theme-component-ical/commit/0ffe712b06f5114de233ca61ac4f4a3170292eab)) - renovate[bot]
+- (**deps**) update dependency stylelint to v18 - ([5bb8ad1](https://github.com/finkregh/hugo-theme-component-ical/commit/5bb8ad1a74d3e5fcd1ae64ab8b91729ba7308cf3)) - renovate[bot]
+#### Miscellaneous Chores
+- (**deps**) update fullcalendar to v7.1.5 - ([1f20547](https://github.com/finkregh/hugo-theme-component-ical/commit/1f20547f61de9b872b8da29e3a20c09609d7c8ce)) - renovate[bot]
+- (**deps**) update dependency temporal-polyfill to v1.0.9 - ([8fa9ba3](https://github.com/finkregh/hugo-theme-component-ical/commit/8fa9ba3f20a04b9284e900fd6e3bce41ae9b950b)) - renovate[bot]
+- (**deps**) update astral-sh/setup-uv action to v10.4.2 - ([c9dfa5e](https://github.com/finkregh/hugo-theme-component-ical/commit/c9dfa5e17415fbadb8130f54f9db2975dd43da7c)) - renovate[bot]
+- (**deps**) update dependency python to 3.15 - ([c8d64ca](https://github.com/finkregh/hugo-theme-component-ical/commit/c8d64ca6b25cbbd049856cc0eca118ad32e300d5)) - renovate[bot]
+- (**deps**) update softprops/action-gh-release action to v3.0.5 - ([2d90d03](https://github.com/finkregh/hugo-theme-component-ical/commit/2d90d03b74698835a53a9ab808565cbfe75ac29f)) - renovate[bot]
+- (**deps**) update astral-sh/setup-uv action to v10.4.0 - ([d0fdfd5](https://github.com/finkregh/hugo-theme-component-ical/commit/d0fdfd555a14293e42dcaeceec977dbc7df678d5)) - renovate[bot]
+- (**deps**) update softprops/action-gh-release action to v3.0.4 - ([b9842af](https://github.com/finkregh/hugo-theme-component-ical/commit/b9842afdfdaf9fa319366ca9a9e418d72134bace)) - renovate[bot]
+- (**deps**) update astral-sh/setup-uv action to v10.3.3 - ([ba4afab](https://github.com/finkregh/hugo-theme-component-ical/commit/ba4afab9332423e551d8524a48409d96e4b43562)) - renovate[bot]
+- (**deps**) update dependency temporal-polyfill to v1.0.6 - ([7ba0ddc](https://github.com/finkregh/hugo-theme-component-ical/commit/7ba0ddc61e40f12bded03779e80b81eb31a47ac1)) - renovate[bot]
+
+- - -
+
 ## [v0.12.0](https://github.com/finkregh/hugo-theme-component-ical/compare/5ecd2035b32adf38bdf5b02641a373d2f1a62bdc..v0.12.0) - 2026-09-08
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) switch to fullcalendar forma theme by default - ([652691f](https://github.com/finkregh/hugo-theme-component-ical/commit/652691f22b72a8d7e33bbc7870c63b1eda36d186)) - Oluf Lorenzen
