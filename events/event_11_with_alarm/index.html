@@ -15,11 +15,11 @@
   
   
 
-<script type="module" src="https://finkregh.github.io/hugo-theme-component-ical/js/vendor/finkregh/ical/minified.875cb0d4f993201a34f6e46cb98c51951445a75fbd3a15e6b3d30d2ae1c76b1ae4dda05b47dad3a2652cb7e4470bcb482f092e4fa01a2be6a1935c3784f70f0d.js"  defer></script>
+<script type="module" src="https://finkregh.github.io/hugo-theme-component-ical/js/vendor/finkregh/ical/minified.8258f4120ccc3caadab4222e0211a9ae673c5a78618cf657f6abeff23502a9543aacdc18f0fe7a588d8ab99a9518477548f4dfc0b7e6dfc870512e94a399b989.js"  defer></script>
 
 
   
-  <link rel="stylesheet" href="/hugo-theme-component-ical/css/calendar.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/base.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/icons.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/buttons.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/forms.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/accessibility.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/responsive.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/components/calendar-single.css"><link rel="stylesheet" href="/hugo-theme-component-ical/css/components/calendar-list.css">
+  <link rel="stylesheet" href="/hugo-theme-component-ical/vendor/fullcalendar/skeleton.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/vendor/fullcalendar/themes/forma/theme.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/vendor/fullcalendar/themes/forma/palettes/blue.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/calendar.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/base.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/icons.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/buttons.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/forms.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/accessibility.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/shared/responsive.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/components/calendar-single.css" /><link rel="stylesheet" href="/hugo-theme-component-ical/css/components/calendar-list.css" />
 
   <title>
     Meeting with Alarm Reminders | Demo of hugo-theme-component-ical
@@ -424,7 +424,7 @@
       Debug dump of <code>.Page</code> (page object in the template context):
       <pre>{
   &#34;Date&#34;: &#34;0001-01-01T00:00:00Z&#34;,
-  &#34;Lastmod&#34;: &#34;2026-09-03T08:30:05Z&#34;,
+  &#34;Lastmod&#34;: &#34;2026-12-03T21:26:10&#43;01:00&#34;,
   &#34;PublishDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;ExpiryDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;BundleType&#34;: &#34;&#34;,
@@ -435,7 +435,6 @@
   &#34;Kind&#34;: &#34;page&#34;,
   &#34;Layout&#34;: &#34;&#34;,
   &#34;LinkTitle&#34;: &#34;Meeting with Alarm Reminders&#34;,
-  &#34;IsNode&#34;: false,
   &#34;IsBranch&#34;: false,
   &#34;IsPage&#34;: true,
   &#34;Path&#34;: &#34;/events/event_11_with_alarm&#34;,
@@ -449,7 +448,84 @@
     &#34;Disable&#34;: false
   },
   &#34;Type&#34;: &#34;events&#34;,
-  &#34;Weight&#34;: 0
+  &#34;Weight&#34;: 0,
+  &#34;ResourceType&#34;: &#34;page&#34;,
+  &#34;MediaType&#34;: {
+    &#34;mainType&#34;: &#34;application&#34;,
+    &#34;subType&#34;: &#34;octet-stream&#34;,
+    &#34;delimiter&#34;: &#34;.&#34;,
+    &#34;type&#34;: &#34;application/octet-stream&#34;,
+    &#34;string&#34;: &#34;application/octet-stream&#34;,
+    &#34;suffixes&#34;: [
+      &#34;&#34;
+    ]
+  },
+  &#34;Permalink&#34;: &#34;https://finkregh.github.io/hugo-theme-component-ical/events/event_11_with_alarm/&#34;,
+  &#34;RelPermalink&#34;: &#34;/hugo-theme-component-ical/events/event_11_with_alarm/&#34;,
+  &#34;Name&#34;: &#34;Meeting with Alarm Reminders&#34;,
+  &#34;Title&#34;: &#34;Meeting with Alarm Reminders&#34;,
+  &#34;Params&#34;: {
+    &#34;alarms&#34;: [
+      {
+        &#34;action&#34;: &#34;DISPLAY&#34;,
+        &#34;description&#34;: {
+          &#34;lang&#34;: &#34;en&#34;,
+          &#34;text&#34;: &#34;Meeting starts in 15 minutes&#34;
+        },
+        &#34;trigger&#34;: {
+          &#34;duration&#34;: &#34;-PT15M&#34;
+        }
+      },
+      {
+        &#34;action&#34;: &#34;EMAIL&#34;,
+        &#34;attendee&#34;: [
+          {
+            &#34;commonName&#34;: &#34;John Doe&#34;,
+            &#34;email&#34;: &#34;john.doe@example.com&#34;
+          },
+          {
+            &#34;commonName&#34;: &#34;Jane Smith&#34;,
+            &#34;email&#34;: &#34;jane.smith@example.com&#34;
+          }
+        ],
+        &#34;description&#34;: {
+          &#34;lang&#34;: &#34;en&#34;,
+          &#34;text&#34;: &#34;Don&#39;t forget about the meeting in 1 hour&#34;
+        },
+        &#34;summary&#34;: {
+          &#34;lang&#34;: &#34;en&#34;,
+          &#34;text&#34;: &#34;Meeting Reminder&#34;
+        },
+        &#34;trigger&#34;: {
+          &#34;duration&#34;: &#34;-PT1H&#34;
+        }
+      },
+      {
+        &#34;action&#34;: &#34;AUDIO&#34;,
+        &#34;attach&#34;: {
+          &#34;mediaType&#34;: &#34;audio/aiff&#34;,
+          &#34;uri&#34;: &#34;file:///System/Library/Sounds/Glass.aiff&#34;
+        },
+        &#34;trigger&#34;: {
+          &#34;duration&#34;: &#34;-PT5M&#34;
+        }
+      }
+    ],
+    &#34;draft&#34;: false,
+    &#34;enddate&#34;: &#34;2025-01-15T15:30:00&#34;,
+    &#34;iscjklanguage&#34;: false,
+    &#34;lastmod&#34;: &#34;2026-12-03T21:26:10&#43;01:00&#34;,
+    &#34;location&#34;: &#34;Conference Room A&#34;,
+    &#34;orga&#34;: &#34;John Doe&#34;,
+    &#34;orgaemail&#34;: &#34;john.doe@example.com&#34;,
+    &#34;outputs&#34;: [
+      &#34;html&#34;,
+      &#34;Calendar&#34;,
+      &#34;CalendarWithAlarms&#34;
+    ],
+    &#34;startdate&#34;: &#34;2025-01-15T14:00:00&#34;,
+    &#34;title&#34;: &#34;Meeting with Alarm Reminders&#34;
+  }
 }</pre>
 
       Debug dump of <code>.Params</code> (map defined in the current Page&rsquo;s front matter):
@@ -503,7 +579,7 @@
   &#34;draft&#34;: false,
   &#34;enddate&#34;: &#34;2025-01-15T15:30:00&#34;,
   &#34;iscjklanguage&#34;: false,
-  &#34;lastmod&#34;: &#34;2026-09-03T08:30:05Z&#34;,
+  &#34;lastmod&#34;: &#34;2026-12-03T21:26:10&#43;01:00&#34;,
   &#34;location&#34;: &#34;Conference Room A&#34;,
   &#34;orga&#34;: &#34;John Doe&#34;,
   &#34;orgaemail&#34;: &#34;john.doe@example.com&#34;,
