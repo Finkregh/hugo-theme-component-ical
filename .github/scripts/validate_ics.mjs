@@ -21,7 +21,7 @@ import fs from "fs";
 import path from "path";
 import ical from "node-ical";
 import matter from "gray-matter";
-import yaml from "js-yaml";
+import * as yaml from "js-yaml";
 import chalk from "chalk";
 import log from "loglevel";
 import prefix from "loglevel-plugin-prefix";
