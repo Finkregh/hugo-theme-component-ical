@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.12.2](https://github.com/finkregh/hugo-theme-component-ical/compare/41272af99c040d13f5812b7cb1b99a546c6b7783..v0.12.2) - 2026-12-17
+#### Miscellaneous Chores
+- (**deps**) update fullcalendar to v7.2.0 - ([e081c0f](https://github.com/finkregh/hugo-theme-component-ical/commit/e081c0fe6cde50c8ec08eb4a8e78ab8e6d752328)) - renovate[bot]
+- (**deps**) update softprops/action-gh-release action to v3.0.6 - ([41272af](https://github.com/finkregh/hugo-theme-component-ical/commit/41272af99c040d13f5812b7cb1b99a546c6b7783)) - renovate[bot]
+
+- - -
+
 ## [v0.12.1](https://github.com/finkregh/hugo-theme-component-ical/compare/7ba0ddc61e40f12bded03779e80b81eb31a47ac1..v0.12.1) - 2026-12-03
 #### Bug Fixes
 - (**ci**) use namespace import for ESM-only js-yaml v5 - ([63ac809](https://github.com/finkregh/hugo-theme-component-ical/commit/63ac809e7a073594ccee89b522b2effe8982d87b)) - Oluf Lorenzen
