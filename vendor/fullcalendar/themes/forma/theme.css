@@ -92,6 +92,10 @@
   left: 50%
 }
 
+.fc-forma-NPw {
+  order: 1
+}
+
 .fc-forma-aAW {
   margin: -6px
 }
@@ -176,16 +180,8 @@
   margin-left: -4px
 }
 
-.fc-forma-I48 {
-  display: block
-}
-
 .fc-forma-dl1 {
   display: flex
-}
-
-.fc-forma-i3N {
-  display: grid
 }
 
 .fc-forma-pps {
@@ -320,10 +316,6 @@
   flex-direction: row
 }
 
-.fc-forma-dNl {
-  flex-wrap: wrap
-}
-
 .fc-forma-XpK {
   align-items: center
 }
@@ -334,10 +326,6 @@
 
 .fc-forma-EF4 {
   align-items: flex-start
-}
-
-.fc-forma-N2M {
-  justify-content: space-between
 }
 
 .fc-forma-E9P {
@@ -695,10 +683,6 @@
   white-space: nowrap
 }
 
-.fc-forma-jm6 {
-  white-space: pre
-}
-
 .fc-forma-b7K {
   color: var(--fc-forma-foreground)
 }
@@ -751,11 +735,6 @@
   --fc-forma-ring-color: var(--fc-forma-background)
 }
 
-.fc-forma-2R2 {
-  outline-style: solid;
-  outline-width: 1px
-}
-
 .fc-forma-0Bj {
   outline-style: solid;
   outline-width: 2px
@@ -779,11 +758,6 @@
 
 .fc-forma-mr2 {
   background: linear-gradient(var(--fc-forma-strong), var(--fc-forma-strong))var(--fc-forma-background)
-}
-
-.fc-forma-iCr:not(:last-child) {
-  border-bottom-style: var(--fc-forma-border-style);
-  border-bottom-width: 1px
 }
 
 @media not print {

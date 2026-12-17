@@ -1,595 +1,498 @@
 (() => {
-  // node_modules/preact/dist/preact.module.js
+  // node_modules/preact/dist/preact.mjs
   var n;
-  var l;
-  var u;
   var t;
-  var i;
   var r;
+  var i;
+  var f;
+  var u;
   var o;
   var e;
-  var f;
+  var l;
   var c;
   var a;
   var s;
-  var h;
-  var p;
-  var v;
-  var y;
-  var d = {};
-  var w = [];
-  var _ = /acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i;
-  var g = Array.isArray;
-  function m(n2, l81) {
-    for (var u4 in l81) n2[u4] = l81[u4];
-    return n2;
+  var h = /* @__PURE__ */ Symbol.for("pv");
+  var p = {};
+  var y = [];
+  var v = /^m(i|n|o|s|text|space)$/;
+  var w = Array.isArray;
+  var d = y.slice;
+  var _ = Object.assign;
+  function g(n2) {
+    n2 && n2.parentNode && n2.remove();
   }
-  function b(n2) {
-    n2 && n2.parentNode && n2.parentNode.removeChild(n2);
+  function k(n2, t3, r3) {
+    var i2, f4, u3, o3 = {}, e3 = arguments.length;
+    for (u3 in t3) "key" == u3 ? i2 = t3[u3] : "ref" == u3 && "function" != typeof n2 ? f4 = t3[u3] : o3[u3] = t3[u3];
+    return e3 > 2 && (o3.children = e3 > 3 ? d.call(arguments, 2) : r3), m(n2, o3, i2, f4, null);
   }
-  function k(l81, u4, t3) {
-    var i3, r3, o2, e3 = {};
-    for (o2 in u4) "key" == o2 ? i3 = u4[o2] : "ref" == o2 ? r3 = u4[o2] : e3[o2] = u4[o2];
-    if (arguments.length > 2 && (e3.children = arguments.length > 3 ? n.call(arguments, 2) : t3), "function" == typeof l81 && null != l81.defaultProps) for (o2 in l81.defaultProps) void 0 === e3[o2] && (e3[o2] = l81.defaultProps[o2]);
-    return x(l81, e3, i3, r3, null);
-  }
-  function x(n2, t3, i3, r3, o2) {
-    var e3 = { type: n2, props: t3, key: i3, ref: r3, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: null == o2 ? ++u : o2, __i: -1, __u: 0 };
-    return null == o2 && null != l.vnode && l.vnode(e3), e3;
+  function m(r3, i2, f4, u3, o3) {
+    var e3 = { type: r3, props: i2, key: f4, ref: u3, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: h, __v: o3 || ++t, __i: -1, __u: 0 };
+    return !o3 && n.vnode && n.vnode(e3), e3;
   }
   function M() {
     return { current: null };
   }
-  function S(n2) {
+  function $(n2) {
     return n2.children;
   }
-  function C(n2, l81) {
-    this.props = n2, this.context = l81;
+  function x(n2, t3) {
+    this.props = n2, this.context = t3, this.__g = 0;
   }
-  function $(n2, l81) {
-    if (null == l81) return n2.__ ? $(n2.__, n2.__i + 1) : null;
-    for (var u4; l81 < n2.__k.length; l81++) if (null != (u4 = n2.__k[l81]) && null != u4.__e) return u4.__e;
-    return "function" == typeof n2.type ? $(n2) : null;
-  }
-  function I(n2) {
-    if (n2.__P && n2.__d) {
-      var u4 = n2.__v, t3 = u4.__e, i3 = [], r3 = [], o2 = m({}, u4);
-      o2.__v = u4.__v + 1, l.vnode && l.vnode(o2), q(n2.__P, o2, u4, n2.__n, n2.__P.namespaceURI, 32 & u4.__u ? [t3] : null, i3, null == t3 ? $(u4) : t3, !!(32 & u4.__u), r3), o2.__v = u4.__v, o2.__.__k[o2.__i] = o2, D(i3, o2, r3), u4.__e = u4.__ = null, o2.__e != t3 && P(o2);
+  function S(n2, t3) {
+    if (null != t3) {
+      for (var r3; t3 < n2.__k.length; t3++) if ((r3 = n2.__k[t3]) && r3.__e) return r3.__e;
+      if ("function" != typeof n2.type || n2.props.__P) return null;
     }
+    return n2.__ && S(n2.__, n2.__i + 1);
   }
-  function P(n2) {
-    if (null != (n2 = n2.__) && null != n2.__c) return n2.__e = n2.__c.base = null, n2.__k.some(function(l81) {
-      if (null != l81 && null != l81.__e) return n2.__e = n2.__c.base = l81.__e;
-    }), P(n2);
+  function C(t3) {
+    (8 & t3.__g || (t3.__g |= 8, i.push(t3), u++)) && f == n.debounceRendering || ((f = n.debounceRendering) || queueMicrotask)(j);
   }
-  function A(n2) {
-    (!n2.__d && (n2.__d = true) && i.push(n2) && !H.__r++ || r != l.debounceRendering) && ((r = l.debounceRendering) || o)(H);
-  }
-  function H() {
+  function j() {
     try {
-      for (var n2, l81 = 1; i.length; ) i.length > l81 && i.sort(e), n2 = i.shift(), l81 = i.length, I(n2);
+      for (var t3, r3, e3, l23, c3, a4, s3, p3 = 1; i.length; ) if (n.__k && n.__k(), i.length > p3 && i.sort(o), t3 = i.shift(), p3 = i.length, t3 && 8 & t3.__g && (c3 = t3.__P) && (l23 = (r3 = t3.__v).__e, a4 = [], s3 = [], (e3 = _({ constructor: h }, r3)).__v = r3.__v + 1, n.vnode && n.vnode(e3), N(c3, e3, r3, t3.__n, c3.namespaceURI, 32 & r3.__u ? [l23] : null, a4, l23 || S(r3), 32 & r3.__u, s3), e3.__v = r3.__v, e3.__.__k[e3.__i] = e3, B(a4, e3, s3), r3.__ = r3.__e = null, e3.__e != l23)) for (; (e3 = e3.__) && e3.__c && !e3.props.__P; ) e3.__e = null, e3.__k.some(function(n2) {
+        return n2 && (e3.__e = n2.__e);
+      });
     } finally {
-      i.length = H.__r = 0;
+      (u = i.length) && (f || queueMicrotask)(j);
     }
   }
-  function L(n2, l81, u4, t3, i3, r3, o2, e3, f4, c3, a3) {
-    var s2, h3, p3, v3, y3, _3, g4 = t3 && t3.__k || w, m3 = l81.length;
-    for (f4 = T(u4, l81, g4, f4, m3), s2 = 0; s2 < m3; s2++) null != (p3 = u4.__k[s2]) && (h3 = -1 != p3.__i && g4[p3.__i] || d, p3.__i = s2, _3 = q(n2, p3, h3, i3, r3, o2, e3, f4, c3, a3), v3 = p3.__e, p3.ref && h3.ref != p3.ref && (h3.ref && J(h3.ref, null, p3), a3.push(p3.ref, p3.__c || v3, p3)), null == y3 && null != v3 && (y3 = v3), 4 & p3.__u ? (f4 = j(p3, f4, n2), h3.__e && (h3.__e = null)) : "function" == typeof p3.type && void 0 !== _3 ? f4 = _3 : v3 && (f4 = v3.nextSibling), p3.__u &= -7);
-    return u4.__e = y3, f4;
+  function L(n2, t3, r3, i2, f4, u3, o3, e3, l23, c3, a4) {
+    var s3, h3, v3, d3, _3, g3, k3, b2 = i2.__k || y;
+    for (w(t3) || (t3 = [t3]), l23 = H(r3, t3, b2, l23, g3 = t3.length), s3 = 0; s3 < g3; s3++) null != (v3 = r3.__k[s3]) && (h3 = ~v3.__i && b2[v3.__i] || p, v3.__i = s3, k3 = N(n2, v3, h3, f4, u3, o3, e3, l23, c3, a4), d3 = v3.__e, (h3.ref != v3.ref || 8 & h3.__u) && (h3.ref && E(h3.ref, null, v3, h3), v3.ref && a4.push(v3.ref, v3.__c || d3, v3)), _3 = _3 || d3, !(4 & v3.__u) || v3.__v && l23 && l23 == h3.__e && "function" == typeof v3.type ? "function" == typeof v3.type && void 0 !== k3 ? l23 = k3 : d3 && (l23 = d3.nextSibling) : l23 = I(v3, l23, n2, !h3.__v), h3.__ && (h3.__ = h3.__e = null), v3.__u &= -21);
+    return r3.__e = _3, l23;
   }
-  function T(n2, l81, u4, t3, i3) {
-    var r3, o2, e3, f4, c3, a3 = u4.length, s2 = a3, h3 = 0;
-    for (n2.__k = new Array(i3), r3 = 0; r3 < i3; r3++) null != (o2 = l81[r3]) && "boolean" != typeof o2 && "function" != typeof o2 ? ("string" == typeof o2 || "number" == typeof o2 || "bigint" == typeof o2 || o2.constructor == String ? o2 = n2.__k[r3] = x(null, o2, null, null, null) : g(o2) ? o2 = n2.__k[r3] = x(S, { children: o2 }, null, null, null) : void 0 === o2.constructor && o2.__b > 0 ? o2 = n2.__k[r3] = x(o2.type, o2.props, o2.key, o2.ref ? o2.ref : null, o2.__v) : n2.__k[r3] = o2, f4 = r3 + h3, o2.__ = n2, o2.__b = n2.__b + 1, e3 = null, -1 != (c3 = o2.__i = O(o2, u4, f4, s2)) && (s2--, (e3 = u4[c3]) && (e3.__u |= 2)), null == e3 || null == e3.__v ? (-1 == c3 && (i3 > a3 ? h3-- : i3 < a3 && h3++), "function" != typeof o2.type && (o2.__u |= 4)) : c3 != f4 && (c3 == f4 - 1 ? h3-- : c3 == f4 + 1 ? h3++ : (c3 > f4 ? h3-- : h3++, o2.__u |= 4))) : n2.__k[r3] = null;
-    if (s2) for (r3 = 0; r3 < a3; r3++) null != (e3 = u4[r3]) && 0 == (2 & e3.__u) && (e3.__e == t3 && (t3 = $(e3)), K(e3, e3));
+  function H(n2, t3, r3, i2, f4) {
+    var u3, o3, e3, l23, c3, a4, s3, p3, y3, v3 = r3.length, d3 = v3, _3 = 0, g3 = 0, k3 = n2.__k = Array(f4);
+    for (u3 = 0; u3 < f4; u3++) null != (o3 = t3[u3]) && "boolean" != typeof o3 && "function" != typeof o3 ? ("object" != typeof o3 || o3.constructor === String ? o3 = k3[u3] = m(null, o3) : w(o3) ? o3 = k3[u3] = m($, { children: o3 }) : o3.constructor === h && o3.__b ? o3 = k3[u3] = m(o3.type, o3.props, o3.key, o3.ref, o3.__v) : k3[u3] = o3, l23 = u3 + _3, o3.__ = n2, o3.__b = n2.__b + 1, e3 = null, ~(c3 = o3.__i = A(o3, r3, l23, d3)) && (d3--, (e3 = r3[c3]) && (e3.__u |= 2)), e3 && e3.__v ? (o3.__u |= 16, c3 == l23 - 1 ? _3-- : c3 == l23 + 1 ? _3++ : c3 != l23 && (c3 > l23 ? _3-- : _3++, g3 = 1)) : (~c3 || (f4 > v3 ? _3-- : f4 < v3 && _3++), "function" != typeof o3.type && (o3.__u |= 4))) : k3[u3] = null;
+    if (g3) {
+      for (a4 = [], s3 = [], u3 = 0; u3 < f4; u3++) if ((o3 = k3[u3]) && 16 & o3.__u) {
+        for (_3 = 0, p3 = a4.length; _3 < p3; ) a4[y3 = _3 + p3 >> 1] < o3.__i ? _3 = y3 + 1 : p3 = y3;
+        a4[_3] = o3.__i, s3[u3] = _3 + 1;
+      }
+      for (_3 = a4.length; u3--; ) s3[u3] && (s3[u3] == _3 ? _3-- : k3[u3].__u |= 4);
+    }
+    if (d3) for (u3 = 0; u3 < v3; u3++) !(e3 = r3[u3]) || 2 & e3.__u || (e3.__e == i2 && (i2 = S(e3)), F(e3, e3));
+    return i2;
+  }
+  function I(n2, t3, r3, i2) {
+    var f4, u3, o3, e3, l23;
+    if ("function" == typeof n2.type) {
+      if (n2.props.__P) return t3;
+      if (f4 = n2.__k) for (u3 = 0; u3 < f4.length; u3++) (o3 = f4[u3]) && (o3.__ = n2, t3 = I(o3, t3, r3, false));
+      return t3;
+    }
+    for (t3 && !t3.parentNode && (t3 = S(n2)) && !t3.parentNode && (t3 = null), e3 = n2.__e, l23 = t3; l23 && 8 == l23.nodeType; ) l23 = l23.nextSibling;
+    for (e3 != l23 && (!i2 && r3.moveBefore && e3.parentNode ? r3.moveBefore(e3, t3) : r3.insertBefore(e3, t3 || null)), t3 = e3; (t3 = t3 && t3.nextSibling) && 8 == t3.nodeType && !t3.data.startsWith("$s"); ) ;
     return t3;
   }
-  function j(n2, l81, u4) {
-    var t3, i3;
-    if ("function" == typeof n2.type) {
-      for (t3 = n2.__k, i3 = 0; t3 && i3 < t3.length; i3++) t3[i3] && (t3[i3].__ = n2, l81 = j(t3[i3], l81, u4));
-      return l81;
-    }
-    n2.__e != l81 && (l81 && n2.type && !l81.parentNode && (l81 = $(n2)), l81 = u4.insertBefore(n2.__e, l81 || null));
-    do {
-      l81 = l81 && l81.nextSibling;
-    } while (null != l81 && 8 == l81.nodeType);
-    return l81;
+  function q(n2, t3) {
+    return t3 = t3 || [], null != n2 && "boolean" != typeof n2 && (w(n2) ? n2.some(function(n3) {
+      q(n3, t3);
+    }) : t3.push(n2)), t3;
   }
-  function F(n2, l81) {
-    return l81 = l81 || [], null == n2 || "boolean" == typeof n2 || (g(n2) ? n2.some(function(n3) {
-      F(n3, l81);
-    }) : l81.push(n2)), l81;
-  }
-  function O(n2, l81, u4, t3) {
-    var i3, r3, o2, e3 = n2.key, f4 = n2.type, c3 = l81[u4], a3 = null != c3 && 0 == (2 & c3.__u);
-    if (null === c3 && null == e3 || a3 && e3 == c3.key && f4 == c3.type) return u4;
-    if (t3 > (a3 ? 1 : 0)) {
-      for (i3 = u4 - 1, r3 = u4 + 1; i3 >= 0 || r3 < l81.length; ) if (null != (c3 = l81[o2 = i3 >= 0 ? i3-- : r3++]) && 0 == (2 & c3.__u) && e3 == c3.key && f4 == c3.type) return o2;
+  function A(n2, t3, r3, i2) {
+    var f4, u3 = n2.key, o3 = n2.type, e3 = t3[r3], l23 = e3 && !(2 & e3.__u);
+    if (null === e3 && null == u3 || l23 && u3 == e3.key && o3 == e3.type) return r3;
+    if (i2 > (l23 ? 1 : 0)) {
+      for (f4 = r3 - 1; f4 >= 0; f4--) if ((e3 = t3[f4]) && !(2 & e3.__u) && u3 == e3.key && o3 == e3.type) return f4;
+      for (f4 = r3 + 1; f4 < t3.length; f4++) if ((e3 = t3[f4]) && !(2 & e3.__u) && u3 == e3.key && o3 == e3.type) return f4;
     }
     return -1;
   }
-  function z(n2, l81, u4) {
-    "-" == l81[0] ? n2.setProperty(l81, null == u4 ? "" : u4) : n2[l81] = null == u4 ? "" : "number" != typeof u4 || _.test(l81) ? u4 : u4 + "px";
+  function O(n2, t3, r3) {
+    null == r3 && (r3 = ""), "-" == t3[0] ? n2.setProperty(t3, r3) : n2[t3] = r3;
   }
-  function N(n2, l81, u4, t3, i3) {
-    var r3, o2;
-    n: if ("style" == l81) if ("string" == typeof u4) n2.style.cssText = u4;
+  function P(n2, t3, r3, i2, f4) {
+    var u3, o3;
+    if ("style" == t3) if ("string" == typeof r3) n2.style.cssText = r3;
     else {
-      if ("string" == typeof t3 && (n2.style.cssText = t3 = ""), t3) for (l81 in t3) u4 && l81 in u4 || z(n2.style, l81, "");
-      if (u4) for (l81 in u4) t3 && u4[l81] == t3[l81] || z(n2.style, l81, u4[l81]);
+      if ("string" == typeof i2 && (n2.style.cssText = i2 = ""), i2) for (t3 in i2) r3 && t3 in r3 || O(n2.style, t3);
+      if (r3) for (t3 in r3) i2 && r3[t3] === i2[t3] || O(n2.style, t3, r3[t3]);
     }
-    else if ("o" == l81[0] && "n" == l81[1]) r3 = l81 != (l81 = l81.replace(s, "$1")), o2 = l81.toLowerCase(), l81 = o2 in n2 || "onFocusOut" == l81 || "onFocusIn" == l81 ? o2.slice(2) : l81.slice(2), n2.l || (n2.l = {}), n2.l[l81 + r3] = u4, u4 ? t3 ? u4[a] = t3[a] : (u4[a] = h, n2.addEventListener(l81, r3 ? v : p, r3)) : n2.removeEventListener(l81, r3 ? v : p, r3);
+    else if ("o" == t3[0] && "n" == t3[1]) "function" != typeof r3 && (r3 = null), (n2.__e || (n2.__e = {}))[t3] = r3, r3 && "function" == typeof i2 || (o3 = a[t3] || (a[t3] = T(t3)), (n2.__a || (n2.__a = {}))[t3] = c, u3 = t3 != (t3 = t3.replace(l, "$1")), (t3 = t3.slice(2))[0] < "a" && (t3 = t3.toLowerCase()), r3 ? n2.addEventListener(t3, o3, u3) : n2.removeEventListener(t3, o3, u3));
     else {
-      if ("http://www.w3.org/2000/svg" == i3) l81 = l81.replace(/xlink(H|:h)/, "h").replace(/sName$/, "s");
-      else if ("width" != l81 && "height" != l81 && "href" != l81 && "list" != l81 && "form" != l81 && "tabIndex" != l81 && "download" != l81 && "rowSpan" != l81 && "colSpan" != l81 && "role" != l81 && "popover" != l81 && l81 in n2) try {
-        n2[l81] = null == u4 ? "" : u4;
-        break n;
+      if ("http://www.w3.org/2000/svg" == f4) t3 = t3.replace(/xlink(H|:h)/, "h").replace(/sName$/, "s");
+      else if ("width" != t3 && "height" != t3 && "href" != t3 && "list" != t3 && "form" != t3 && "tabIndex" != t3 && "download" != t3 && "rowSpan" != t3 && "colSpan" != t3 && "role" != t3 && "popover" != t3 && t3 in n2) try {
+        return void (n2[t3] = null == r3 ? "" : r3);
       } catch (n3) {
       }
-      "function" == typeof u4 || (null == u4 || false === u4 && "-" != l81[4] ? n2.removeAttribute(l81) : n2.setAttribute(l81, "popover" == l81 && 1 == u4 ? "" : u4));
+      if ("function" == typeof r3) return;
+      null == r3 || false === r3 && "-" != t3[4] ? n2.removeAttribute(t3) : n2.setAttribute(t3, "popover" == t3 && 1 == r3 ? "" : r3);
     }
   }
-  function V(n2) {
-    return function(u4) {
-      if (this.l) {
-        var t3 = this.l[u4.type + n2];
-        if (null == u4[c]) u4[c] = h++;
-        else if (u4[c] < t3[a]) return;
-        return t3(l.event ? l.event(u4) : u4);
+  function T(t3) {
+    return function(r3) {
+      var i2 = this.__e;
+      if (i2) {
+        if (i2 = i2[t3], null == r3[e]) r3[e] = c++;
+        else if (r3[e] < this.__a[t3]) return;
+        return i2(n.event ? n.event(r3) : r3);
       }
     };
   }
-  function q(n2, u4, t3, i3, r3, o2, e3, f4, c3, a3) {
-    var s2, h3, p3, v3, y3, d3, _3, k3, x3, M3, I2, P4, A4, H3, T4, j4, F3 = u4.type;
-    if (void 0 !== u4.constructor) return null;
-    128 & t3.__u && (c3 = !!(32 & t3.__u), o2 = [f4 = u4.__e = t3.__e]), (s2 = l.__b) && s2(u4);
-    n: if ("function" == typeof F3) {
-      h3 = e3.length;
+  function N(t3, r3, i2, f4, u3, o3, e3, l23, c3, a4) {
+    var s3, p3, v3, w4, d3, k3, b2, m2, M2, C2, j3, H3, I2, q4, A3, O3, P4, T3, N2 = r3.type;
+    if (r3.constructor !== h) return null;
+    128 & i2.__u && (c3 = 32 & i2.__u, s3 = i2.__c.__z) && (r3.__u |= c3, p3 = o3 = [], 8 == s3.nodeType ? l23 = V(s3, o3) : o3.push(s3), l23 = o3[0] || l23), (s3 = n.__b) && s3(r3);
+    n: if ("function" == typeof N2) {
+      v3 = e3.length;
       try {
-        if (x3 = u4.props, M3 = F3.prototype && F3.prototype.render, I2 = (s2 = F3.contextType) && i3[s2.__c], P4 = s2 ? I2 ? I2.props.value : s2.__ : i3, t3.__c ? k3 = (p3 = u4.__c = t3.__c).__ = p3.__E : (M3 ? u4.__c = p3 = new F3(x3, P4) : (u4.__c = p3 = new C(x3, P4), p3.constructor = F3, p3.render = Q), I2 && I2.sub(p3), p3.state || (p3.state = {}), p3.__n = i3, v3 = p3.__d = true, p3.__h = [], p3._sb = []), M3 && null == p3.__s && (p3.__s = p3.state), M3 && null != F3.getDerivedStateFromProps && (p3.__s == p3.state && (p3.__s = m({}, p3.__s)), m(p3.__s, F3.getDerivedStateFromProps(x3, p3.__s))), y3 = p3.props, d3 = p3.state, p3.__v = u4, v3) M3 && null == F3.getDerivedStateFromProps && null != p3.componentWillMount && p3.componentWillMount(), M3 && null != p3.componentDidMount && p3.__h.push(p3.componentDidMount);
-        else {
-          if (M3 && null == F3.getDerivedStateFromProps && x3 !== y3 && null != p3.componentWillReceiveProps && p3.componentWillReceiveProps(x3, P4), u4.__v == t3.__v || !p3.__e && null != p3.shouldComponentUpdate && false === p3.shouldComponentUpdate(x3, p3.__s, P4)) {
-            u4.__v != t3.__v && (p3.props = x3, p3.state = p3.__s, p3.__d = false), u4.__e = t3.__e, u4.__k = t3.__k, u4.__k.some(function(n3) {
-              n3 && (n3.__ = u4);
-            }), w.push.apply(p3.__h, p3._sb), p3._sb = [], p3.__h.length && e3.push(p3), f4 = $(t3);
+        if (m2 = r3.props, M2 = (s3 = N2.prototype) && s3.render, C2 = (s3 = N2.contextType) && f4[s3.__c], j3 = s3 ? C2 ? C2.props.value : s3.__ : f4, (w4 = i2.__c) ? (r3.__c = w4, 2 & w4.__g && (w4.__g |= 1)) : (M2 ? r3.__c = w4 = new N2(m2, j3) : (r3.__c = w4 = new x(m2, j3), w4.constructor = N2, w4.render = G), C2 && C2.sub(w4), w4.state || (w4.state = {}), w4.__n = f4, w4.__g |= 8, w4.__h = [], w4.__k = []), M2 && (w4.__s || (w4.__s = w4.state), N2.getDerivedStateFromProps && (w4.__s == w4.state && (w4.__s = _({}, w4.__s)), _(w4.__s, N2.getDerivedStateFromProps(m2, w4.__s)))), d3 = w4.props, k3 = w4.state, w4.__v = r3, i2.__c) {
+          if (m2 !== d3 && M2 && !N2.getDerivedStateFromProps && w4.componentWillReceiveProps && w4.componentWillReceiveProps(m2, j3), r3.__v == i2.__v && !(8 & w4.__g) || !(4 & w4.__g) && w4.shouldComponentUpdate && false === w4.shouldComponentUpdate(m2, w4.__s, j3)) {
+            r3.__v != i2.__v && (w4.props = m2, w4.state = w4.__s, w4.__g &= -9), r3.__e = i2.__e, r3.__k = i2.__k, r3.__k.some(function(n2) {
+              n2 && (n2.__ = r3);
+            }), y.push.apply(w4.__h, w4.__k), w4.__k = [], w4.__h.length && e3.push(w4), l23 = S(i2);
             break n;
           }
-          null != p3.componentWillUpdate && p3.componentWillUpdate(x3, p3.__s, P4), M3 && null != p3.componentDidUpdate && p3.__h.push(function() {
-            p3.componentDidUpdate(y3, d3, _3);
+          w4.componentWillUpdate && w4.componentWillUpdate(m2, w4.__s, j3), M2 && w4.componentDidUpdate && w4.__h.push(function() {
+            w4.componentDidUpdate(d3, k3, b2);
           });
-        }
-        if (p3.context = P4, p3.props = x3, p3.__P = n2, p3.__e = false, A4 = l.__r, H3 = 0, M3) p3.state = p3.__s, p3.__d = false, A4 && A4(u4), s2 = p3.render(p3.props, p3.state, p3.context), w.push.apply(p3.__h, p3._sb), p3._sb = [];
-        else do {
-          p3.__d = false, A4 && A4(u4), s2 = p3.render(p3.props, p3.state, p3.context), p3.state = p3.__s;
-        } while (p3.__d && ++H3 < 25);
-        p3.state = p3.__s, null != p3.getChildContext && (i3 = m(m({}, i3), p3.getChildContext())), M3 && !v3 && null != p3.getSnapshotBeforeUpdate && (_3 = p3.getSnapshotBeforeUpdate(y3, d3)), T4 = null != s2 && s2.type === S && null == s2.key ? E(s2.props.children) : s2, f4 = L(n2, g(T4) ? T4 : [T4], u4, t3, i3, r3, o2, e3, f4, c3, a3), p3.base = u4.__e, u4.__u &= -161, p3.__h.length && e3.push(p3), k3 && (p3.__E = p3.__ = null);
-      } catch (n3) {
-        if (e3.length = h3, u4.__v = null, c3 || null != o2) {
-          if (n3.then) {
-            for (u4.__u |= c3 ? 160 : 128; f4 && 8 == f4.nodeType && f4.nextSibling; ) f4 = f4.nextSibling;
-            null != o2 && (o2[o2.indexOf(f4)] = null), u4.__e = f4;
-          } else if (null != o2) for (j4 = o2.length; j4--; ) b(o2[j4]);
-        } else u4.__e = t3.__e;
-        null == u4.__k && (u4.__k = t3.__k || []), n3.then || B(u4), l.__e(n3, u4, t3);
+        } else M2 && !N2.getDerivedStateFromProps && w4.componentWillMount && w4.componentWillMount(), M2 && w4.componentDidMount && w4.__h.push(w4.componentDidMount);
+        w4.context = j3, w4.props = m2, w4.__P = t3, w4.__g &= -5, H3 = n.__r, I2 = M2 ? 1 : 25;
+        do {
+          w4.__g &= -9, H3 && H3(r3), s3 = w4.render(w4.props, w4.state = w4.__s, w4.context);
+        } while (8 & w4.__g && --I2);
+        M2 && (y.push.apply(w4.__h, w4.__k), w4.__k = []), w4.state = w4.__s, w4.getChildContext && (f4 = _({}, f4, w4.getChildContext())), M2 && i2.__c && w4.getSnapshotBeforeUpdate && (b2 = w4.getSnapshotBeforeUpdate(d3, k3)), q4 = s3 && s3.type === $ && null == s3.key ? s3.props.children : s3, m2.__P && (s3 = l23, u3 = (t3 = m2.__P).namespaceURI, c3 = o3 = null, i2.props && i2.props.__P != t3 && (i2.__k.some(function(n2) {
+          n2 && F(n2, n2);
+        }), i2.__k = null), l23 = i2.__k && S(i2, 0)), l23 = L(t3, q4, r3, i2, f4, u3, o3, e3, l23, c3, a4), m2.__P && (r3.__e = null, l23 = s3), r3.__u &= -161, p3 && p3.some(g), w4.__h.length && e3.push(w4), 1 & w4.__g && (w4.__g &= -4);
+      } catch (t4) {
+        if (e3.length = v3, r3.__v = null, c3 || o3) if (t4 && t4.then) {
+          if (r3.__u |= 128 | c3, o3) {
+            for (~(P4 = o3.indexOf(l23 || void 0)) || (P4 = o3.length); (T3 = o3[P4 - 1]) && 8 == T3.nodeType; ) P4--;
+            for (; P4 < o3.length; P4++) if (T3 = o3[P4]) if (o3[P4] = null, A3) {
+              if (T3 == O3) break;
+            } else {
+              if (8 != T3.nodeType) break;
+              T3.data.startsWith("$s") && (O3 = V(A3 = T3));
+            }
+          }
+          if (!A3) {
+            for (; l23 && 8 == l23.nodeType && l23.nextSibling; ) l23 = l23.nextSibling;
+            A3 = l23;
+          }
+          (s3 = V(A3 = r3.__c.__z || (r3.__c.__z = A3))) ? (r3.__e = A3, l23 = s3) : r3.__e = l23, l23 = l23 && l23.nextSibling;
+        } else o3 && o3.some(g);
+        else r3.__e = i2.__e;
+        r3.__k || (r3.__k = i2.__k || []), r3.__k.some(function(n2) {
+          n2 && (n2.__ = r3);
+        }), t4 && t4.then || z(r3), (s3 = i2.__c) && s3.__v != r3 && ((r3.__c = s3).__v = r3), n.__e(t4, r3, i2);
       }
-    } else null == o2 && u4.__v == t3.__v ? (u4.__k = t3.__k, u4.__e = t3.__e) : f4 = u4.__e = G(t3.__e, u4, t3, i3, r3, o2, e3, c3, a3);
-    return (s2 = l.diffed) && s2(u4), 128 & u4.__u ? void 0 : f4;
+    } else l23 = r3.__e = D(i2.__e, r3, i2, f4, u3, o3, e3, c3, a4, t3);
+    return (s3 = n.diffed) && s3(r3), l23;
   }
-  function B(n2) {
-    n2 && (n2.__c && (n2.__c.__e = true), n2.__k && n2.__k.some(B));
+  function V(n2, t3) {
+    if (n2 && 8 == n2.nodeType && n2.data.startsWith("$s")) for (var r3 = 1; n2 = n2.nextSibling; ) {
+      if (8 == n2.nodeType) {
+        if (n2.data.startsWith("$s")) r3++;
+        else if (n2.data.startsWith("/$s") && !--r3) return n2;
+      }
+      t3 && t3.push(n2);
+    }
   }
-  function D(n2, u4, t3) {
-    for (var i3 = 0; i3 < t3.length; i3++) J(t3[i3], t3[++i3], t3[++i3]);
-    l.__c && l.__c(u4, n2), n2.some(function(u5) {
+  function z(n2) {
+    n2 && (n2.__c && (n2.__c.__g |= 4), n2.__k && n2.__k.some(z));
+  }
+  function B(t3, r3, i2) {
+    for (var f4 = 0; f4 < i2.length; ) E(i2[f4++], i2[f4++], i2[f4++]);
+    n.__c && n.__c(r3, t3), t3.some(function(r4) {
       try {
-        n2 = u5.__h, u5.__h = [], n2.some(function(n3) {
-          n3.call(u5);
+        t3 = r4.__h, r4.__h = [], t3.some(function(n2) {
+          n2.call(r4);
         });
-      } catch (n3) {
-        l.__e(n3, u5.__v);
+      } catch (t4) {
+        n.__e(t4, r4.__v);
       }
     });
   }
-  function E(n2) {
-    return "object" != typeof n2 || null == n2 || n2.__b > 0 ? n2 : g(n2) ? n2.map(E) : void 0 !== n2.constructor ? null : m({}, n2);
-  }
-  function G(u4, t3, i3, r3, o2, e3, f4, c3, a3) {
-    var s2, h3, p3, v3, y3, w3, _3, m3 = i3.props || d, k3 = t3.props, x3 = t3.type;
-    if ("svg" == x3 ? o2 = "http://www.w3.org/2000/svg" : "math" == x3 ? o2 = "http://www.w3.org/1998/Math/MathML" : o2 || (o2 = "http://www.w3.org/1999/xhtml"), null != e3) {
-      for (s2 = 0; s2 < e3.length; s2++) if ((y3 = e3[s2]) && "setAttribute" in y3 == !!x3 && (x3 ? y3.localName == x3 : 3 == y3.nodeType)) {
-        u4 = y3, e3[s2] = null;
+  function D(t3, r3, i2, f4, u3, o3, e3, l23, c3, a4) {
+    var s3, h3, y3, w4, _3, k3, b2, m2, M2 = i2.props || p, $3 = r3.props, x4 = r3.type;
+    if ("svg" == x4 ? u3 = "http://www.w3.org/2000/svg" : "math" == x4 ? u3 = "http://www.w3.org/1998/Math/MathML" : u3 || (u3 = "http://www.w3.org/1999/xhtml"), o3) {
+      for (s3 = 0; s3 < o3.length; s3++) if ((_3 = o3[s3]) && (x4 ? _3.localName == x4 : 3 == _3.nodeType)) {
+        t3 = _3, o3[s3] = null;
         break;
       }
     }
-    if (null == u4) {
-      if (null == x3) return document.createTextNode(k3);
-      u4 = document.createElementNS(o2, x3, k3.is && k3), c3 && (l.__m && l.__m(t3, e3), c3 = false), e3 = null;
+    if (!t3) {
+      if (m2 = a4.ownerDocument || document, !x4) return m2.createTextNode($3);
+      t3 = m2.createElementNS(u3, x4, $3.is ? $3 : a4), l23 && (n.__m && n.__m(r3, o3), l23 = false), o3 = null;
     }
-    if (null == x3) m3 === k3 || c3 && u4.data == k3 || (u4.data = k3);
-    else {
-      if (e3 = "textarea" == x3 && null != k3.defaultValue ? null : e3 && n.call(u4.childNodes), !c3 && null != e3) for (m3 = {}, s2 = 0; s2 < u4.attributes.length; s2++) m3[(y3 = u4.attributes[s2]).name] = y3.value;
-      for (s2 in m3) y3 = m3[s2], "dangerouslySetInnerHTML" == s2 ? p3 = y3 : "children" == s2 || s2 in k3 || "value" == s2 && "defaultValue" in k3 || "checked" == s2 && "defaultChecked" in k3 || N(u4, s2, null, y3, o2);
-      for (s2 in k3) y3 = k3[s2], "children" == s2 ? v3 = y3 : "dangerouslySetInnerHTML" == s2 ? h3 = y3 : "value" == s2 ? w3 = y3 : "checked" == s2 ? _3 = y3 : c3 && "function" != typeof y3 || m3[s2] === y3 || N(u4, s2, y3, m3[s2], o2);
-      if (h3) c3 || p3 && (h3.__html == p3.__html || h3.__html == u4.innerHTML) || (u4.innerHTML = h3.__html), t3.__k = [];
-      else if (p3 && (u4.innerHTML = ""), L("template" == t3.type ? u4.content : u4, g(v3) ? v3 : [v3], t3, i3, r3, "foreignObject" == x3 ? "http://www.w3.org/1999/xhtml" : o2, e3, f4, e3 ? e3[0] : i3.__k && $(i3, 0), c3, a3), null != e3) for (s2 = e3.length; s2--; ) b(e3[s2]);
-      c3 && "textarea" != x3 || (s2 = "value", "progress" == x3 && null == w3 ? u4.removeAttribute("value") : null != w3 && (w3 !== u4[s2] || "progress" == x3 && !w3 || "option" == x3 && w3 != m3[s2]) && N(u4, s2, w3, m3[s2], o2), s2 = "checked", null != _3 && _3 != u4[s2] && N(u4, s2, _3, m3[s2], o2));
-    }
-    return u4;
+    if (x4) {
+      if (a4 = "template" == x4 && t3.content || t3, o3 = "textarea" == x4 && null != $3.defaultValue ? null : o3 && d.call(a4.childNodes), !l23 && o3) for (M2 = {}, s3 = 0; s3 < t3.attributes.length; s3++) M2[(_3 = t3.attributes[s3]).name] = _3.value;
+      for (s3 in M2) _3 = M2[s3], "dangerouslySetInnerHTML" == s3 ? y3 = _3 : "children" == s3 || s3 in $3 || "value" == s3 && "defaultValue" in $3 || "checked" == s3 && "defaultChecked" in $3 || P(t3, s3, null, _3, u3);
+      for (s3 in $3) _3 = $3[s3], "children" == s3 ? w4 = _3 : "dangerouslySetInnerHTML" == s3 ? h3 = _3 : "value" == s3 ? k3 = _3 : "checked" == s3 ? b2 = _3 : l23 && "function" != typeof _3 || M2[s3] === _3 || P(t3, s3, _3, M2[s3], u3);
+      h3 ? (l23 || y3 && (h3.__html == y3.__html || h3.__html == t3.innerHTML) || (t3.innerHTML = h3.__html), r3.__k = []) : (y3 && (t3.textContent = ""), ("foreignObject" == x4 || "http://www.w3.org/1998/Math/MathML" == u3 && v.test(x4)) && (u3 = "http://www.w3.org/1999/xhtml"), L(a4, w4, r3, i2, f4, u3, o3, e3, o3 ? o3[0] : i2.__k && S(i2, 0), l23, c3), o3 && o3.some(g)), l23 && "textarea" != x4 || (s3 = "value", "progress" == x4 && null == k3 ? t3.removeAttribute(s3) : null == k3 || k3 === t3[s3] && ("progress" != x4 || k3) || P(t3, s3, k3, M2[s3], u3), s3 = "checked", null != b2 && b2 != t3[s3] && P(t3, s3, b2, M2[s3], u3));
+    } else M2 === $3 || l23 && t3.data == $3 || (t3.data = $3);
+    return t3;
   }
-  function J(n2, u4, t3) {
+  function E(t3, r3, i2, f4) {
     try {
-      if ("function" == typeof n2) {
-        var i3 = "function" == typeof n2.__u;
-        i3 && n2.__u(), i3 && null == u4 || (n2.__u = n2(u4));
-      } else n2.current = u4;
-    } catch (n3) {
-      l.__e(n3, t3);
+      "function" == typeof t3 ? r3 ? r3.__x = t3(r3) || 1 : f4 && (f4 = f4.__c || f4.__e) && (r3 = f4.__x) && (f4.__x = null, "function" == typeof r3 ? r3() : t3(null)) : t3.current = r3;
+    } catch (t4) {
+      n.__e(t4, i2);
     }
   }
-  function K(n2, u4, t3) {
-    var i3, r3;
-    if (l.unmount && l.unmount(n2), (i3 = n2.ref) && (i3.current && i3.current != n2.__e || J(i3, null, u4)), null != (i3 = n2.__c)) {
-      if (i3.componentWillUnmount) try {
-        i3.componentWillUnmount();
-      } catch (n3) {
-        l.__e(n3, u4);
+  function F(t3, r3, i2) {
+    var f4, u3, o3, e3;
+    if (n.unmount && n.unmount(t3), !(f4 = t3.ref) || f4.current && f4.current != t3.__e || E(f4, null, r3, t3), f4 = t3.__c) {
+      if (f4.componentWillUnmount) try {
+        f4.componentWillUnmount();
+      } catch (t4) {
+        n.__e(t4, r3);
       }
-      i3.base = i3.__P = i3.__n = null;
+      f4.__P = f4.__n = null;
     }
-    if (i3 = n2.__k) for (r3 = 0; r3 < i3.length; r3++) i3[r3] && K(i3[r3], u4, t3 || "function" != typeof n2.type);
-    t3 || b(n2.__e), n2.__c = n2.__ = n2.__e = void 0;
+    if (f4 = t3.__k) for (e3 = 0; e3 < f4.length; e3++) f4[e3] && F(f4[e3], r3, "function" != typeof t3.type || i2 && !t3.props.__P);
+    i2 || ((f4 = t3.__c) && (f4 = f4.__z) && (u3 = V(f4, o3 = [])) && (f4 == t3.__e && o3.some(g), g(u3), g(f4)), g(t3.__e)), t3.__e = t3.__c = t3.__ = null;
   }
-  function Q(n2, l81, u4) {
-    return this.constructor(n2, u4);
+  function G(n2, t3, r3) {
+    return this.constructor(n2, r3);
   }
-  function R(u4, t3, i3) {
-    var r3, o2, e3, f4;
-    t3 == document && (t3 = document.documentElement), l.__ && l.__(u4, t3), o2 = (r3 = "function" == typeof i3) ? null : i3 && i3.__k || t3.__k, e3 = [], f4 = [], q(t3, u4 = (!r3 && i3 || t3).__k = k(S, null, [u4]), o2 || d, d, t3.namespaceURI, !r3 && i3 ? [i3] : o2 ? null : t3.firstChild ? n.call(t3.childNodes) : null, e3, !r3 && i3 ? i3 : o2 ? o2.__e : t3.firstChild, r3, f4), D(e3, u4, f4), u4.props.children = null;
+  function J(t3, r3) {
+    var i2, f4, u3, o3;
+    n.__ && n.__(t3, r3), 9 == r3.nodeType && (r3 = r3.documentElement), f4 = (i2 = t3 && 32 & t3.__u) ? null : r3.__k, r3.__k = m($, { children: [t3] }), u3 = [], o3 = [], N(r3, r3.__k, f4 || p, p, r3.namespaceURI, f4 ? null : r3.firstChild ? d.call(r3.childNodes) : null, u3, f4 ? f4.__e : r3.firstChild, i2, o3), B(u3, r3.__k, o3), r3.__k.props.children = null;
   }
-  function X(n2) {
-    function l81(n3) {
-      var u4, t3;
-      return this.getChildContext || (u4 = /* @__PURE__ */ new Set(), (t3 = {})[l81.__c] = this, this.getChildContext = function() {
-        return t3;
-      }, this.componentWillUnmount = function() {
-        u4 = null;
+  function Q(n2) {
+    function t3(n3) {
+      var r3, i2;
+      return this.getChildContext || (r3 = /* @__PURE__ */ new Set(), (i2 = {})[t3.__c] = this, this.getChildContext = function() {
+        return i2;
       }, this.shouldComponentUpdate = function(n4) {
-        this.props.value != n4.value && u4.forEach(function(n5) {
-          n5.__e = true, A(n5);
+        this.props.value != n4.value && r3.forEach(function(n5) {
+          n5.__g |= 4, C(n5);
         });
       }, this.sub = function(n4) {
-        u4.add(n4);
-        var l82 = n4.componentWillUnmount;
+        r3.add(n4);
+        var t4 = n4.componentWillUnmount;
         n4.componentWillUnmount = function() {
-          u4 && u4.delete(n4), l82 && l82.call(n4);
+          r3.delete(n4), t4 && t4.call(n4);
         };
       }), n3.children;
     }
-    return l81.__c = "__cC" + y++, l81.__ = n2, l81.Provider = l81.__l = (l81.Consumer = function(n3, l82) {
-      return n3.children(l82);
-    }).contextType = l81, l81;
+    return t3.__c = "__cC" + s++, t3.__ = n2, t3.Provider = (t3.Consumer = function(n3, t4) {
+      return n3.children(t4);
+    }).contextType = t3, t3;
   }
-  n = w.slice, l = { __e: function(n2, l81, u4, t3) {
-    for (var i3, r3, o2; l81 = l81.__; ) if ((i3 = l81.__c) && !i3.__) try {
-      if ((r3 = i3.constructor) && null != r3.getDerivedStateFromError && (i3.setState(r3.getDerivedStateFromError(n2)), o2 = i3.__d), null != i3.componentDidCatch && (i3.componentDidCatch(n2, t3 || {}), o2 = i3.__d), o2) return i3.__E = i3;
-    } catch (l82) {
-      n2 = l82;
-    }
-    throw n2;
-  } }, u = 0, t = function(n2) {
-    return null != n2 && void 0 === n2.constructor;
-  }, C.prototype.setState = function(n2, l81) {
-    var u4;
-    u4 = null != this.__s && this.__s != this.state ? this.__s : this.__s = m({}, this.state), "function" == typeof n2 && (n2 = n2(m({}, u4), this.props)), n2 && m(u4, n2), null != n2 && this.__v && (l81 && this._sb.push(l81), A(this));
-  }, C.prototype.forceUpdate = function(n2) {
-    this.__v && (this.__e = true, n2 && this.__h.push(n2), A(this));
-  }, C.prototype.render = S, i = [], o = "function" == typeof Promise ? Promise.prototype.then.bind(Promise.resolve()) : setTimeout, e = function(n2, l81) {
-    return n2.__v.__b - l81.__v.__b;
-  }, H.__r = 0, f = Math.random().toString(8), c = "__d" + f, a = "__a" + f, s = /(PointerCapture)$|Capture$/i, h = 0, p = V(false), v = V(true), y = 0;
-
-  // node_modules/preact/jsx-runtime/dist/jsxRuntime.module.js
-  var f2 = 0;
-  function u2(e3, t3, n2, o2, i3, u4) {
-    t3 || (t3 = {});
-    var a3, c3, p3 = t3;
-    if ("ref" in p3) for (c3 in p3 = {}, t3) "ref" == c3 ? a3 = t3[c3] : p3[c3] = t3[c3];
-    var l81 = { type: e3, props: p3, key: n2, ref: a3, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: void 0, __v: --f2, __i: -1, __u: 0, __source: i3, __self: u4 };
-    if ("function" == typeof e3 && (a3 = e3.defaultProps)) for (c3 in a3) void 0 === p3[c3] && (p3[c3] = a3[c3]);
-    return l.vnode && l.vnode(l81), l81;
+  function R(n2) {
+    return n2.children;
   }
-
-  // node_modules/preact/hooks/dist/hooks.module.js
-  var t2;
-  var r2;
-  var u3;
-  var i2;
-  var f3 = [];
-  var c2 = l;
-  var e2 = c2.__b;
-  var a2 = c2.__r;
-  var v2 = c2.diffed;
-  var l2 = c2.__c;
-  var m2 = c2.unmount;
-  var p2 = c2.__;
-  function j2() {
-    for (var n2; n2 = f3.shift(); ) {
-      var t3 = n2.__H;
-      if (n2.__P && t3) try {
-        t3.__h.some(z2), t3.__h.some(B2), t3.__h = [];
-      } catch (r3) {
-        t3.__h = [], c2.__e(r3, n2.__v);
+  function U(n2, t3) {
+    return m(R, { __P: t3, children: n2 });
+  }
+  n = { __e: function(n2, t3, r3, i2) {
+    for (var f4, o3, e3; t3 = t3.__; ) if ((f4 = t3.__c) && (t3 = f4.__v) && !(1 & f4.__g)) {
+      f4.__g |= 4;
+      try {
+        if ((e3 = (o3 = f4.constructor) && o3.getDerivedStateFromError) && f4.setState(o3.getDerivedStateFromError(n2)), f4.componentDidCatch && (f4.componentDidCatch(n2, i2 || {}), e3 = 1), e3 && 8 & f4.__g) return void (f4.__g |= 2);
+      } catch (t4) {
+        n2 = t4;
       }
     }
+    throw u = 0, n2;
+  } }, t = 0, r = function(n2) {
+    return null != n2 && n2.constructor === h;
+  }, x.prototype.setState = function(n2, t3) {
+    var r3 = this.__s;
+    r3 && r3 != this.state || (r3 = this.__s = _({}, this.state)), "function" == typeof n2 && (n2 = n2(_({}, r3), this.props)), n2 && (_(r3, n2), this.__v && (t3 && this.__k.push(t3), C(this)));
+  }, x.prototype.forceUpdate = function(n2) {
+    this.__v && (this.__g |= 4, n2 && this.__h.push(n2), C(this));
+  }, x.prototype.render = $, i = [], u = 0, o = function(n2, t3) {
+    return n2.__v.__b - t3.__v.__b;
+  }, e = /* @__PURE__ */ Symbol(), l = /(PointerCapture)$|Capture$/i, c = 0, a = {}, s = 0;
+
+  // node_modules/preact/jsx-runtime/dist/jsxRuntime.mjs
+  var f2 = /* @__PURE__ */ Symbol.for("pv");
+  var o2 = 0;
+  function a2(t3, e3, n2, u3, a4, i2) {
+    e3 || (e3 = {});
+    var c3, l23, p3 = e3;
+    if ("ref" in p3 && "function" != typeof t3) for (l23 in p3 = {}, e3) "ref" == l23 ? c3 = e3[l23] : p3[l23] = e3[l23];
+    var s3 = { type: t3, props: p3, key: n2, ref: c3, __k: null, __: null, __b: 0, __e: null, __c: null, constructor: f2, __v: --o2, __i: -1, __u: 0 };
+    return (a4 || i2) && (s3.__source = a4, s3.__self = i2), n.vnode && n.vnode(s3), s3;
   }
-  c2.__b = function(n2) {
-    r2 = null, e2 && e2(n2);
-  }, c2.__ = function(n2, t3) {
-    n2 && t3.__k && t3.__k.__m && (n2.__m = t3.__k.__m), p2 && p2(n2, t3);
-  }, c2.__r = function(n2) {
-    a2 && a2(n2), t2 = 0;
-    var i3 = (r2 = n2.__c).__H;
-    i3 && (u3 === r2 ? (i3.__h = [], r2.__h = [], i3.__.some(function(n3) {
+
+  // node_modules/preact/hooks/dist/hooks.mjs
+  var t2;
+  var r2;
+  var u2;
+  var f3 = [];
+  var c2 = [];
+  var e2 = n;
+  var a3 = e2.__r;
+  var v2 = e2.diffed;
+  var l2 = e2.__c;
+  var h2 = e2.unmount;
+  function x2(n2) {
+    for (var t3, r3 = [], u3 = function() {
+      try {
+        z2(t3);
+      } catch (u4) {
+        n2 ? e2.__e(u4, { __: (t3 = t3.__P) && t3.__v }) : (t3.__c = function() {
+          throw u4;
+        }, r3.push(t3));
+      }
+    }; t3 = c2.shift(); ) u3();
+    c2 = r3;
+  }
+  function O2() {
+    var n2;
+    do {
+      for (x2(1); n2 = f3.shift(); ) {
+        var t3 = n2.__H;
+        if (n2.__P && t3) try {
+          t3.__h.some(z2), t3.__h.some(B2), t3.__h = [];
+        } catch (r3) {
+          t3.__h = [], e2.__e(r3, n2.__v);
+        }
+      }
+    } while (c2.length);
+  }
+  e2.__k = x2, e2.__r = function(n2) {
+    a3 && a3(n2);
+    var u3 = n2.__c, o3 = u3.__H;
+    o3 && (r2 == u3 ? u3.__h = [] : (o3.__h.some(z2), o3.__h.some(B2)), o3.__h = [], o3.__.some(function(n3) {
       n3.__N && (n3.__ = n3.__N), n3.u = n3.__N = void 0;
-    })) : (i3.__h.some(z2), i3.__h.some(B2), i3.__h = [], t2 = 0)), u3 = r2;
-  }, c2.diffed = function(n2) {
+    })), r2 = u3, t2 = 0;
+  }, e2.diffed = function(n2) {
     v2 && v2(n2);
     var t3 = n2.__c;
-    t3 && t3.__H && (t3.__H.__h.length && (1 !== f3.push(t3) && i2 === c2.requestAnimationFrame || ((i2 = c2.requestAnimationFrame) || w2)(j2)), t3.__H.__.some(function(n3) {
-      n3.u && (n3.__H = n3.u, n3.u = void 0);
-    })), u3 = r2 = null;
-  }, c2.__c = function(n2, t3) {
+    t3 && t3.__H && (t3.__H.__h.length && k2(f3.push(t3)), t3.__H.__.some(function(n3) {
+      n3.u && (n3.__H = n3.u);
+    })), r2 = null;
+  }, e2.__c = function(n2, t3) {
     t3.some(function(n3) {
       try {
         n3.__h.some(z2), n3.__h = n3.__h.filter(function(n4) {
           return !n4.__ || B2(n4);
         });
-      } catch (r3) {
-        t3.some(function(n4) {
-          n4.__h && (n4.__h = []);
-        }), t3 = [], c2.__e(r3, n3.__v);
+      } catch (t4) {
+        n3.__h = [function() {
+          throw t4;
+        }];
       }
     }), l2 && l2(n2, t3);
-  }, c2.unmount = function(n2) {
-    m2 && m2(n2);
-    var t3, r3 = n2.__c;
-    r3 && r3.__H && (r3.__H.__.some(function(n3) {
+  }, e2.unmount = function(n2) {
+    h2 && h2(n2);
+    var t3, r3, u3 = n2.__c;
+    u3 && u3.__H && (u3.__H.__.some(function(u4) {
       try {
-        z2(n3);
-      } catch (n4) {
-        t3 = n4;
+        if (u4.__P && u4.__c) {
+          if (void 0 === r3) {
+            for (r3 = n2.__; r3 && (!r3.__c || !r3.__c.__P); ) r3 = r3.__;
+            r3 = r3 && r3.__c;
+          }
+          u4.__P = r3, k2(c2.push(u4));
+        } else z2(u4);
+      } catch (n3) {
+        t3 = n3;
       }
-    }), r3.__H = void 0, t3 && c2.__e(t3, r3.__v));
+    }), u3.__H = void 0, t3 && e2.__e(t3, u3.__v));
   };
-  var k2 = "function" == typeof requestAnimationFrame;
-  function w2(n2) {
-    var t3, r3 = function() {
-      clearTimeout(u4), k2 && cancelAnimationFrame(t3), setTimeout(n2);
-    }, u4 = setTimeout(r3, 35);
-    k2 && (t3 = requestAnimationFrame(r3));
+  var P2 = "function" == typeof requestAnimationFrame;
+  function g2(n2) {
+    var t3 = function() {
+      clearTimeout(r3), P2 && cancelAnimationFrame(u3), setTimeout(n2);
+    }, r3 = setTimeout(t3, 35), u3 = P2 && requestAnimationFrame(t3);
+  }
+  function k2(n2) {
+    1 != n2 && u2 == e2.requestAnimationFrame || ((u2 = e2.requestAnimationFrame) || g2)(O2);
   }
   function z2(n2) {
-    var t3 = r2, u4 = n2.__c;
-    "function" == typeof u4 && (n2.__c = void 0, u4()), r2 = t3;
+    var t3 = n2.__c;
+    "function" == typeof t3 && (n2.__c = void 0, t3());
   }
   function B2(n2) {
-    var t3 = r2;
-    n2.__c = n2.__(), r2 = t3;
+    n2.__c = n2.__();
   }
 
-  // node_modules/preact/compat/dist/compat.module.js
-  function g3(n2, t3) {
-    for (var e3 in t3) n2[e3] = t3[e3];
-    return n2;
+  // node_modules/preact/compat/dist/compat.mjs
+  var w3 = Object.assign;
+  var x3 = /^(-|f[lo].*[^se]$|g.{5,}[^ps]$|z|o[pr]|(W.{5})?[lL]i.*(t|mp)$|an|(bo|s).{4}Im|sca|m.{6}[ds]|ta|c.*[st]$|wido|ini|asp|fill|st)/;
+  function U2(n2, t3) {
+    var e3 = U(n2, t3);
+    return e3.containerInfo = t3, e3;
   }
-  function E2(n2, t3) {
-    for (var e3 in n2) if ("__source" !== e3 && !(e3 in t3)) return true;
-    for (var r3 in t3) if ("__source" !== r3 && n2[r3] !== t3[r3]) return true;
-    return false;
-  }
-  function M2(n2, t3) {
-    this.props = n2, this.context = t3;
-  }
-  (M2.prototype = new C()).isPureReactComponent = true, M2.prototype.shouldComponentUpdate = function(n2, t3) {
-    return E2(this.props, n2) || E2(this.state, t3);
+  var P3 = /* @__PURE__ */ Symbol.for("react.element");
+  var $2 = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(?!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/;
+  var z3 = /[A-Z0-9]/g;
+  var H2 = typeof document < "u";
+  var Y = function(n2) {
+    return /fil|che|rad/.test(n2);
   };
-  var T3 = l.__b;
-  l.__b = function(n2) {
-    n2.type && n2.type.__f && n2.ref && (n2.props.ref = n2.ref, n2.ref = null), T3 && T3(n2);
-  };
-  var A3 = "undefined" != typeof Symbol && Symbol.for && /* @__PURE__ */ Symbol.for("react.forward_ref") || 3911;
-  var O2 = l.__e;
-  l.__e = function(n2, t3, e3, r3) {
-    if (n2.then) {
-      for (var u4, o2 = t3; o2 = o2.__; ) if ((u4 = o2.__c) && u4.__c) return null == t3.__e && (t3.__e = e3.__e, t3.__k = e3.__k || []), u4.__c(n2, t3);
-    }
-    O2(n2, t3, e3, r3);
-  };
-  var U2 = l.unmount;
-  function V2(n2, t3, e3) {
-    return n2 && (n2.__c && n2.__c.__H && (n2.__c.__H.__.forEach(function(n3) {
-      "function" == typeof n3.__c && n3.__c();
-    }), n2.__c.__H = null), null != (n2 = g3({}, n2)).__c && (n2.__c.__P === e3 && (n2.__c.__P = t3), n2.__c.__e = true, n2.__c = null), n2.__k = n2.__k && n2.__k.map(function(n3) {
-      return V2(n3, t3, e3);
-    })), n2;
+  function q3(n2, t3, e3) {
+    return null == t3.__k && (t3.textContent = ""), J(n2, t3), "function" == typeof e3 && e3(), n2 ? n2.__c : null;
   }
-  function W2(n2, t3, e3) {
-    return n2 && e3 && (n2.__v = null, n2.__k = n2.__k && n2.__k.map(function(n3) {
-      return W2(n3, t3, e3);
-    }), n2.__c && n2.__c.__P === t3 && (n2.__e && e3.appendChild(n2.__e), n2.__c.__e = true, n2.__c.__P = e3)), n2;
-  }
-  function P3() {
-    this.__u = 0, this.o = null, this.__b = null;
-  }
-  function j3(n2) {
-    var t3 = n2.__ && n2.__.__c;
-    return t3 && t3.__a && t3.__a(n2);
-  }
-  function B3() {
-    this.i = null, this.l = null;
-  }
-  l.unmount = function(n2) {
-    var t3 = n2.__c;
-    t3 && (t3.__z = true), t3 && t3.__R && t3.__R(), t3 && 32 & n2.__u && (n2.type = null), U2 && U2(n2);
-  }, (P3.prototype = new C()).__c = function(n2, t3) {
-    var e3 = t3.__c, r3 = this;
-    null == r3.o && (r3.o = []), r3.o.push(e3);
-    var u4 = j3(r3.__v), o2 = false, i3 = function() {
-      o2 || r3.__z || (o2 = true, e3.__R = null, u4 ? u4(f4) : f4());
-    };
-    e3.__R = i3;
-    var l81 = e3.__P;
-    e3.__P = null;
-    var f4 = function() {
-      if (!--r3.__u) {
-        if (r3.state.__a) {
-          var n3 = r3.state.__a;
-          r3.__v.__k[0] = W2(n3, n3.__c.__P, n3.__c.__O);
-        }
-        var t4;
-        for (r3.setState({ __a: r3.__b = null }); t4 = r3.o.pop(); ) t4.__P = l81, t4.forceUpdate();
-      }
-    };
-    r3.__u++ || 32 & t3.__u || r3.setState({ __a: r3.__b = r3.__v.__k[0] }), n2.then(i3, i3);
-  }, P3.prototype.componentWillUnmount = function() {
-    this.o = [];
-  }, P3.prototype.render = function(n2, e3) {
-    if (this.__b) {
-      if (this.__v.__k) {
-        var r3 = document.createElement("div"), o2 = this.__v.__k[0].__c;
-        this.__v.__k[0] = V2(this.__b, r3, o2.__O = o2.__P);
-      }
-      this.__b = null;
-    }
-    var i3 = e3.__a && k(S, null, n2.fallback);
-    return i3 && (i3.__u &= -33), [k(S, null, e3.__a ? null : n2.children), i3];
-  };
-  var H2 = function(n2, t3, e3) {
-    if (++e3[1] === e3[0] && n2.l.delete(t3), n2.props.revealOrder && ("t" !== n2.props.revealOrder[0] || !n2.l.size)) for (e3 = n2.i; e3; ) {
-      for (; e3.length > 3; ) e3.pop()();
-      if (e3[1] < e3[0]) break;
-      n2.i = e3 = e3[2];
-    }
-  };
-  function Z(n2) {
-    return this.getChildContext = function() {
-      return n2.context;
-    }, n2.children;
-  }
-  function Y(n2) {
-    var e3 = this, r3 = n2.h;
-    if (e3.componentWillUnmount = function() {
-      R(null, e3.v), e3.v = null, e3.h = null;
-    }, e3.h && e3.h !== r3 && e3.componentWillUnmount(), !e3.v) {
-      for (var u4 = e3.__v; null !== u4 && !u4.__m && null !== u4.__; ) u4 = u4.__;
-      e3.h = r3, e3.v = { nodeType: 1, parentNode: r3, childNodes: [], __k: { __m: u4.__m }, contains: function() {
-        return true;
-      }, namespaceURI: r3.namespaceURI, insertBefore: function(n3, t3) {
-        this.childNodes.push(n3), e3.h.insertBefore(n3, t3);
-      }, removeChild: function(n3) {
-        this.childNodes.splice(this.childNodes.indexOf(n3) >>> 1, 1), e3.h.removeChild(n3);
-      } };
-    }
-    R(k(Z, { context: e3.context }, n2.__v), e3.v);
-  }
-  function $2(n2, e3) {
-    var r3 = k(Y, { __v: n2, h: e3 });
-    return r3.containerInfo = e3, r3;
-  }
-  (B3.prototype = new C()).__a = function(n2) {
-    var t3 = this, e3 = j3(t3.__v), r3 = t3.l.get(n2);
-    return r3[0]++, function(u4) {
-      var o2 = function() {
-        t3.props.revealOrder ? (r3.push(u4), H2(t3, n2, r3)) : u4();
-      };
-      e3 ? e3(o2) : o2();
-    };
-  }, B3.prototype.render = function(n2) {
-    this.i = null, this.l = /* @__PURE__ */ new Map();
-    var t3 = F(n2.children);
-    n2.revealOrder && "b" === n2.revealOrder[0] && t3.reverse();
-    for (var e3 = t3.length; e3--; ) this.l.set(t3[e3], this.i = [1, 0, this.i]);
-    return n2.children;
-  }, B3.prototype.componentDidUpdate = B3.prototype.componentDidMount = function() {
-    var n2 = this;
-    this.l.forEach(function(t3, e3) {
-      H2(n2, e3, t3);
-    });
-  };
-  var q3 = "undefined" != typeof Symbol && Symbol.for && /* @__PURE__ */ Symbol.for("react.element") || 60103;
-  var G2 = /^(?:accent|alignment|arabic|baseline|cap|clip(?!PathU)|color|dominant|fill|flood|font|glyph(?!R)|horiz|image(!S)|letter|lighting|marker(?!H|W|U)|overline|paint|pointer|shape|stop|strikethrough|stroke|text(?!L)|transform|underline|unicode|units|v|vector|vert|word|writing|x(?!C))[A-Z]/;
-  var J2 = /^on(Ani|Tra|Tou|BeforeInp|Compo)/;
-  var K2 = /[A-Z0-9]/g;
-  var Q2 = "undefined" != typeof document;
-  var X2 = function(n2) {
-    return ("undefined" != typeof Symbol && "symbol" == typeof /* @__PURE__ */ Symbol() ? /fil|che|rad/ : /fil|che|ra/).test(n2);
-  };
-  function nn(n2, t3, e3) {
-    return null == t3.__k && (t3.textContent = ""), R(n2, t3), "function" == typeof e3 && e3(), n2 ? n2.__c : null;
-  }
-  C.prototype.isReactComponent = true, ["componentWillMount", "componentWillReceiveProps", "componentWillUpdate"].forEach(function(t3) {
-    Object.defineProperty(C.prototype, t3, { configurable: true, get: function() {
-      return this["UNSAFE_" + t3];
-    }, set: function(n2) {
-      Object.defineProperty(this, t3, { configurable: true, writable: true, value: n2 });
+  x.prototype.isReactComponent = true, ["componentWillMount", "componentWillReceiveProps", "componentWillUpdate"].forEach(function(n2) {
+    Object.defineProperty(x.prototype, n2, { configurable: true, get: function() {
+      return this["UNSAFE_" + n2];
+    }, set: function(t3) {
+      Object.defineProperty(this, n2, { configurable: true, writable: true, value: t3 });
     } });
   });
-  var en = l.event;
-  l.event = function(n2) {
-    return en && (n2 = en(n2)), n2.persist = function() {
+  var J2 = n.event;
+  n.event = function(n2) {
+    return J2 && (n2 = J2(n2)), n2.persist = function() {
     }, n2.isPropagationStopped = function() {
       return this.cancelBubble;
     }, n2.isDefaultPrevented = function() {
       return this.defaultPrevented;
     }, n2.nativeEvent = n2;
   };
-  var rn;
-  var un = { configurable: true, get: function() {
+  var K2 = { configurable: true, get: function() {
     return this.class;
   } };
-  var on = l.vnode;
-  l.vnode = function(n2) {
-    "string" == typeof n2.type && (function(n3) {
-      var t3 = n3.props, e3 = n3.type, u4 = {}, o2 = -1 == e3.indexOf("-");
-      for (var i3 in t3) {
-        var l81 = t3[i3];
-        if (!("value" === i3 && "defaultValue" in t3 && null == l81 || Q2 && "children" === i3 && "noscript" === e3 || "class" === i3 || "className" === i3)) {
-          var f4 = i3.toLowerCase();
-          "defaultValue" === i3 && "value" in t3 && null == t3.value ? i3 = "value" : "download" === i3 && true === l81 ? l81 = "" : "translate" === f4 && "no" === l81 ? l81 = false : "o" === f4[0] && "n" === f4[1] ? "ondoubleclick" === f4 ? i3 = "ondblclick" : "onchange" !== f4 || "input" !== e3 && "textarea" !== e3 || X2(t3.type) ? "onfocus" === f4 ? i3 = "onfocusin" : "onblur" === f4 ? i3 = "onfocusout" : J2.test(i3) && (i3 = f4) : f4 = i3 = "oninput" : o2 && G2.test(i3) ? i3 = i3.replace(K2, "-$&").toLowerCase() : null === l81 && (l81 = void 0), "oninput" === f4 && u4[i3 = f4] && (i3 = "oninputCapture"), u4[i3] = l81;
+  var Q2 = n.vnode;
+  n.vnode = function(t3) {
+    if ("string" == typeof t3.type) !(function(t4) {
+      var e4 = t4.props, r4 = t4.type, u3 = {}, i2 = -1 == r4.indexOf("-");
+      for (var o3 in e4) {
+        var f4 = e4[o3];
+        if (!("value" == o3 && "defaultValue" in e4 && null == f4 || H2 && "children" == o3 && "noscript" == r4 || "class" == o3 || "className" == o3)) {
+          if ("style" == o3 && f4 && f4.constructor == Object) {
+            var l23 = void 0;
+            for (var a4 in f4) "number" != typeof f4[a4] || x3.test(a4) || (l23 || (l23 = f4 = w3({}, f4)), f4[a4] += "px");
+          } else if ("defaultValue" == o3 && "value" in e4 && null == e4.value) o3 = "value";
+          else if ("download" == o3 && true === f4) f4 = "";
+          else if ("translate" == o3 && "no" === f4) f4 = false;
+          else if ("o" == o3[0] && "n" == o3[1]) {
+            var c3 = o3.toLowerCase();
+            "ondoubleclick" == c3 ? o3 = "ondblclick" : "onchange" != c3 || "input" != r4 && "textarea" != r4 || Y(e4.type) ? "onfocus" == c3 ? o3 = "onfocusin" : "onblur" == c3 && (o3 = "onfocusout") : c3 = o3 = "oninput", "oninput" == c3 && u3[o3 = c3] && (o3 = "oninputCapture");
+          } else i2 && "children" != o3 && $2.test(o3) ? o3 = o3.replace(z3, "-$&").toLowerCase() : null === f4 && (f4 = void 0);
+          u3[o3] = f4;
         }
       }
-      "select" == e3 && (u4.multiple && Array.isArray(u4.value) && (u4.value = F(t3.children).forEach(function(n4) {
-        n4.props.selected = -1 != u4.value.indexOf(n4.props.value);
-      })), null != u4.defaultValue && (u4.value = F(t3.children).forEach(function(n4) {
-        n4.props.selected = u4.multiple ? -1 != u4.defaultValue.indexOf(n4.props.value) : u4.defaultValue == n4.props.value;
-      }))), t3.class && !t3.className ? (u4.class = t3.class, Object.defineProperty(u4, "className", un)) : t3.className && (u4.class = u4.className = t3.className), n3.props = u4;
-    })(n2), n2.$$typeof = q3, on && on(n2);
+      "select" == r4 && (function(t5, e5) {
+        var r5 = null != e5.defaultValue ? e5.defaultValue : e5.multiple && Array.isArray(e5.value) ? e5.value : null;
+        null != r5 && (e5.value = q(t5.children).forEach(function(n2) {
+          n2.props.selected = e5.multiple ? -1 != r5.indexOf(n2.props.value) : r5 == n2.props.value;
+        }));
+      })(e4, u3), e4.class && !e4.className ? (u3.class = e4.class, Object.defineProperty(u3, "className", K2)) : e4.className && (u3.class = u3.className = e4.className), t4.props = u3;
+    })(t3);
+    else if ("function" == typeof t3.type && ("ref" in t3.props && "prototype" in t3.type && t3.type.prototype.render && (t3.ref = t3.props.ref, delete t3.props.ref), t3.type.defaultProps)) {
+      var e3 = w3({}, t3.props);
+      for (var r3 in t3.type.defaultProps) void 0 === e3[r3] && (e3[r3] = t3.type.defaultProps[r3]);
+      t3.props = e3;
+    }
+    t3.ref && !("ref" in t3.props) && Object.defineProperty(t3.props, "ref", { value: t3.ref, configurable: true, writable: true }), t3.$$typeof = P3, Q2 && Q2(t3);
   };
-  var ln = l.__r;
-  l.__r = function(n2) {
-    ln && ln(n2), rn = n2.__c;
-  };
-  var fn = l.diffed;
-  l.diffed = function(n2) {
-    fn && fn(n2);
-    var t3 = n2.props, e3 = n2.__e;
-    null != e3 && "textarea" === n2.type && "value" in t3 && t3.value !== e3.value && (e3.value = null == t3.value ? "" : t3.value), rn = null;
-  };
-  function hn(n2) {
-    return !!n2 && n2.$$typeof === q3;
+  function sn(n2) {
+    return !!n2 && n2.$$typeof === P3;
   }
   function pn(n2) {
-    return !!n2.__k && (R(null, n2), true);
+    return !!n2.__k && (J(null, n2), true);
   }
-  var bn = function(n2, t3) {
-    var r3, u4 = l.debounceRendering;
-    l.debounceRendering = function(n3) {
-      r3 = n3;
+  var yn = function(n2, t3) {
+    var e3, r3 = n.debounceRendering, i2 = n.__k;
+    n.debounceRendering = function(n3) {
+      e3 = n3;
     };
     try {
-      var o2 = n2(t3);
-      return r3 && r3(), o2;
+      var o3 = n2(t3);
+      return n.__k = void 0, e3 && e3(), o3;
     } finally {
-      l.debounceRendering = u4;
+      n.debounceRendering = r3, n.__k = i2;
     }
   };
 
@@ -598,7 +501,7 @@
     return {
       // eslint-disable-next-line
       render: function(children) {
-        nn(children, container);
+        q3(children, container);
       },
       // eslint-disable-next-line
       unmount: function() {
@@ -715,7 +618,7 @@
   var exoticCalendarRequired = (calendarId, remedy) => `Unknown calendar ${calendarId}; might need ${remedy}`;
   var invalidTimeZone = (calendarId) => invalidEntity("TimeZone", calendarId);
   var outOfBoundsDate = "Out-of-bounds date";
-  var failedParse = (s2) => `Cannot parse: ${s2}`;
+  var failedParse = (s3) => `Cannot parse: ${s3}`;
   var constrainToRange2 = constrainToRange;
   function throwRangeError(message) {
     throw new RangeError(message);
@@ -790,8 +693,8 @@
   }
   function noop() {
   }
-  function capitalize(s2) {
-    return s2[0].toUpperCase() + s2.substring(1);
+  function capitalize(s3) {
+    return s3[0].toUpperCase() + s3.substring(1);
   }
   function createRegExp(meat) {
     return new RegExp(`^${meat}$`);
@@ -799,15 +702,15 @@
   function parseSubsecNano(fracStr) {
     return parseInt(fracStr.padEnd(9, "0"));
   }
-  function parseInt0(s2) {
-    return void 0 === s2 ? 0 : parseInt(s2);
+  function parseInt0(s3) {
+    return void 0 === s3 ? 0 : parseInt(s3);
   }
   function padNumber(digits, num) {
     return String(num).padStart(digits, "0");
   }
   var padNumber2 = /* @__PURE__ */ bindArgs(padNumber, 2);
-  function compareNumbers(a3, b2) {
-    return Math.sign(a3 - b2);
+  function compareNumbers(a4, b2) {
+    return Math.sign(a4 - b2);
   }
   function divFloorBigInt(num, denom) {
     const whole = num / denom;
@@ -1144,14 +1047,14 @@
   }
   var maxDurationSeconds = 2 ** 53;
   var offsetRegExp = /^([+-])([01]\d|2[0-3])(?:(:?)([0-5]\d)(?:\3([0-5]\d)(?:[.,](\d{1,9}))?)?)?$/;
-  function parseOffsetNano(s2) {
-    const offsetNano = parseOffsetNanoMaybe(s2);
-    return void 0 === offsetNano && throwRangeError(failedParse(s2)), offsetNano;
+  function parseOffsetNano(s3) {
+    const offsetNano = parseOffsetNanoMaybe(s3);
+    return void 0 === offsetNano && throwRangeError(failedParse(s3)), offsetNano;
   }
-  function parseOffsetNanoMaybe(s2, onlyHourMinute) {
-    const parts = offsetRegExp.exec(s2);
+  function parseOffsetNanoMaybe(s3, onlyHourMinute) {
+    const parts = offsetRegExp.exec(s3);
     if (parts) {
-      return onlyHourMinute && parts[5] && throwRangeError(failedParse(s2)), /* @__PURE__ */ ((s3) => s3 && "+" !== s3 ? -1 : 1)(parts[1]) * (parseInt(parts[2]) * nanoInHour2 + parseInt0(parts[4]) * nanoInMinute2 + parseInt0(parts[5]) * nanoInSec2 + parseSubsecNano(parts[6] || ""));
+      return onlyHourMinute && parts[5] && throwRangeError(failedParse(s3)), /* @__PURE__ */ ((s4) => s4 && "+" !== s4 ? -1 : 1)(parts[1]) * (parseInt(parts[2]) * nanoInHour2 + parseInt0(parts[4]) * nanoInMinute2 + parseInt0(parts[5]) * nanoInSec2 + parseSubsecNano(parts[6] || ""));
     }
   }
   var dateFieldRefiners = {
@@ -1245,8 +1148,8 @@
   }
   var trailingZerosRE = /0+$/;
   function formatSubsecNano(totalNano, subsecDigits) {
-    let s2 = padNumber(9, totalNano);
-    return s2 = void 0 === subsecDigits ? s2.replace(trailingZerosRE, "") : s2.slice(0, subsecDigits), s2 ? "." + s2 : "";
+    let s3 = padNumber(9, totalNano);
+    return s3 = void 0 === subsecDigits ? s3.replace(trailingZerosRE, "") : s3.slice(0, subsecDigits), s3 ? "." + s3 : "";
   }
   function getSignStr(num) {
     return num < 0 ? "-" : "+";
@@ -1277,7 +1180,7 @@
         ...offsetRecord
       };
     }
-    const normId = "UTC" === upperRawId ? "UTC" : ((rawId2) => (badCharactersRegExp.test(rawId2) && throwRangeError(invalidTimeZone(rawId2)), icuRegExp.test(rawId2) && throwRangeError("Forbidden ICU TimeZone"), rawId2.toLowerCase().split("/").map((part, partI) => (part.length <= 3 || /\d/.test(part)) && !/etc|yap/.test(part) ? part.toUpperCase() : part.replace(/baja|dumont|[a-z]+/g, (a3, i3) => a3.length <= 2 && !partI || "in" === a3 || "chat" === a3 ? a3.toUpperCase() : a3.length > 2 || !i3 ? capitalize(a3).replace(/island|noronha|murdo|rivadavia|urville/, capitalize) : a3)).join("/")))(rawId);
+    const normId = "UTC" === upperRawId ? "UTC" : ((rawId2) => (badCharactersRegExp.test(rawId2) && throwRangeError(invalidTimeZone(rawId2)), icuRegExp.test(rawId2) && throwRangeError("Forbidden ICU TimeZone"), rawId2.toLowerCase().split("/").map((part, partI) => (part.length <= 3 || /\d/.test(part)) && !/etc|yap/.test(part) ? part.toUpperCase() : part.replace(/baja|dumont|[a-z]+/g, (a4, i2) => a4.length <= 2 && !partI || "in" === a4 || "chat" === a4 ? a4.toUpperCase() : a4.length > 2 || !i2 ? capitalize(a4).replace(/island|noronha|murdo|rivadavia|urville/, capitalize) : a4)).join("/")))(rawId);
     return queryNamedTimeZoneRecord(normId);
   });
   var queryNamedTimeZoneRecord = /* @__PURE__ */ memoize((normId) => {
@@ -1859,20 +1762,20 @@
   var toZonedDateTimeISO3 = NativeTemporal ? toZonedDateTimeISO : toZonedDateTimeISO2;
 
   // node_modules/@full-ui/headless-calendar/index.js
-  function addWeeks3(m3, n2) {
-    let a3 = dateToUtcArray(m3);
-    a3[2] += n2 * 7;
-    return arrayToUtcDate(a3);
+  function addWeeks3(m2, n2) {
+    let a4 = dateToUtcArray(m2);
+    a4[2] += n2 * 7;
+    return arrayToUtcDate(a4);
   }
-  function addDays3(m3, n2) {
-    let a3 = dateToUtcArray(m3);
-    a3[2] += n2;
-    return arrayToUtcDate(a3);
+  function addDays3(m2, n2) {
+    let a4 = dateToUtcArray(m2);
+    a4[2] += n2;
+    return arrayToUtcDate(a4);
   }
-  function addMs(m3, n2) {
-    let a3 = dateToUtcArray(m3);
-    a3[6] += n2;
-    return arrayToUtcDate(a3);
+  function addMs(m2, n2) {
+    let a4 = dateToUtcArray(m2);
+    a4[6] += n2;
+    return arrayToUtcDate(a4);
   }
   function diffWeeks4(m0, m1) {
     return diffDays4(m0, m1) / 7;
@@ -1912,51 +1815,51 @@
     }
     return null;
   }
-  function startOfDay4(m3) {
+  function startOfDay4(m2) {
     return arrayToUtcDate([
-      m3.getUTCFullYear(),
-      m3.getUTCMonth(),
-      m3.getUTCDate()
+      m2.getUTCFullYear(),
+      m2.getUTCMonth(),
+      m2.getUTCDate()
     ]);
   }
-  function startOfHour4(m3) {
+  function startOfHour4(m2) {
     return arrayToUtcDate([
-      m3.getUTCFullYear(),
-      m3.getUTCMonth(),
-      m3.getUTCDate(),
-      m3.getUTCHours()
+      m2.getUTCFullYear(),
+      m2.getUTCMonth(),
+      m2.getUTCDate(),
+      m2.getUTCHours()
     ]);
   }
-  function startOfMinute4(m3) {
+  function startOfMinute4(m2) {
     return arrayToUtcDate([
-      m3.getUTCFullYear(),
-      m3.getUTCMonth(),
-      m3.getUTCDate(),
-      m3.getUTCHours(),
-      m3.getUTCMinutes()
+      m2.getUTCFullYear(),
+      m2.getUTCMonth(),
+      m2.getUTCDate(),
+      m2.getUTCHours(),
+      m2.getUTCMinutes()
     ]);
   }
-  function startOfSecond4(m3) {
+  function startOfSecond4(m2) {
     return arrayToUtcDate([
-      m3.getUTCFullYear(),
-      m3.getUTCMonth(),
-      m3.getUTCDate(),
-      m3.getUTCHours(),
-      m3.getUTCMinutes(),
-      m3.getUTCSeconds()
+      m2.getUTCFullYear(),
+      m2.getUTCMonth(),
+      m2.getUTCDate(),
+      m2.getUTCHours(),
+      m2.getUTCMinutes(),
+      m2.getUTCSeconds()
     ]);
   }
   function weekOfYear3(marker, dow, doy) {
     let y3 = marker.getUTCFullYear();
-    let w3 = weekOfGivenYear(marker, y3, dow, doy);
-    if (w3 < 1) {
+    let w4 = weekOfGivenYear(marker, y3, dow, doy);
+    if (w4 < 1) {
       return weekOfGivenYear(marker, y3 - 1, dow, doy);
     }
     let nextW = weekOfGivenYear(marker, y3 + 1, dow, doy);
     if (nextW >= 1) {
-      return Math.min(w3, nextW);
+      return Math.min(w4, nextW);
     }
-    return w3;
+    return w4;
   }
   function weekOfGivenYear(marker, year, dow, doy) {
     let firstWeekStart = arrayToUtcDate([year, 0, 1 + firstWeekOffset(year, dow, doy)]);
@@ -1980,15 +1883,15 @@
       date.getMilliseconds()
     ];
   }
-  function arrayToLocalDate(a3) {
+  function arrayToLocalDate(a4) {
     return new Date(
-      a3[0],
-      a3[1] || 0,
-      a3[2] == null ? 1 : a3[2],
+      a4[0],
+      a4[1] || 0,
+      a4[2] == null ? 1 : a4[2],
       // day of month
-      a3[3] || 0,
-      a3[4] || 0,
-      a3[5] || 0
+      a4[3] || 0,
+      a4[4] || 0,
+      a4[5] || 0
     );
   }
   function dateToUtcArray(date) {
@@ -2002,17 +1905,17 @@
       date.getUTCMilliseconds()
     ];
   }
-  function arrayToUtcDate(a3) {
-    if (a3.length === 1) {
-      a3 = a3.concat([0]);
+  function arrayToUtcDate(a4) {
+    if (a4.length === 1) {
+      a4 = a4.concat([0]);
     }
-    return new Date(Date.UTC(...a3));
+    return new Date(Date.UTC(...a4));
   }
-  function isValidDate(m3) {
-    return !isNaN(m3.valueOf());
+  function isValidDate(m2) {
+    return !isNaN(m2.valueOf());
   }
-  function timeAsMs(m3) {
-    return m3.getUTCHours() * 1e3 * 60 * 60 + m3.getUTCMinutes() * 1e3 * 60 + m3.getUTCSeconds() * 1e3 + m3.getUTCMilliseconds();
+  function timeAsMs(m2) {
+    return m2.getUTCHours() * 1e3 * 60 * 60 + m2.getUTCMinutes() * 1e3 * 60 + m2.getUTCSeconds() * 1e3 + m2.getUTCMilliseconds();
   }
   var calendarSystemClassMap = {};
   function registerCalendarSystem(name, theClass) {
@@ -2059,11 +1962,11 @@
   function invertRanges(ranges, constraintRange) {
     let invertedRanges = [];
     let { start } = constraintRange;
-    let i3;
+    let i2;
     let dateRange;
     ranges.sort(compareRanges);
-    for (i3 = 0; i3 < ranges.length; i3 += 1) {
-      dateRange = ranges[i3];
+    for (i2 = 0; i2 < ranges.length; i2 += 1) {
+      dateRange = ranges[i2];
       if (dateRange.start > start) {
         invertedRanges.push({ start, end: dateRange.start });
       }
@@ -2117,19 +2020,19 @@
     return date;
   }
   function expandZonedInstant(dateInfo, calendarSystem) {
-    let a3 = calendarSystem.markerToArray(dateInfo.marker);
+    let a4 = calendarSystem.markerToArray(dateInfo.marker);
     return {
       marker: dateInfo.marker,
       instantMs: dateInfo.instantMs,
       timeZoneOffset: (dateInfo.marker.valueOf() - dateInfo.instantMs) / 6e4,
-      array: a3,
-      year: a3[0],
-      month: a3[1],
-      day: a3[2],
-      hour: a3[3],
-      minute: a3[4],
-      second: a3[5],
-      millisecond: a3[6]
+      array: a4,
+      year: a4[0],
+      month: a4[1],
+      day: a4[2],
+      hour: a4[3],
+      minute: a4[4],
+      second: a4[5],
+      millisecond: a4[6]
     };
   }
   function createVerboseFormattingArg(start, end, context) {
@@ -2147,8 +2050,8 @@
     return n2 % 1 === 0;
   }
   function padStart(val, len) {
-    let s2 = String(val);
-    return "000".substr(0, len - s2.length) + s2;
+    let s3 = String(val);
+    return "000".substr(0, len - s3.length) + s3;
   }
   var INTERNAL_UNITS = ["years", "months", "days", "milliseconds"];
   var PARSE_RE = /^(-?)(?:(\d+)\.)?(\d+):(\d\d)(?::(\d\d)(?:\.(\d\d\d))?)?/;
@@ -2164,18 +2067,18 @@
     }
     return null;
   }
-  function parseString(s2) {
-    let m3 = PARSE_RE.exec(s2);
-    if (m3) {
-      let sign = m3[1] ? -1 : 1;
+  function parseString(s3) {
+    let m2 = PARSE_RE.exec(s3);
+    if (m2) {
+      let sign = m2[1] ? -1 : 1;
       return {
         years: 0,
         months: 0,
-        days: sign * (m3[2] ? parseInt(m3[2], 10) : 0),
-        milliseconds: sign * ((m3[3] ? parseInt(m3[3], 10) : 0) * 60 * 60 * 1e3 + // hours
-        (m3[4] ? parseInt(m3[4], 10) : 0) * 60 * 1e3 + // minutes
-        (m3[5] ? parseInt(m3[5], 10) : 0) * 1e3 + // seconds
-        (m3[6] ? parseInt(m3[6], 10) : 0))
+        days: sign * (m2[2] ? parseInt(m2[2], 10) : 0),
+        milliseconds: sign * ((m2[3] ? parseInt(m2[3], 10) : 0) * 60 * 60 * 1e3 + // hours
+        (m2[4] ? parseInt(m2[4], 10) : 0) * 60 * 1e3 + // minutes
+        (m2[5] ? parseInt(m2[5], 10) : 0) * 1e3 + // seconds
+        (m2[6] ? parseInt(m2[6], 10) : 0))
       };
     }
     return null;
@@ -2239,8 +2142,8 @@
   }
   function wholeDivideDurations(numerator, denominator) {
     let res = null;
-    for (let i3 = 0; i3 < INTERNAL_UNITS.length; i3 += 1) {
-      let unit = INTERNAL_UNITS[i3];
+    for (let i2 = 0; i2 < INTERNAL_UNITS.length; i2 += 1) {
+      let unit = INTERNAL_UNITS[i2];
       if (denominator[unit]) {
         let localRes = numerator[unit] / denominator[unit];
         if (!isInt(localRes) || res !== null && res !== localRes) {
@@ -2284,19 +2187,19 @@
     return { unit: "millisecond", value: 0 };
   }
   function buildIsoString(marker, timeZoneOffset, stripZeroTime = false) {
-    let s2 = marker.toISOString();
-    s2 = s2.replace(".000", "");
+    let s3 = marker.toISOString();
+    s3 = s3.replace(".000", "");
     if (stripZeroTime) {
-      s2 = s2.replace("T00:00:00Z", "");
+      s3 = s3.replace("T00:00:00Z", "");
     }
-    if (s2.length > 10) {
+    if (s3.length > 10) {
       if (timeZoneOffset == null) {
-        s2 = s2.replace("Z", "");
+        s3 = s3.replace("Z", "");
       } else if (timeZoneOffset !== 0) {
-        s2 = s2.replace("Z", formatTimeZoneOffset(timeZoneOffset, true));
+        s3 = s3.replace("Z", formatTimeZoneOffset(timeZoneOffset, true));
       }
     }
-    return s2;
+    return s3;
   }
   function formatDayString(marker) {
     return marker.toISOString().replace(/T.*$/, "");
@@ -2315,25 +2218,25 @@
     return `GMT${sign}${hours}${mins ? `:${padStart(mins, 2)}` : ""}`;
   }
   function joinDateTimeFormatParts(parts) {
-    let s2 = "";
+    let s3 = "";
     for (const part of parts) {
-      s2 += part.value;
+      s3 += part.value;
     }
-    return s2;
+    return s3;
   }
   var ISO_RE = /^\s*(\d{4})(-?(\d{2})(-?(\d{2})([T ](\d{2}):?(\d{2})(:?(\d{2})(\.(\d+))?)?(Z|(([-+])(\d{2})(:?(\d{2}))?))?)?)?)?$/;
   function parse(str) {
-    let m3 = ISO_RE.exec(str);
-    if (m3) {
-      let marker = new Date(Date.UTC(Number(m3[1]), m3[3] ? Number(m3[3]) - 1 : 0, Number(m3[5] || 1), Number(m3[7] || 0), Number(m3[8] || 0), Number(m3[10] || 0), m3[12] ? Number(`0.${m3[12]}`) * 1e3 : 0));
+    let m2 = ISO_RE.exec(str);
+    if (m2) {
+      let marker = new Date(Date.UTC(Number(m2[1]), m2[3] ? Number(m2[3]) - 1 : 0, Number(m2[5] || 1), Number(m2[7] || 0), Number(m2[8] || 0), Number(m2[10] || 0), m2[12] ? Number(`0.${m2[12]}`) * 1e3 : 0));
       if (isValidDate(marker)) {
         let timeZoneOffset = null;
-        if (m3[13]) {
-          timeZoneOffset = (m3[15] === "-" ? -1 : 1) * (Number(m3[16] || 0) * 60 + Number(m3[18] || 0));
+        if (m2[13]) {
+          timeZoneOffset = (m2[15] === "-" ? -1 : 1) * (Number(m2[16] || 0) * 60 + Number(m2[18] || 0));
         }
         return {
           marker,
-          isTimeUnspecified: !m3[6],
+          isTimeUnspecified: !m2[6],
           timeZoneOffset
         };
       }
@@ -2395,8 +2298,8 @@
       }
       return { marker, isTimeUnspecified: false, instantMs };
     }
-    parse(s2) {
-      let parts = parse(s2);
+    parse(s3) {
+      let parts = parse(s3);
       if (parts === null) {
         return null;
       }
@@ -2420,30 +2323,30 @@
     }
     // Adding / Subtracting
     add(marker, dur) {
-      let a3 = this.calendarSystem.markerToArray(marker);
-      a3[0] += dur.years;
-      a3[1] += dur.months;
-      a3[2] += dur.days;
-      a3[6] += dur.milliseconds;
-      return this.calendarSystem.arrayToMarker(a3);
+      let a4 = this.calendarSystem.markerToArray(marker);
+      a4[0] += dur.years;
+      a4[1] += dur.months;
+      a4[2] += dur.days;
+      a4[6] += dur.milliseconds;
+      return this.calendarSystem.arrayToMarker(a4);
     }
     subtract(marker, dur) {
-      let a3 = this.calendarSystem.markerToArray(marker);
-      a3[0] -= dur.years;
-      a3[1] -= dur.months;
-      a3[2] -= dur.days;
-      a3[6] -= dur.milliseconds;
-      return this.calendarSystem.arrayToMarker(a3);
+      let a4 = this.calendarSystem.markerToArray(marker);
+      a4[0] -= dur.years;
+      a4[1] -= dur.months;
+      a4[2] -= dur.days;
+      a4[6] -= dur.milliseconds;
+      return this.calendarSystem.arrayToMarker(a4);
     }
     addYears(marker, n2) {
-      let a3 = this.calendarSystem.markerToArray(marker);
-      a3[0] += n2;
-      return this.calendarSystem.arrayToMarker(a3);
+      let a4 = this.calendarSystem.markerToArray(marker);
+      a4[0] += n2;
+      return this.calendarSystem.arrayToMarker(a4);
     }
     addMonths(marker, n2) {
-      let a3 = this.calendarSystem.markerToArray(marker);
-      a3[1] += n2;
-      return this.calendarSystem.arrayToMarker(a3);
+      let a4 = this.calendarSystem.markerToArray(marker);
+      a4[1] += n2;
+      return this.calendarSystem.arrayToMarker(a4);
     }
     // Diffing Whole Units
     diffWholeYears(m0, m1) {
@@ -2516,46 +2419,46 @@
     }
     // Start-Of
     // these DON'T return zoned-dates. only UTC start-of dates
-    startOf(m3, unit) {
+    startOf(m2, unit) {
       if (unit === "year") {
-        return this.startOfYear(m3);
+        return this.startOfYear(m2);
       }
       if (unit === "month") {
-        return this.startOfMonth(m3);
+        return this.startOfMonth(m2);
       }
       if (unit === "week") {
-        return this.startOfWeek(m3);
+        return this.startOfWeek(m2);
       }
       if (unit === "day") {
-        return startOfDay4(m3);
+        return startOfDay4(m2);
       }
       if (unit === "hour") {
-        return startOfHour4(m3);
+        return startOfHour4(m2);
       }
       if (unit === "minute") {
-        return startOfMinute4(m3);
+        return startOfMinute4(m2);
       }
       if (unit === "second") {
-        return startOfSecond4(m3);
+        return startOfSecond4(m2);
       }
       return null;
     }
-    startOfYear(m3) {
+    startOfYear(m2) {
       return this.calendarSystem.arrayToMarker([
-        this.calendarSystem.getMarkerYear(m3)
+        this.calendarSystem.getMarkerYear(m2)
       ]);
     }
-    startOfMonth(m3) {
+    startOfMonth(m2) {
       return this.calendarSystem.arrayToMarker([
-        this.calendarSystem.getMarkerYear(m3),
-        this.calendarSystem.getMarkerMonth(m3)
+        this.calendarSystem.getMarkerYear(m2),
+        this.calendarSystem.getMarkerMonth(m2)
       ]);
     }
-    startOfWeek(m3) {
+    startOfWeek(m2) {
       return this.calendarSystem.arrayToMarker([
-        this.calendarSystem.getMarkerYear(m3),
-        this.calendarSystem.getMarkerMonth(m3),
-        m3.getUTCDate() - (m3.getUTCDay() - this.weekDow + 7) % 7
+        this.calendarSystem.getMarkerYear(m2),
+        this.calendarSystem.getMarkerMonth(m2),
+        m2.getUTCDate() - (m2.getUTCDay() - this.weekDow + 7) % 7
       ]);
     }
     // Week Number
@@ -2613,24 +2516,24 @@
         Date.UTC(zdt.year, zdt.month - 1, zdt.day, zdt.hour, zdt.minute, zdt.second, zdt.millisecond)
       );
     }
-    offsetForMarker(m3) {
+    offsetForMarker(m2) {
       if (this.timeZone === "local") {
-        return -arrayToLocalDate(dateToUtcArray(m3)).getTimezoneOffset();
+        return -arrayToLocalDate(dateToUtcArray(m2)).getTimezoneOffset();
       }
       if (this.timeZone === "UTC") {
         return 0;
       }
-      return offsetNanoseconds3(toZonedDateTime(create(m3.getUTCFullYear(), m3.getUTCMonth() + 1, m3.getUTCDate(), m3.getUTCHours(), m3.getUTCMinutes(), m3.getUTCSeconds(), m3.getUTCMilliseconds()), this.timeZone)) / (1e9 * 60);
+      return offsetNanoseconds3(toZonedDateTime(create(m2.getUTCFullYear(), m2.getUTCMonth() + 1, m2.getUTCDate(), m2.getUTCHours(), m2.getUTCMinutes(), m2.getUTCSeconds(), m2.getUTCMilliseconds()), this.timeZone)) / (1e9 * 60);
     }
     // Conversion
-    toDate(m3) {
+    toDate(m2) {
       if (this.timeZone === "local") {
-        return arrayToLocalDate(dateToUtcArray(m3));
+        return arrayToLocalDate(dateToUtcArray(m2));
       }
       if (this.timeZone === "UTC") {
-        return new Date(m3.valueOf());
+        return new Date(m2.valueOf());
       }
-      return new Date(toZonedDateTime(create(m3.getUTCFullYear(), m3.getUTCMonth() + 1, m3.getUTCDate(), m3.getUTCHours(), m3.getUTCMinutes(), m3.getUTCSeconds(), m3.getUTCMilliseconds()), this.timeZone).epochMilliseconds);
+      return new Date(toZonedDateTime(create(m2.getUTCFullYear(), m2.getUTCMonth() + 1, m2.getUTCDate(), m2.getUTCHours(), m2.getUTCMinutes(), m2.getUTCSeconds(), m2.getUTCMilliseconds()), this.timeZone).epochMilliseconds);
     }
   };
   var EXTENDED_SETTINGS = /* @__PURE__ */ new Set([
@@ -2734,27 +2637,27 @@
     for (const part of parts) {
       const isLiteral = part.type === "literal";
       if (isLiteral || part.type === "dayPeriod") {
-        let s2 = part.value;
-        s2 = s2.replace(LTR_RE, "");
+        let s3 = part.value;
+        s3 = s3.replace(LTR_RE, "");
         if (extendedOptions.omitCommas) {
-          s2 = s2.replace(COMMA_RE, "");
+          s3 = s3.replace(COMMA_RE, "");
         }
         if (!isLiteral) {
           const { meridiem } = extendedOptions;
           if (meridiem === false) {
-            s2 = s2.replace(MERIDIEM_RE, "");
+            s3 = s3.replace(MERIDIEM_RE, "");
           } else if (meridiem === "narrow") {
-            s2 = s2.replace(MERIDIEM_RE, (_m0, m1) => m1.toLocaleLowerCase());
+            s3 = s3.replace(MERIDIEM_RE, (_m0, m1) => m1.toLocaleLowerCase());
           } else if (meridiem === "short") {
-            s2 = s2.replace(MERIDIEM_RE, (_m0, m1) => `${m1.toLocaleLowerCase()}m`);
+            s3 = s3.replace(MERIDIEM_RE, (_m0, m1) => `${m1.toLocaleLowerCase()}m`);
           } else if (meridiem === "lowercase") {
-            s2 = s2.replace(MERIDIEM_RE, (m0) => m0.toLocaleLowerCase());
+            s3 = s3.replace(MERIDIEM_RE, (m0) => m0.toLocaleLowerCase());
           }
           if (priorLiteral) {
             priorLiteral.value = priorLiteral.value.trimEnd();
           }
         }
-        part.value = s2;
+        part.value = s3;
       }
       priorLiteral = isLiteral ? part : void 0;
     }
@@ -2856,10 +2759,10 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/2b142f73.js
-  var classNames = { "z0": "fc-5r", "z1": "fc-de", "z2": "fc-h9", "z3": "fc-Ox", "z4": "fc-4g", "z5": "fc-zk", "z1000": "fc-a0", "z9999": "fc-ql", "focusZ2": "fc-RJ", "popoverZ": "fc-7k", "isolate": "fc-tX", "borderBoxRoot": "fc-Wz", "notAllowed": "fc-NA", "noScrollbars": "fc-vt", "noShrink": "fc-YA", "calendarScreenRoot": "fc-uw", "safeTiles": "fc-De", "calendarPrintRoot": "fc-ZA", "cursorPointer": "fc-jF", "cursorResizeT": "fc-TD", "cursorResizeB": "fc-3Z", "cursorResizeS": "fc-dx", "cursorResizeE": "fc-ec", "cursorColResizer": "fc-AA", "hit": "fc-ai", "hitX": "fc-bx", "hitY": "fc-i9", "hitXSkinny": "fc-hx", "selectNone": "fc-fg", "borderless": "fc-4z", "borderlessX": "fc-ca", "borderlessY": "fc-Zq", "borderlessTop": "fc-Im", "borderlessBottom": "fc-67", "borderlessStart": "fc-MR", "borderlessEnd": "fc-Y4", "flexRow": "fc-lJ", "flexCol": "fc-Xt", "grow": "fc-0U", "liquid": "fc-6W", "minHeight0": "fc-jx", "liquidX": "fc-p5", "printTable": "fc-wU", "noPadding": "fc-jj", "noPaddingY": "fc-jf", "noMargin": "fc-Kp", "noMarginY": "fc-G5", "noMarginX": "fc-Ut", "whiteSpaceNoWrap": "fc-Eu", "whiteSpacePre": "fc-Ex", "overflowAnchorNone": "fc-FS", "pointerEventsNone": "fc-A2", "crop": "fc-ip", "cropNowrap": "fc-i0", "rel": "fc-hC", "abs": "fc-My", "start0": "fc-X7", "end0": "fc-WB", "fill": "fc-YR", "fillTop": "fc-dz", "fillX": "fc-Db", "fillY": "fc-QB", "fillStart": "fc-3q", "sticky": "fc-Jx", "stickyT": "fc-Gm", "stickyS": "fc-HK", "tableHeaderSticky": "fc-cF", "contentBox": "fc-KX", "offscreen": "fc-Gb", "srOnly": "fc-8Z", "alignCenter": "fc-Id", "alignStart": "fc-PS", "alignEnd": "fc-Ot", "footerScrollbarSticky": "fc-Sm", "footerScrollbar": "fc-Rw", "breakInsideAvoid": "fc-AH", "printCellContentMinHeight": "fc-Xq", "flowRoot": "fc-sr", "internalTimelineSlot": "fc-Lg", "internalEvent": "fc-Bq", "internalEventMirror": "fc-Nb", "internalEventDraggable": "fc-Wg", "internalEventSelected": "fc-nT", "internalEventResizable": "fc-sK", "internalEventResizer": "fc-LZ", "internalEventResizerStart": "fc-k1", "internalEventResizerEnd": "fc-CC", "internalBgEvent": "fc-Wh", "internalMoreLink": "fc-ju", "internalNavLink": "fc-2b", "internalPopover": "fc-bK", "internalView": "fc-wB", "internalScroller": "fc-TW" };
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/234c1382.js
+  var classNames = { "z0": "fc-ju", "z1": "fc-Tr", "z2": "fc-wz", "z3": "fc-I3", "z4": "fc-X4", "z5": "fc-qG", "z1000": "fc-Ci", "z9999": "fc-xp", "focusZ2": "fc-z8", "isolate": "fc-PS", "borderBoxRoot": "fc-RV", "notAllowed": "fc-CL", "noScrollbars": "fc-2q", "noShrink": "fc-35", "calendarScreenRoot": "fc-Ae", "safeTiles": "fc-xw", "calendarPrintRoot": "fc-vZ", "cursorPointer": "fc-mO", "cursorResizeT": "fc-DT", "cursorResizeB": "fc-Cc", "cursorResizeS": "fc-xC", "cursorResizeE": "fc-qT", "cursorColResizer": "fc-tv", "hit": "fc-uZ", "hitX": "fc-xT", "hitY": "fc-qY", "hitXSkinny": "fc-PY", "selectNone": "fc-Zg", "borderless": "fc-Xa", "borderlessX": "fc-Pp", "borderlessY": "fc-fu", "borderlessTop": "fc-Yo", "borderlessBottom": "fc-G7", "borderlessStart": "fc-os", "borderlessEnd": "fc-W4", "flexRow": "fc-RQ", "flexCol": "fc-aV", "flexWrap": "fc-M0", "justifyBetween": "fc-YG", "grow": "fc-jC", "liquid": "fc-DW", "minHeight0": "fc-UV", "liquidX": "fc-vK", "printTable": "fc-F1", "noPadding": "fc-NA", "noPaddingY": "fc-BB", "noMargin": "fc-zc", "noMarginY": "fc-B5", "noMarginX": "fc-Sn", "whiteSpaceNoWrap": "fc-i5", "whiteSpacePre": "fc-am", "overflowAnchorNone": "fc-hy", "pointerEventsNone": "fc-fs", "crop": "fc-OQ", "cropNowrap": "fc-iF", "rel": "fc-Lc", "abs": "fc-s9", "start0": "fc-NX", "end0": "fc-Ap", "fill": "fc-JI", "fillTop": "fc-e8", "fillX": "fc-v8", "fillY": "fc-VY", "fillStart": "fc-Ni", "sticky": "fc-Mc", "stickyT": "fc-r3", "stickyS": "fc-Sk", "tableHeaderSticky": "fc-S7", "contentBox": "fc-8u", "offscreen": "fc-Ww", "srOnly": "fc-87", "alignCenter": "fc-NE", "alignStart": "fc-d3", "alignEnd": "fc-4n", "footerScrollbarSticky": "fc-HF", "footerScrollbar": "fc-JY", "breakInsideAvoid": "fc-s5", "printCellContentMinHeight": "fc-eh", "flowRoot": "fc-Jd", "internalTimelineSlot": "fc-I0", "internalEvent": "fc-Ga", "internalEventMirror": "fc-TL", "internalEventDraggable": "fc-Fy", "internalEventSelected": "fc-wU", "internalEventResizable": "fc-Ix", "internalEventResizer": "fc-b2", "internalEventResizerStart": "fc-HS", "internalEventResizerEnd": "fc-V6", "internalBgEvent": "fc-Ym", "internalMoreLink": "fc-ie", "internalNavLink": "fc-B9", "internalPopover": "fc-fH", "internalView": "fc-fr", "internalScroller": "fc-ub" };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/03367050.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f5d9e729.js
   function joinClassNames(...args) {
     return args.filter(Boolean).join(" ");
   }
@@ -2867,7 +2770,7 @@
     return frac * 100 + "%";
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3954681c.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7216522f.js
   function createFormatter(input) {
     if (typeof input === "object" && input) {
       return new NativeDateFormatter(input);
@@ -2958,7 +2861,7 @@
   function parseFieldSpecs(input) {
     let specs = [];
     let tokens = [];
-    let i3;
+    let i2;
     let token;
     if (typeof input === "string") {
       tokens = input.split(/\s*,\s*/);
@@ -2967,8 +2870,8 @@
     } else if (Array.isArray(input)) {
       tokens = input;
     }
-    for (i3 = 0; i3 < tokens.length; i3 += 1) {
-      token = tokens[i3];
+    for (i2 = 0; i2 < tokens.length; i2 += 1) {
+      token = tokens[i2];
       if (typeof token === "string") {
         specs.push(token.charAt(0) === "-" ? { field: token.substring(1), order: -1 } : { field: token, order: 1 });
       } else if (typeof token === "function") {
@@ -2978,10 +2881,10 @@
     return specs;
   }
   function compareByFieldSpecs(obj0, obj1, fieldSpecs) {
-    let i3;
+    let i2;
     let cmp;
-    for (i3 = 0; i3 < fieldSpecs.length; i3 += 1) {
-      cmp = compareByFieldSpec(obj0, obj1, fieldSpecs[i3]);
+    for (i2 = 0; i2 < fieldSpecs.length; i2 += 1) {
+      cmp = compareByFieldSpec(obj0, obj1, fieldSpecs[i2]);
       if (cmp) {
         return cmp;
       }
@@ -2994,20 +2897,20 @@
     }
     return flexibleCompare(obj0[fieldSpec.field], obj1[fieldSpec.field]) * (fieldSpec.order || 1);
   }
-  function flexibleCompare(a3, b2) {
-    if (!a3 && !b2) {
+  function flexibleCompare(a4, b2) {
+    if (!a4 && !b2) {
       return 0;
     }
     if (b2 == null) {
       return -1;
     }
-    if (a3 == null) {
+    if (a4 == null) {
       return 1;
     }
-    if (typeof a3 === "string" || typeof b2 === "string") {
-      return String(a3).localeCompare(String(b2));
+    if (typeof a4 === "string" || typeof b2 === "string") {
+      return String(a4).localeCompare(String(b2));
     }
-    return a3 - b2;
+    return a4 - b2;
   }
   function formatWithOrdinals(formatter, args, fallbackText) {
     if (typeof formatter === "function") {
@@ -3018,8 +2921,8 @@
     }
     return fallbackText;
   }
-  function valuesIdentical(a3, b2) {
-    return a3 === b2;
+  function valuesIdentical(a4, b2) {
+    return a4 === b2;
   }
   function computeViewBorderless(options) {
     const borderless = options.borderless;
@@ -3044,8 +2947,8 @@
   }
   function flatMapArray(inputs, mapFunc) {
     const res = [];
-    for (let i3 = 0; i3 < inputs.length; i3 += 1) {
-      const output = mapFunc(inputs[i3], i3);
+    for (let i2 = 0; i2 < inputs.length; i2 += 1) {
+      const output = mapFunc(inputs[i2], i2);
       if (Array.isArray(output)) {
         for (const subOutput of output) {
           res.push(subOutput);
@@ -3067,12 +2970,12 @@
       return true;
     }
     let len = array0.length;
-    let i3;
+    let i2;
     if (len !== array1.length) {
       return false;
     }
-    for (i3 = 0; i3 < len; i3 += 1) {
-      if (!itemsEqual(array0[i3], array1[i3])) {
+    for (i2 = 0; i2 < len; i2 += 1) {
+      if (!itemsEqual(array0[i2], array1[i2])) {
         return false;
       }
     }
@@ -3096,15 +2999,15 @@
     return newHash;
   }
   function hashValuesToArray(obj) {
-    let a3 = [];
+    let a4 = [];
     for (let key in obj) {
-      a3.push(obj[key]);
+      a4.push(obj[key]);
     }
-    return a3;
+    return a4;
   }
-  function arrayToHash(a3) {
+  function arrayToHash(a4) {
     let hash = {};
-    for (let item of a3) {
+    for (let item of a4) {
       hash[item] = true;
     }
     return hash;
@@ -3243,11 +3146,19 @@
      */
     buttons: identity,
     /**
-     * Custom toolbar elements keyed by name, each a content injection input. Reference the names in
+     * Custom toolbar elements keyed by name, each a content injection input receiving
+     * `ToolbarElementInfo`, or `true` to have `toolbarElementContent` draw it. Reference the names in
      * `headerToolbar` or `footerToolbar` alongside buttons and `title`.
      * @see https://fullcalendar.io/docs/toolbarElements
      */
     toolbarElements: identity,
+    /**
+     * The content of every custom toolbar element declared in `toolbarElements`, receiving
+     * `ToolbarElementInfo`, so one generator, Vue slot or Angular template can draw them all by the
+     * element's `name`. An element's own content wins over it, and can return `true` to fall back to it.
+     * @see https://fullcalendar.io/docs/toolbarElementContent
+     */
+    toolbarElementContent: identity,
     /**
      * Text for the toolbar's `prev` button. Defined by the locale; only visible when the button
      * displays text (see `buttonDisplay`).
@@ -3344,6 +3255,15 @@
      */
     buttonClass: refineClassNameGenerator,
     /**
+     * The icon of every toolbar button that shows one, receiving `ButtonInfo`, so one generator, Vue
+     * slot or Angular template can draw them all by the button's `name`. A button's own `iconContent`
+     * or `iconClass` wins over it, and its `iconContent` can return `true` to fall back to it. Doesn't
+     * decide which buttons show an icon: with `buttonDisplay: 'auto'`, only a button's own icon does,
+     * so set `display: 'icon'` on the buttons this draws.
+     * @see https://fullcalendar.io/docs/buttonIconContent
+     */
+    buttonIconContent: identity,
+    /**
      * The duration assumed for all-day events that have no `end`. The event's actual `end` stays unset
      * unless `forceEventDuration` is `true`.
      * @see https://fullcalendar.io/docs/defaultAllDayEventDuration
@@ -3413,6 +3333,14 @@
      * @see https://fullcalendar.io/docs/footerToolbar
      */
     footerToolbar: identity,
+    /**
+     * How the header and footer toolbars arrange their sections. `'wrap'` lays them out in a row,
+     * spaced apart, wrapping onto a new line when they don't fit; the stock themes set it. `'none'`, the
+     * default, adds no layout, so `toolbarClass` and `toolbarSectionClass` arrange them, breakpoints
+     * included. Class generators for the toolbar and its sections receive it as `layout`.
+     * @see https://fullcalendar.io/docs/toolbarLayout
+     */
+    toolbarLayout: String,
     /**
      * Whether events without an `end` get one assigned, computed from `defaultTimedEventDuration` or
      * `defaultAllDayEventDuration`.
@@ -3734,6 +3662,7 @@
      * The calendar's color scheme, such as `'light'` or `'dark'`, applied to its root element,
      * popovers, and drag mirrors as a `data-color-scheme` attribute. If unset, the scheme is inherited
      * from an ancestor's `data-color-scheme` attribute.
+     * For the Web Component, set `data-color-scheme` on `<full-calendar>` or an ancestor to switch the page palette.
      * @see https://fullcalendar.io/docs/color-palettes
      */
     colorScheme: String,
@@ -4960,7 +4889,23 @@
      * function that receives `SingleMonthHeaderInfo` and returns one.
      * @see https://fullcalendar.io/docs/single-month-header-render-hooks
      */
-    singleMonthHeaderInnerClass: refineClassNameGenerator
+    singleMonthHeaderInnerClass: refineClassNameGenerator,
+    /**
+     * Class names for the view element: everything between the toolbars. A string, or a function that
+     * receives `ViewDisplayInfo` and returns one. Can differ per view, in a `views` entry.
+     * @see https://fullcalendar.io/docs/view-render-hooks
+     */
+    viewClass: refineClassNameGenerator,
+    /**
+     * Called right after each `view` part's element is added to the DOM.
+     * @see https://fullcalendar.io/docs/view-render-hooks
+     */
+    viewDidMount: identity,
+    /**
+     * Called right before each `view` part's element is removed from the DOM.
+     * @see https://fullcalendar.io/docs/view-render-hooks
+     */
+    viewWillUnmount: identity
   };
   var BASE_OPTION_DEFAULTS = {
     buttonDisplay: "auto",
@@ -4998,6 +4943,7 @@
     eventOrder: "start,-duration,allDay,title",
     eventSlicing: true,
     eventPrintLayout: "auto",
+    toolbarLayout: "none",
     popoverFormat: { month: "long", day: "numeric", year: "numeric" },
     longPressDelay: 1e3,
     eventDragMinDistance: 5,
@@ -5180,21 +5126,11 @@
      */
     className: refineClassNameGenerator,
     /**
-     * Class names for the view element: everything between the toolbars. A string, or a function that
-     * receives `ViewDisplayInfo` and returns one.
-     * @see https://fullcalendar.io/docs/view-render-hooks
+     * Class names for the calendar root, its popovers, and the floating copy of a dragged event.
+     * Use a space-separated string to share styles such as CSS variables across these elements.
+     * @see https://fullcalendar.io/docs/scopeClass
      */
-    viewClass: refineClassNameGenerator,
-    /**
-     * Called right after each `view` part's element is added to the DOM.
-     * @see https://fullcalendar.io/docs/view-render-hooks
-     */
-    viewDidMount: identity,
-    /**
-     * Called right before each `view` part's element is removed from the DOM.
-     * @see https://fullcalendar.io/docs/view-render-hooks
-     */
-    viewWillUnmount: identity,
+    scopeClass: refineClassName,
     /**
      * Per-view settings and custom view definitions, keyed by view name (such as `timeGridWeek`), view
      * type (such as `timeGrid`), or duration unit (such as `week`, for every one-week view). A custom
@@ -5279,6 +5215,9 @@
     headerToolbar: isMaybePropsEqualShallow,
     footerToolbar: isMaybePropsEqualShallow,
     buttons: isMaybePropsEqualDepth1,
+    toolbarElements: isMaybePropsEqualShallow,
+    // an equal-but-new value, like `{ search: true }` from a React rerender
+    locales: isMaybeArraysEqual,
     plugins: isMaybeArraysEqual,
     events: isMaybeArraysEqual,
     eventSources: isMaybeArraysEqual,
@@ -5419,8 +5358,8 @@
     return diffDayAndTime(date0, date1);
   }
   function parseRecurring(refined, defaultAllDay, dateEnv, recurringTypes) {
-    for (let i3 = 0; i3 < recurringTypes.length; i3 += 1) {
-      let parsed = recurringTypes[i3].parse(refined, dateEnv);
+    for (let i2 = 0; i2 < recurringTypes.length; i2 += 1) {
+      let parsed = recurringTypes[i2].parse(refined, dateEnv);
       if (parsed) {
         let { allDay } = refined;
         if (allDay == null) {
@@ -5436,7 +5375,7 @@
           allDay,
           duration: parsed.duration,
           typeData: parsed.typeData,
-          typeId: i3
+          typeId: i2
         };
       }
     }
@@ -6636,7 +6575,7 @@
     return ["div", attrs, eventInteractive];
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/6ef0f038.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/74d77dcc.js
   var classNamesRe = /(^c|C)lass(Name)?$/;
   var contentRe = /Content$/;
   var lifecycleRe = /(DidMount|WillUnmount)$/;
@@ -6733,8 +6672,8 @@
       if (count0 !== count1) {
         return false;
       }
-      for (let i3 = 0; i3 < count0; i3++) {
-        if (!(parts0[i3] === parts1[i3] || isMergedPropsEqual(parts0[i3], parts1[i3]))) {
+      for (let i2 = 0; i2 < count0; i2++) {
+        if (!(parts0[i2] === parts1[i2] || isMergedPropsEqual(parts0[i2], parts1[i2]))) {
           return false;
         }
       }
@@ -6743,8 +6682,7 @@
     return false;
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/36d3f54a.js
-  var globalLocales = [];
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/52c18a2e.js
   var MINIMAL_RAW_EN_LOCALE = {
     code: "en",
     week: {
@@ -6788,6 +6726,9 @@
       return `Show ${eventCnt} more event${eventCnt === 1 ? "" : "s"}`;
     }
   };
+
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/14325e65.js
+  var globalLocales = [];
   function organizeRawLocales(explicitRawLocales) {
     let defaultCode = explicitRawLocales.length > 0 ? explicitRawLocales[0].code : "en";
     let allRawLocales = globalLocales.concat(explicitRawLocales);
@@ -6814,10 +6755,10 @@
     return parseLocale(codeArg, codes, raw);
   }
   function queryRawLocale(codes, available) {
-    for (let i3 = 0; i3 < codes.length; i3 += 1) {
-      let parts = codes[i3].toLocaleLowerCase().split("-");
-      for (let j4 = parts.length; j4 > 0; j4 -= 1) {
-        let simpleId = parts.slice(0, j4).join("-");
+    for (let i2 = 0; i2 < codes.length; i2 += 1) {
+      let parts = codes[i2].toLocaleLowerCase().split("-");
+      for (let j3 = parts.length; j3 > 0; j3 -= 1) {
+        let simpleId = parts.slice(0, j3).join("-");
         if (available[simpleId]) {
           return available[simpleId];
         }
@@ -7027,9 +6968,9 @@
     let newInputs = [];
     for (let input of inputs) {
       let inputFound = false;
-      for (let i3 = 0; i3 < unfoundSources.length; i3 += 1) {
-        if (unfoundSources[i3]._raw === input) {
-          unfoundSources.splice(i3, 1);
+      for (let i2 = 0; i2 < unfoundSources.length; i2 += 1) {
+        if (unfoundSources[i2]._raw === input) {
+          unfoundSources.splice(i2, 1);
           inputFound = true;
           break;
         }
@@ -7098,11 +7039,11 @@
   }
   function buildEventSourceMeta(raw, context) {
     let defs = context.pluginHooks.eventSourceDefs;
-    for (let i3 = defs.length - 1; i3 >= 0; i3 -= 1) {
-      let def = defs[i3];
+    for (let i2 = defs.length - 1; i2 >= 0; i2 -= 1) {
+      let def = defs[i2];
       let meta = def.parseMeta(raw);
       if (meta) {
-        return { sourceDefId: i3, meta };
+        return { sourceDefId: i2, meta };
       }
     }
     return null;
@@ -7372,7 +7313,7 @@
     }
   ];
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7f18d777.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/0d3fc545.js
   var Emitter = class {
     constructor() {
       this.handlers = {};
@@ -7492,7 +7433,7 @@
     return ev.composedPath?.()[0] ?? ev.target;
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8c472da4.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/5130b9aa.js
   function memoize2(workerFunc, resEquality, teardownFunc) {
     let currentArgs;
     let currentRes;
@@ -7531,8 +7472,8 @@
       return currentRes;
     };
   }
-  var ViewContextType = X({});
-  function buildViewContext(viewSpec, viewApi, viewOptions, dateProfileGenerator, dateEnv, nowManager, pluginHooks, dispatch, getCurrentData, emitter, calendarApi, baseId, registerInteractiveComponent, unregisterInteractiveComponent) {
+  var ViewContextType = Q({});
+  function buildViewContext(viewSpec, viewApi, viewOptions, dateProfileGenerator, dateEnv, nowManager, pluginHooks, dispatch, getCurrentData, emitter, calendarApi, baseId, scopeClass, registerInteractiveComponent, unregisterInteractiveComponent) {
     return {
       dateEnv,
       nowManager,
@@ -7546,11 +7487,12 @@
       viewApi,
       dateProfileGenerator,
       baseId,
+      scopeClass,
       registerInteractiveComponent,
       unregisterInteractiveComponent
     };
   }
-  var PureComponent = class extends C {
+  var PureComponent = class extends x {
     // debug: boolean
     shouldComponentUpdate(nextProps, nextState) {
       return !isPropsEqualWithMap(
@@ -7597,6 +7539,7 @@
       this.id = guid();
       this.queuedDomNodes = [];
       this.currentDomNodes = [];
+      this.isCustomRendering = false;
       this.handleEl = (el) => {
         this.el = el;
         if (this.props.elRef) {
@@ -7613,7 +7556,8 @@
       let innerContent;
       let queuedDomNodes = [];
       let currentGeneratorMeta;
-      if (customGenerator != null) {
+      if (hasCustomRenderingHandler(props.generatorName, options)) ;
+      else if (customGenerator != null) {
         const customGeneratorRes = typeof customGenerator === "function" ? customGenerator(renderProps) : customGenerator;
         if (customGeneratorRes === true) {
           useDefault = true;
@@ -7623,14 +7567,14 @@
             attrs.dangerouslySetInnerHTML = { __html: customGeneratorRes.html };
           } else if (isObject && "domNodes" in customGeneratorRes) {
             queuedDomNodes = Array.prototype.slice.call(customGeneratorRes.domNodes);
-          } else if (isObject ? hn(customGeneratorRes) : typeof customGeneratorRes !== "function") {
+          } else if (isObject ? sn(customGeneratorRes) : typeof customGeneratorRes !== "function") {
             innerContent = customGeneratorRes;
           } else {
             currentGeneratorMeta = customGeneratorRes;
           }
         }
       } else {
-        useDefault = !hasCustomRenderingHandler(props.generatorName, options);
+        useDefault = true;
       }
       if (useDefault && defaultGenerator) {
         innerContent = defaultGenerator(renderProps);
@@ -7655,14 +7599,16 @@
       const { handleCustomRendering, customRenderingMetaMap } = context.options;
       if (handleCustomRendering) {
         const generatorMeta = this.currentGeneratorMeta ?? customRenderingMetaMap?.[props.generatorName];
-        if (generatorMeta) {
+        const isCustomRendering = Boolean(isActive && generatorMeta);
+        if (isCustomRendering || this.isCustomRendering) {
           handleCustomRendering({
             id: this.id,
-            isActive,
+            isActive: isCustomRendering,
             containerEl: this.el,
             generatorMeta,
             renderProps: props.renderProps
           });
+          this.isCustomRendering = isCustomRendering;
         }
       }
     }
@@ -7698,8 +7644,8 @@
     }
     return attrs;
   }
-  var RenderId = X(0);
-  var ContentContainer = class extends C {
+  var RenderId = Q(0);
+  var ContentContainer = class extends x {
     constructor() {
       super(...arguments);
       this.InnerContent = InnerContentInjector.bind(void 0, this);
@@ -8005,9 +7951,9 @@
     isHandling = true;
     isAcquiringImmediately = true;
     try {
-      bn(callback);
+      yn(callback);
       if (!wasHandling) {
-        bn(() => {
+        yn(() => {
           flushAfterSize();
           isHandling = false;
         });
@@ -8045,7 +7991,7 @@
         config2.callback(width, height);
       }
     }
-    bn(() => {
+    yn(() => {
       flushAfterSize();
       isHandling = false;
     });
@@ -8090,7 +8036,7 @@
       true
     );
   }
-  var NowTimer = class extends C {
+  var NowTimer = class extends x {
     constructor(props, context) {
       super(props, context);
       this.handleChange = () => {
@@ -8198,7 +8144,7 @@
         isHeightAuto: getIsHeightAuto(options),
         viewApi: context.viewApi
       });
-      return u2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, style: props.style, className: joinClassNames(
+      return a2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, style: props.style, className: joinClassNames(
         props.className,
         generateClassName(options.viewClass, renderProps),
         // WORKAROUND for way calendar's className would get merged into view's className
@@ -8487,7 +8433,7 @@
     render() {
       const { props } = this;
       const fallbackOverflow = props.horizontal || props.vertical ? "hidden" : "";
-      return u2("div", { ref: this.handleEl, className: joinClassNames(
+      return a2("div", { ref: this.handleEl, className: joinClassNames(
         props.className,
         classNames.noPadding,
         classNames.rel,
@@ -8498,7 +8444,7 @@
         ...props.style,
         overflowX: props.horizontal ? "auto" : fallbackOverflow,
         overflowY: props.vertical ? "auto" : fallbackOverflow
-      }, children: [props.children, Boolean(props.clientWidthRef) && u2("div", { ref: this.handleHRuler, className: classNames.fillTop }), Boolean(props.clientHeightRef || props.bottomScrollbarWidthRef) && u2("div", { ref: this.handleVRuler, className: classNames.fillStart })] });
+      }, children: [props.children, Boolean(props.clientWidthRef) && a2("div", { ref: this.handleHRuler, className: classNames.fillTop }), Boolean(props.clientHeightRef || props.bottomScrollbarWidthRef) && a2("div", { ref: this.handleVRuler, className: classNames.fillStart })] });
     }
     endScroll() {
       this.listener.endScroll();
@@ -8513,14 +8459,14 @@
       const { el } = this;
       return el ? el.scrollTop : 0;
     }
-    scrollTo({ x: x3, y: y3 }) {
+    scrollTo({ x: x4, y: y3 }) {
       const { el } = this;
       if (el) {
         if (y3 != null) {
           el.scrollTop = y3;
         }
-        if (x3 != null) {
-          setNormalizedScrollX(el, x3);
+        if (x4 != null) {
+          setNormalizedScrollX(el, x4);
         }
       }
     }
@@ -8542,9 +8488,9 @@
     const isRtl = computeElIsRtl(el);
     return isRtl ? getNormalizedRtlScrollX(scrollLeft, el) : scrollLeft;
   }
-  function setNormalizedScrollX(el, x3) {
+  function setNormalizedScrollX(el, x4) {
     const isRtl = computeElIsRtl(el);
-    el.scrollLeft = isRtl ? getNormalizedRtlScrollLeft(x3, el) : x3;
+    el.scrollLeft = isRtl ? getNormalizedRtlScrollLeft(x4, el) : x4;
   }
   function getNormalizedRtlScrollX(scrollLeft, el) {
     switch (getRtlScrollerSystem()) {
@@ -8555,14 +8501,14 @@
     }
     return scrollLeft;
   }
-  function getNormalizedRtlScrollLeft(x3, el) {
+  function getNormalizedRtlScrollLeft(x4, el) {
     switch (getRtlScrollerSystem()) {
       case "positive":
-        return el.scrollWidth - el.clientWidth - x3;
+        return el.scrollWidth - el.clientWidth - x4;
       case "negative":
-        return -x3;
+        return -x4;
     }
-    return x3;
+    return x4;
   }
   var _rtlScrollerSystem;
   function getRtlScrollerSystem() {
@@ -8690,9 +8636,9 @@
       const beforeClassName = joinClassNames(generateClassName(options.eventBeforeClass, renderProps), isBlock && generateClassName(options.blockEventBeforeClass, renderProps), props.display === "row" && generateClassName(options.rowEventBeforeClass, renderProps), props.display === "column" && generateClassName(options.columnEventBeforeClass, renderProps), props.display === "list-item" && generateClassName(options.listItemEventBeforeClass, renderProps));
       const afterClassName = joinClassNames(generateClassName(options.eventAfterClass, renderProps), isBlock && generateClassName(options.blockEventAfterClass, renderProps), props.display === "row" && generateClassName(options.rowEventAfterClass, renderProps), props.display === "column" && generateClassName(options.columnEventAfterClass, renderProps), props.display === "list-item" && generateClassName(options.listItemEventAfterClass, renderProps));
       const innerClassName = joinClassNames(generateClassName(options.eventInnerClass, renderProps), isBlock && generateClassName(options.blockEventInnerClass, renderProps), props.display === "row" && generateClassName(options.rowEventInnerClass, renderProps), props.display === "column" && generateClassName(options.columnEventInnerClass, renderProps), props.display === "list-item" && generateClassName(options.listItemEventInnerClass, renderProps), !props.disableLiquid && classNames.liquid);
-      const beforeContent = props.display === "row" && options.rowEventBeforeContent;
-      const afterContent = props.display === "row" && options.rowEventAfterContent;
-      return u2(ContentContainer, { tag, attrs: {
+      const hasBeforeContent = props.display === "row" && (Boolean(options.rowEventBeforeContent) || hasCustomRenderingHandler("rowEventBeforeContent", options));
+      const hasAfterContent = props.display === "row" && (Boolean(options.rowEventAfterContent) || hasCustomRenderingHandler("rowEventAfterContent", options));
+      return a2(ContentContainer, { tag, attrs: {
         ...props.attrs,
         ...attrs,
         // HACK because this event-element gets attached to root during some dragging
@@ -8700,17 +8646,17 @@
       }, className: outerClassName, style: {
         "--fc-event-color": renderProps.color,
         "--fc-event-contrast-color": renderProps.contrastColor
-      }, elRef: this.handleEl, renderProps, generatorName: "eventContent", customGenerator: options.eventContent, defaultGenerator: renderInnerContent, classNameGenerator: options.eventClass, didMount: options.eventDidMount, willUnmount: options.eventWillUnmount, children: (InnerContent) => u2(S, { children: [Boolean(renderProps.isSelected && isBlock) && u2("div", { className: props.display === "column" ? classNames.hitX : classNames.hitY }), (beforeClassName || beforeContent) && u2("div", { className: joinClassNames(beforeClassName, !props.disableZindexes && classNames.z1, renderProps.isStartResizable && joinClassNames(
+      }, elRef: this.handleEl, renderProps, generatorName: "eventContent", customGenerator: options.eventContent, defaultGenerator: renderInnerContent, classNameGenerator: options.eventClass, didMount: options.eventDidMount, willUnmount: options.eventWillUnmount, children: (InnerContent) => a2($, { children: [Boolean(renderProps.isSelected && isBlock) && a2("div", { className: props.display === "column" ? classNames.hitX : classNames.hitY }), (beforeClassName || hasBeforeContent) && a2("div", { className: joinClassNames(beforeClassName, !props.disableZindexes && classNames.z1, renderProps.isStartResizable && joinClassNames(
         props.display === "column" ? classNames.cursorResizeT : classNames.cursorResizeS,
         // these classnames required for dnd
         classNames.internalEventResizer,
         classNames.internalEventResizerStart
-      )), children: [beforeContent && u2(ContentContainer, { tag: "div", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps, generatorName: void 0, customGenerator: beforeContent }), Boolean(renderProps.isStartResizable && renderProps.isSelected) && u2("div", { className: classNames.hit })] }), u2(InnerContent, { tag: "div", className: joinClassNames(innerClassName, !props.disableZindexes && classNames.z0) }), (afterClassName || afterContent) && u2("div", { className: joinClassNames(afterClassName, !props.disableZindexes && classNames.z1, renderProps.isEndResizable && joinClassNames(
+      )), children: [hasBeforeContent && a2(ContentContainer, { tag: "div", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps, generatorName: "rowEventBeforeContent", customGenerator: options.rowEventBeforeContent }), Boolean(renderProps.isStartResizable && renderProps.isSelected) && a2("div", { className: classNames.hit })] }), a2(InnerContent, { tag: "div", className: joinClassNames(innerClassName, !props.disableZindexes && classNames.z0) }), (afterClassName || hasAfterContent) && a2("div", { className: joinClassNames(afterClassName, !props.disableZindexes && classNames.z1, renderProps.isEndResizable && joinClassNames(
         props.display === "column" ? classNames.cursorResizeB : classNames.cursorResizeE,
         // these classnames required for dnd
         classNames.internalEventResizer,
         classNames.internalEventResizerEnd
-      )), children: [afterContent && u2(ContentContainer, { tag: "div", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps, generatorName: void 0, customGenerator: afterContent }), Boolean(renderProps.isEndResizable && renderProps.isSelected) && u2("div", { className: classNames.hit })] })] }) });
+      )), children: [hasAfterContent && a2(ContentContainer, { tag: "div", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps, generatorName: "rowEventAfterContent", customGenerator: options.rowEventAfterContent }), Boolean(renderProps.isEndResizable && renderProps.isSelected) && a2("div", { className: classNames.hit })] })] }) });
     }
     componentDidUpdate(prevProps) {
       if (this.el && this.props.eventRange !== prevProps.eventRange) {
@@ -8722,10 +8668,10 @@
     seg: isPropsEqualShallow
   });
   function renderInnerContent(innerProps) {
-    return u2(S, { children: [innerProps.timeText && u2("div", { className: innerProps.timeClass, children: innerProps.timeText }), u2("div", { className: innerProps.titleClass, children: innerProps.event.title || u2(S, { children: "\xA0" }) })] });
+    return a2($, { children: [innerProps.timeText && a2("div", { className: innerProps.timeClass, children: innerProps.timeText }), a2("div", { className: innerProps.titleClass, children: innerProps.event.title || a2($, { children: "\xA0" }) })] });
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/269d7ef4.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/41bba017.js
   var DateProfileGenerator = class {
     constructor(props) {
       this.props = props;
@@ -8973,12 +8919,12 @@
       let hiddenDays = this.props.hiddenDays || [];
       let isHiddenDayHash = [];
       let dayCnt = 0;
-      let i3;
+      let i2;
       if (this.props.weekends === false) {
         hiddenDays = hiddenDays.concat([0, 6]);
       }
-      for (i3 = 0; i3 < 7; i3 += 1) {
-        if (!(isHiddenDayHash[i3] = hiddenDays.indexOf(i3) !== -1)) {
+      for (i2 = 0; i2 < 7; i2 += 1) {
+        if (!(isHiddenDayHash[i2] = hiddenDays.indexOf(i2) !== -1)) {
           dayCnt += 1;
         }
       }
@@ -9060,7 +9006,7 @@
     return false;
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/10d52df6.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/63f8a399.js
   function reduceEventStore(eventStore, action, eventSources, dateProfile, context) {
     switch (action.type) {
       case "RECEIVE_EVENTS":
@@ -9215,7 +9161,7 @@
   }
   var interactionSettingsStore = {};
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/c2f96bef.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/0d3160be.js
   function refinePluginDef(input) {
     return {
       name: input.name,
@@ -9437,7 +9383,7 @@
     };
   }
   function createViewHookComponent(contentGenerator) {
-    return (viewProps) => u2(ViewContextType.Consumer, { children: (context) => {
+    return (viewProps) => a2(ViewContextType.Consumer, { children: (context) => {
       const { options, viewSpec } = context;
       const renderProps = {
         // the "extra" props, for sliceEvents...
@@ -9449,7 +9395,7 @@
         isHeightAuto: getIsHeightAuto(options),
         view: context.viewApi
       };
-      return u2(ContentContainer, { tag: "div", className: joinClassNames(
+      return a2(ContentContainer, { tag: "div", className: joinClassNames(
         generateClassName(options.viewClass, renderProps),
         // WORKAROUND for way calendar's className would get merged into view's className
         generateClassName(viewSpec.optionDefaults.class, renderProps),
@@ -10098,6 +10044,10 @@
     // always called from behind a memoizer
     processRawCalendarOptions(optionOverrides, dynamicOptionOverrides) {
       let { locales, locale } = mergeCalendarOptions(BASE_OPTION_DEFAULTS, optionOverrides, dynamicOptionOverrides);
+      let currentRefined = this.currentCalendarOptionsRefined;
+      if (isMaybeArraysEqual(locales, currentRefined.locales)) {
+        locales = currentRefined.locales;
+      }
       let availableLocaleData = this.organizeRawLocales(locales);
       let availableRawLocales = availableLocaleData.map;
       let localeDefaults = this.buildLocale(locale || availableLocaleData.defaultCode, availableRawLocales).options;
@@ -10112,7 +10062,6 @@
       let raw = mergeCalendarOptions(BASE_OPTION_DEFAULTS, ...pluginHooks.optionDefaults, localeDefaults, filterKnownOptions(mergeCalendarOptions(optionOverrides, dynamicOptionOverrides), refiners));
       let refined = {};
       let currentRaw = this.currentCalendarOptionsInput;
-      let currentRefined = this.currentCalendarOptionsRefined;
       let anyChanges = false;
       for (let optionName in raw) {
         if (this.optionsForRefining.indexOf(optionName) === -1 && (raw[optionName] === currentRaw[optionName] || COMPLEX_OPTION_COMPARATORS[optionName] && optionName in currentRaw && COMPLEX_OPTION_COMPARATORS[optionName](currentRaw[optionName], raw[optionName]) || isMergedPropsEqual(currentRaw[optionName], raw[optionName]))) {
@@ -10122,7 +10071,7 @@
           anyChanges = true;
         }
       }
-      if (anyChanges) {
+      if (anyChanges || hasRemovedOptions(currentRaw, raw)) {
         this.currentCalendarOptionsInput = raw;
         this.currentCalendarOptionsRefined = refined;
         this.stableOptionOverrides = optionOverrides;
@@ -10195,7 +10144,7 @@
           anyChanges = true;
         }
       }
-      if (anyChanges) {
+      if (anyChanges || hasRemovedOptions(currentRaw, raw)) {
         this.currentViewOptionsInput = raw;
         this.currentViewOptionsRefined = refined;
       }
@@ -10205,6 +10154,14 @@
       };
     }
   };
+  function hasRemovedOptions(previous, next) {
+    for (const name in previous) {
+      if (!(name in next)) {
+        return true;
+      }
+    }
+    return false;
+  }
   function buildDateEnv(timeZone, explicitLocale, weekNumberCalculation, firstDay, weekTextLong, weekTextShort, pluginHooks, availableLocaleData) {
     let locale = buildLocale(explicitLocale || availableLocaleData.defaultCode, availableLocaleData.map);
     return new DateEnv({
@@ -10414,13 +10371,13 @@
     getUnitViewSpec(unit) {
       let { viewSpecs, toolbarConfig } = this.getCurrentData();
       let viewTypes = [].concat(toolbarConfig.header ? toolbarConfig.header.viewsWithButtons : [], toolbarConfig.footer ? toolbarConfig.footer.viewsWithButtons : []);
-      let i3;
+      let i2;
       let spec;
       for (let viewType in viewSpecs) {
         viewTypes.push(viewType);
       }
-      for (i3 = 0; i3 < viewTypes.length; i3 += 1) {
-        spec = viewSpecs[viewTypes[i3]];
+      for (i2 = 0; i2 < viewTypes.length; i2 += 1) {
+        spec = viewSpecs[viewTypes[i2]];
         if (spec) {
           if (spec.singleUnit === unit) {
             return spec;
@@ -10743,7 +10700,7 @@
   function getSingleUnitText(singleUnit, options) {
     return options[singleUnit + "TextLong"] || options[singleUnit + "Text"];
   }
-  var CalendarMediaRoot = class extends C {
+  var CalendarMediaRoot = class extends x {
     constructor() {
       super(...arguments);
       this.state = {
@@ -10783,26 +10740,49 @@
       borderlessTop: Boolean(borderlessTop),
       borderlessBottom: Boolean(borderlessBottom)
     };
-    return joinClassNames(generateClassName(options.class, calendarDisplayData), generateClassName(options.className, calendarDisplayData), classNames.borderBoxRoot, classNames.isolate, classNames.flexCol, forPrint ? classNames.calendarPrintRoot : classNames.calendarScreenRoot);
+    return joinClassNames(options.scopeClass, generateClassName(options.class, calendarDisplayData), generateClassName(options.className, calendarDisplayData), classNames.borderBoxRoot, classNames.isolate, classNames.flexCol, forPrint ? classNames.calendarPrintRoot : classNames.calendarScreenRoot);
   }
   var ButtonIcon = class extends BaseComponent {
+    constructor() {
+      super(...arguments);
+      this.mergeContentGenerators = memoize2(mergeContentInjectors);
+    }
     render() {
-      const { contentGenerator, className } = this.props;
-      if (contentGenerator) {
-        return u2(ContentContainer, { tag: "span", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps: {}, generatorName: void 0, customGenerator: contentGenerator });
+      const { props } = this;
+      const { options } = this.context;
+      const { contentGenerator, className } = props;
+      if (contentGenerator || hasCustomRenderingHandler("buttonIconContent", options) || !className && options.buttonIconContent != null) {
+        return a2(ContentContainer, { tag: "span", style: { display: "contents" }, attrs: { "aria-hidden": true }, renderProps: props.renderProps, generatorName: "buttonIconContent", customGenerator: this.mergeContentGenerators(options.buttonIconContent, contentGenerator) });
       }
-      if (className !== void 0) {
-        return u2("span", { "aria-hidden": true, className });
+      if (className) {
+        return a2("span", { "aria-hidden": true, className });
       }
     }
   };
+  var ToolbarElement = class extends BaseComponent {
+    constructor() {
+      super(...arguments);
+      this.buildContentGenerator = memoize2(buildContentGenerator);
+    }
+    render() {
+      const { props } = this;
+      const { options } = this.context;
+      return a2(ContentContainer, { tag: "span", style: { display: "contents" }, renderProps: { name: props.name }, generatorName: "toolbarElementContent", customGenerator: this.buildContentGenerator(options.toolbarElementContent, props.content) });
+    }
+  };
+  function buildContentGenerator(topLevelContent, ownContent) {
+    return ownContent === true ? topLevelContent : mergeContentInjectors(topLevelContent, ownContent);
+  }
+  var BUTTON_GROUP_WITH_SELECTION = Object.freeze({ hasSelection: true });
+  var BUTTON_GROUP_WITHOUT_SELECTION = Object.freeze({ hasSelection: false });
   var ToolbarSection = class extends BaseComponent {
     render() {
       let { props } = this;
       let { options } = this.context;
       let children = props.widgetGroups.map((widgetGroup) => this.renderWidgetGroup(widgetGroup));
+      let layout = options.toolbarLayout;
       return k("div", {
-        className: generateClassName(options.toolbarSectionClass, { name: props.name })
+        className: joinClassNames(generateClassName(options.toolbarSectionClass, { name: props.name, layout }), layout === "wrap" && joinClassNames(classNames.noShrink, classNames.flexRow, classNames.alignCenter))
       }, ...children);
     }
     renderWidgetGroup(widgetGroup) {
@@ -10823,9 +10803,9 @@
       for (let widget of widgetGroup) {
         let { name, customElement, buttonHint } = widget;
         if (name === "title") {
-          children.push(u2("div", { role: "heading", "aria-level": options.headingLevel, id: props.titleId, className: joinClassNames(options.toolbarTitleClass), children: props.title }));
+          children.push(a2("div", { role: "heading", "aria-level": options.headingLevel, id: props.titleId, className: joinClassNames(options.toolbarTitleClass), children: props.title }));
         } else if (customElement) {
-          children.push(u2(ContentContainer, { tag: "span", style: { display: "contents" }, renderProps: {}, generatorName: void 0, customGenerator: customElement }));
+          children.push(a2(ToolbarElement, { name, content: customElement }));
         } else {
           let isSelected = name === props.selectedButton;
           let isDisabled = !props.isTodayEnabled && name === "today" || !props.isPrevEnabled && name === "prev" || !props.isNextEnabled && name === "next";
@@ -10833,12 +10813,8 @@
           if (buttonDisplay === "auto") {
             buttonDisplay = widget.buttonIconContent || widget.buttonIconClass ? "icon" : "text";
           }
-          let iconNode;
-          if (buttonDisplay !== "text") {
-            iconNode = u2(ButtonIcon, { className: widget.buttonIconClass, contentGenerator: widget.buttonIconContent });
-          }
           let inGroup = widgetGroup.length > 1 && isOnlyButtons;
-          let buttonGroup = inGroup ? { hasSelection: isOnlyView } : null;
+          let buttonGroup = inGroup ? isOnlyView ? BUTTON_GROUP_WITH_SELECTION : BUTTON_GROUP_WITHOUT_SELECTION : null;
           let renderProps = {
             name,
             text: widget.buttonText,
@@ -10848,13 +10824,17 @@
             isIconOnly: buttonDisplay === "icon",
             buttonGroup
           };
-          children.push(u2(ContentContainer, { tag: "button", attrs: {
+          let iconNode;
+          if (buttonDisplay !== "text") {
+            iconNode = a2(ButtonIcon, { renderProps, className: widget.buttonIconClass, contentGenerator: widget.buttonIconContent });
+          }
+          children.push(a2(ContentContainer, { tag: "button", attrs: {
             type: "button",
             disabled: isDisabled,
             ...isTablist ? { "role": "tab", "aria-selected": isSelected } : widget.isView ? { "aria-pressed": isSelected } : {},
             "aria-label": typeof buttonHint === "function" ? buttonHint(props.navUnit) : buttonHint,
             onClick: widget.buttonClick
-          }, className: joinClassNames(generateClassName(options.buttonClass, renderProps), !isDisabled && classNames.cursorPointer, inGroup && joinClassNames(isSelected ? classNames.z1 : classNames.z0, classNames.focusZ2)), renderProps, generatorName: void 0, classNameGenerator: widget.buttonClass, didMount: widget.buttonDidMount, willUnmount: widget.buttonWillUnmount, children: () => buttonDisplay === "text" ? widget.buttonText : buttonDisplay === "icon" ? iconNode : buttonDisplay === "icon-text" ? u2(S, { children: [iconNode, widget.buttonText] }) : u2(S, { children: [widget.buttonText, iconNode] }) }));
+          }, className: joinClassNames(generateClassName(options.buttonClass, renderProps), !isDisabled && classNames.cursorPointer, inGroup && joinClassNames(isSelected ? classNames.z1 : classNames.z0, classNames.focusZ2)), renderProps, generatorName: void 0, classNameGenerator: widget.buttonClass, didMount: widget.buttonDidMount, willUnmount: widget.buttonWillUnmount, children: () => buttonDisplay === "text" ? widget.buttonText : buttonDisplay === "icon" ? iconNode : buttonDisplay === "icon-text" ? a2($, { children: [iconNode, widget.buttonText] }) : a2($, { children: [widget.buttonText, iconNode] }) }));
         }
       }
       if (children.length > 1) {
@@ -10873,12 +10853,19 @@
       let options = this.context.options;
       let { sectionWidgets } = props.model;
       const { borderlessX, borderlessTop, borderlessBottom } = computeViewBorderless(options);
+      const layout = options.toolbarLayout;
+      const toolbarInfo = { borderlessX, borderlessTop, borderlessBottom, layout };
       const toolbarClassOption = props.isHeader ? options.headerToolbarClass : options.footerToolbarClass;
-      return u2("div", { className: joinClassNames(generateClassName(toolbarClassOption, { borderlessX, borderlessTop, borderlessBottom }), generateClassName(options.toolbarClass, { borderlessX, borderlessTop, borderlessBottom })), children: [this.renderSection("start", sectionWidgets.start), this.renderSection("center", sectionWidgets.center), this.renderSection("end", sectionWidgets.end)] });
+      return a2("div", { className: joinClassNames(
+        generateClassName(toolbarClassOption, toolbarInfo),
+        generateClassName(options.toolbarClass, toolbarInfo),
+        // arrangement only: the gap and padding are the theme's
+        layout === "wrap" && joinClassNames(classNames.flexRow, classNames.flexWrap, classNames.alignCenter, classNames.justifyBetween)
+      ), children: [this.renderSection("start", sectionWidgets.start), this.renderSection("center", sectionWidgets.center), this.renderSection("end", sectionWidgets.end)] });
     }
     renderSection(name, widgetGroups) {
       let { props } = this;
-      return u2(ToolbarSection, { name, widgetGroups, title: props.title, titleId: props.titleId, navUnit: props.navUnit, selectedButton: props.selectedButton, isTodayEnabled: props.isTodayEnabled, isPrevEnabled: props.isPrevEnabled, isNextEnabled: props.isNextEnabled }, name);
+      return a2(ToolbarSection, { name, widgetGroups, title: props.title, titleId: props.titleId, navUnit: props.navUnit, selectedButton: props.selectedButton, isTodayEnabled: props.isTodayEnabled, isPrevEnabled: props.isPrevEnabled, isNextEnabled: props.isNextEnabled }, name);
     }
   };
   var EventClicking = class extends Interaction {
@@ -11003,8 +10990,8 @@
       } else {
         viewAspectRatio = Math.max(options.aspectRatio, 0.5);
       }
-      let viewContext = this.buildViewContext(props.viewSpec, props.viewApi, props.options, props.dateProfileGenerator, props.dateEnv, props.nowManager, props.pluginHooks, props.dispatch, props.getCurrentData, props.emitter, props.calendarApi, props.baseId, this.registerInteractiveComponent, this.unregisterInteractiveComponent);
-      return u2(ViewContextType.Provider, { value: viewContext, children: [toolbarConfig.header && u2(Toolbar, { model: toolbarConfig.header, isHeader: true, titleId: this.viewTitleId, ...props.toolbarProps }), u2("div", { className: joinClassNames(
+      let viewContext = this.buildViewContext(props.viewSpec, props.viewApi, props.options, props.dateProfileGenerator, props.dateEnv, props.nowManager, props.pluginHooks, props.dispatch, props.getCurrentData, props.emitter, props.calendarApi, props.baseId, props.calendarOptions.scopeClass || "", this.registerInteractiveComponent, this.unregisterInteractiveComponent);
+      return a2(ViewContextType.Provider, { value: viewContext, children: [toolbarConfig.header && a2(Toolbar, { model: toolbarConfig.header, isHeader: true, titleId: this.viewTitleId, ...props.toolbarProps }), a2("div", { className: joinClassNames(
         classNames.flexCol,
         classNames.rel,
         // prevents browsers' "scroll anchoring behavior", which cause scroll thrashing
@@ -11019,7 +11006,7 @@
       ), style: {
         height: viewHeight,
         aspectRatio: viewAspectRatio != null ? String(viewAspectRatio) : void 0
-      }, children: [this.renderView(joinClassNames((viewHeightLiquid || viewHeight) && classNames.liquid, viewAspectRatio != null && classNames.fill, classNames.internalView)), this.buildAppendContent()] }), toolbarConfig.footer && u2(Toolbar, { model: toolbarConfig.footer, isHeader: false, ...props.toolbarProps })] });
+      }, children: [this.renderView(joinClassNames((viewHeightLiquid || viewHeight) && classNames.liquid, viewAspectRatio != null && classNames.fill, classNames.internalView)), this.buildAppendContent()] }), toolbarConfig.footer && a2(Toolbar, { model: toolbarConfig.footer, isHeader: false, ...props.toolbarProps })] });
     }
     renderView(className) {
       const { props } = this;
@@ -11049,11 +11036,11 @@
         Object.assign(viewProps, transformer.transform(viewProps, contentProps));
       }
       let ViewComponent = viewSpec.component;
-      return u2(ViewComponent, { ...viewProps });
+      return a2(ViewComponent, { ...viewProps });
     }
     buildAppendContent() {
       const { props } = this;
-      return u2(S, { children: props.pluginHooks.viewContainerAppends.map((buildAppendContent, i3) => u2(S, { children: buildAppendContent(props) }, i3)) });
+      return a2($, { children: props.pluginHooks.viewContainerAppends.map((buildAppendContent, i2) => a2($, { children: buildAppendContent(props) }, i2)) });
     }
     // BE AWARE React StrictMode might execute this twice
     componentDidMount() {
@@ -11090,7 +11077,7 @@
     return theClasses.map((TheClass) => new TheClass());
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/599bf98e.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/4cefe3a5.js
   var Calendar = class extends CalendarApiImpl {
     constructor(el, optionOverrides = {}) {
       super();
@@ -11116,8 +11103,8 @@
         if (this.isRendering) {
           let { currentData } = this;
           this.isRendered = true;
-          bn(() => {
-            this.vdomRoot.render(u2(S, { children: u2(RenderId.Provider, { value: this.customContentRenderId, children: u2(CalendarMediaRoot, { emitter: currentData.emitter, children: (forPrint) => {
+          yn(() => {
+            this.vdomRoot.render(a2($, { children: a2(RenderId.Provider, { value: this.customContentRenderId, children: a2(CalendarMediaRoot, { emitter: currentData.emitter, children: (forPrint) => {
               const options = currentData.calendarOptions;
               const isRtl = options.direction === "rtl";
               const className = computeRootClassName(options, forPrint);
@@ -11125,7 +11112,7 @@
               this.setClassName(className);
               this.setHeight(options.height);
               this.setColorScheme(options.colorScheme || "");
-              return u2(CalendarInner, { ...currentData, forPrint, baseId: this.baseId });
+              return a2(CalendarInner, { ...currentData, forPrint, baseId: this.baseId });
             } }) }) }));
           });
         } else if (this.isRendered) {
@@ -11271,7 +11258,8 @@
   var index = {
     name: "theme-forma",
     optionDefaults: {
-      className: (info) => joinClassNames("fc-forma-b7K fc-forma-n5m", !(info.borderlessTop || info.borderlessBottom || info.borderlessX) && "fc-forma-Fvv fc-forma-eSM"),
+      scopeClass: "fc-forma-n5m",
+      className: (info) => joinClassNames("fc-forma-b7K", !(info.borderlessTop || info.borderlessBottom || info.borderlessX) && "fc-forma-Fvv fc-forma-eSM"),
       viewClass: (info) => {
         const hasBorderTop = !info.options.headerToolbar && !info.borderlessTop;
         const hasBorderBottom = !info.options.footerToolbar && !info.borderlessBottom;
@@ -11280,13 +11268,14 @@
       },
       /* Toolbar
       --------------------------------------------------------------------------------------------- */
-      toolbarClass: (info) => joinClassNames("fc-forma-IJJ fc-forma-dl1 fc-forma-1sP fc-forma-dNl fc-forma-XpK fc-forma-N2M fc-forma-wwb", "fc-forma-RJG fc-forma-tfB", !info.borderlessX && "fc-forma-1Wx"),
+      toolbarLayout: "wrap",
+      toolbarClass: (info) => joinClassNames("fc-forma-IJJ", info.layout !== "none" && "fc-forma-wwb", "fc-forma-RJG fc-forma-tfB", !info.borderlessX && "fc-forma-1Wx"),
       headerToolbarClass: (info) => joinClassNames("fc-forma-zi1", !info.borderlessTop && "fc-forma-ku3", !(info.borderlessTop || info.borderlessX) && "fc-forma-Z7Q"),
       footerToolbarClass: (info) => joinClassNames("fc-forma-ku3", !info.borderlessBottom && "fc-forma-zi1", !(info.borderlessBottom || info.borderlessX) && "fc-forma-2qh"),
-      toolbarSectionClass: "fc-forma-yi0 fc-forma-dl1 fc-forma-1sP fc-forma-XpK fc-forma-wwb",
+      toolbarSectionClass: (info) => info.layout !== "none" && "fc-forma-wwb",
       toolbarTitleClass: "fc-forma-2rA",
       buttonGroupClass: "fc-forma-dl1 fc-forma-1sP fc-forma-XpK",
-      buttonClass: (info) => joinClassNames("fc-forma-bCs fc-forma-End fc-forma-Fvv fc-forma-dl1 fc-forma-1sP fc-forma-XpK fc-forma-9yp fc-forma-Z9U", info.isIconOnly ? "fc-forma-Nca" : "fc-forma-Apf", info.isIconOnly ? mutedHoverButtonClass : info.buttonGroup?.hasSelection ? info.isSelected ? selectedButtonClass : unselectedButtonClass : info.isPrimary ? primaryButtonClass : secondaryButtonClass),
+      buttonClass: (info) => joinClassNames("fc-forma-bCs fc-forma-End fc-forma-Fvv fc-forma-dl1 fc-forma-1sP fc-forma-XpK fc-forma-TZ4 fc-forma-9yp fc-forma-Z9U", info.isIconOnly ? "fc-forma-Nca" : "fc-forma-Apf", info.isIconOnly ? mutedHoverButtonClass : info.buttonGroup?.hasSelection ? info.isSelected ? selectedButtonClass : unselectedButtonClass : info.isPrimary ? primaryButtonClass : secondaryButtonClass),
       buttons: {
         prev: {
           iconContent: () => chevronDown(joinClassNames(secondaryButtonIconClass, "fc-forma-z44 fc-forma-keW"))
@@ -11306,7 +11295,7 @@
       eventShortHeight: 50,
       eventColor: "var(--fc-forma-event)",
       eventContrastColor: "var(--fc-forma-event-contrast)",
-      eventClass: (info) => joinClassNames(info.isDragging && "fc-forma-n5m", info.event.url && "fc-forma-JiE", info.isSelected ? joinClassNames(outlineWidthClass, info.isDragging && "fc-forma-1kP") : outlineWidthFocusClass, primaryOutlineColorClass),
+      eventClass: (info) => joinClassNames(info.event.url && "fc-forma-JiE", info.isSelected ? joinClassNames(outlineWidthClass, info.isDragging && "fc-forma-1kP") : outlineWidthFocusClass, primaryOutlineColorClass),
       /* Background Event
       --------------------------------------------------------------------------------------------- */
       backgroundEventColor: "var(--fc-forma-background-event)",
@@ -11319,8 +11308,8 @@
       /* Block Event
       --------------------------------------------------------------------------------------------- */
       blockEventClass: (info) => joinClassNames("fc-forma-bCs fc-forma-eYX fc-forma-lNM fc-forma-vwH", info.isInteractive ? eventMutedPressableClass : eventMutedBgClass, info.isDragging && !info.isSelected && "fc-forma-iTG", outlineOffsetClass),
-      blockEventTimeClass: "fc-forma-TZ4 fc-forma-pKG fc-forma-1Zl",
-      blockEventTitleClass: "fc-forma-TZ4 fc-forma-pKG fc-forma-OLq",
+      blockEventTimeClass: (info) => joinClassNames("fc-forma-TZ4 fc-forma-pKG", info.isShort ? "fc-forma-NPw fc-forma-OLq" : "fc-forma-1Zl"),
+      blockEventTitleClass: (info) => joinClassNames("fc-forma-TZ4 fc-forma-pKG", info.isShort ? "fc-forma-1Zl" : "fc-forma-OLq"),
       /* Row Event
       --------------------------------------------------------------------------------------------- */
       rowEventClass: (info) => joinClassNames("fc-forma-Ika fc-forma-530 fc-forma-2dx fc-forma-XpK", info.isStart && "fc-forma-riO fc-forma-kmj", info.isEnd && "fc-forma-ZNR fc-forma-9wT fc-forma-Skl"),
@@ -11348,7 +11337,7 @@
       dayHeaderAlign: (info) => info.isNarrow ? "center" : "start",
       dayHeaderClass: (info) => joinClassNames("fc-forma-E9P", info.isToday && !info.level && "fc-forma-eYX", info.isDisabled && "fc-forma-zNL", info.inPopover ? "fc-forma-zi1 fc-forma-tfB fc-forma-zNL" : joinClassNames(info.isMajor ? "fc-forma-wsy fc-forma-BST" : !info.isNarrow && "fc-forma-wsy fc-forma-tfB")),
       dayHeaderInnerClass: (info) => joinClassNames("fc-forma-3N5 fc-forma-dl1 fc-forma-sgX", info.isToday && info.level && "fc-forma-eYX", info.hasNavLink && `${mutedHoverPressableClass} ${outlineInsetClass}`),
-      dayHeaderContent: (info) => u2(S, { children: [info.isToday && u2("div", { className: "fc-forma-1EY fc-forma-n9G fc-forma-MaV fc-forma-tb8 fc-forma-Baf fc-forma-3Lc" }), info.dayNumberText && u2("div", { className: joinClassNames(info.isToday && "fc-forma-DIS", info.isNarrow ? "fc-forma-1Po" : "fc-forma-9ZS"), children: info.dayNumberText }), info.weekdayText && u2("div", { className: "fc-forma-a3B", children: info.weekdayText })] }),
+      dayHeaderContent: (info) => a2($, { children: [info.isToday && a2("div", { className: "fc-forma-1EY fc-forma-n9G fc-forma-MaV fc-forma-tb8 fc-forma-Baf fc-forma-3Lc" }), info.dayNumberText && a2("div", { className: joinClassNames(info.isToday && "fc-forma-DIS", info.isNarrow ? "fc-forma-1Po" : "fc-forma-9ZS"), children: info.dayNumberText }), info.weekdayText && a2("div", { className: "fc-forma-a3B", children: info.weekdayText })] }),
       /* Day Cell
       --------------------------------------------------------------------------------------------- */
       dayCellClass: (info) => joinClassNames("fc-forma-wsy", info.isMajor ? "fc-forma-BST" : "fc-forma-tfB", (info.isOther || info.isDisabled) && !info.options.businessHours && "fc-forma-zNL"),
@@ -11358,7 +11347,7 @@
       /* Popover
       --------------------------------------------------------------------------------------------- */
       popoverFormat: { day: "numeric", weekday: "long" },
-      popoverClass: "fc-forma-wsy fc-forma-tfB fc-forma-RJG fc-forma-b7K fc-forma-tkw fc-forma-aNc fc-forma-n5m",
+      popoverClass: "fc-forma-wsy fc-forma-tfB fc-forma-RJG fc-forma-b7K fc-forma-tkw fc-forma-aNc",
       popoverCloseClass: `fc-forma-bCs fc-forma-1EY fc-forma-ZnE fc-forma-SyR fc-forma-iS4 fc-forma-Fvv ${mutedHoverPressableClass} ${outlineWidthFocusClass} ${primaryOutlineColorClass} fc-forma-Z9U`,
       popoverCloseContent: () => dismiss(`fc-forma-XUJ ${mutedFgPressableGroupClass}`),
       /* Lane
@@ -11488,16 +11477,16 @@
     }
   };
   function chevronDown(className) {
-    return u2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: u2("path", { d: "M15.8527 7.64582C16.0484 7.84073 16.0489 8.15731 15.854 8.35292L10.389 13.8374C10.1741 14.0531 9.82477 14.0531 9.60982 13.8374L4.14484 8.35292C3.94993 8.15731 3.95049 7.84073 4.1461 7.64582C4.34171 7.4509 4.65829 7.45147 4.85321 7.64708L9.99942 12.8117L15.1456 7.64708C15.3406 7.45147 15.6571 7.4509 15.8527 7.64582Z" }) });
+    return a2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: a2("path", { d: "M15.8527 7.64582C16.0484 7.84073 16.0489 8.15731 15.854 8.35292L10.389 13.8374C10.1741 14.0531 9.82477 14.0531 9.60982 13.8374L4.14484 8.35292C3.94993 8.15731 3.95049 7.84073 4.1461 7.64582C4.34171 7.4509 4.65829 7.45147 4.85321 7.64708L9.99942 12.8117L15.1456 7.64708C15.3406 7.45147 15.6571 7.4509 15.8527 7.64582Z" }) });
   }
   function chevronDoubleLeft(className) {
-    return u2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: u2("path", { d: "M11.3544 15.8527C11.1594 16.0484 10.8429 16.0489 10.6472 15.854L5.16276 10.389C4.94705 10.1741 4.94705 9.82477 5.16276 9.60982L10.6472 4.14484C10.8429 3.94993 11.1594 3.95049 11.3544 4.1461C11.5493 4.34171 11.5487 4.65829 11.3531 4.85321L6.18851 9.99942L11.3531 15.1456C11.5487 15.3406 11.5493 15.6571 11.3544 15.8527ZM15.3534 15.8527C15.1585 16.0484 14.8419 16.0489 14.6463 15.854L9.16178 10.389C8.94607 10.1741 8.94607 9.82477 9.16178 9.60982L14.6463 4.14484C14.8419 3.94993 15.1585 3.95049 15.3534 4.1461C15.5483 4.34171 15.5477 4.65829 15.3521 4.85321L10.1875 9.99942L15.3521 15.1456C15.5477 15.3406 15.5483 15.6571 15.3534 15.8527Z" }) });
+    return a2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: a2("path", { d: "M11.3544 15.8527C11.1594 16.0484 10.8429 16.0489 10.6472 15.854L5.16276 10.389C4.94705 10.1741 4.94705 9.82477 5.16276 9.60982L10.6472 4.14484C10.8429 3.94993 11.1594 3.95049 11.3544 4.1461C11.5493 4.34171 11.5487 4.65829 11.3531 4.85321L6.18851 9.99942L11.3531 15.1456C11.5487 15.3406 11.5493 15.6571 11.3544 15.8527ZM15.3534 15.8527C15.1585 16.0484 14.8419 16.0489 14.6463 15.854L9.16178 10.389C8.94607 10.1741 8.94607 9.82477 9.16178 9.60982L14.6463 4.14484C14.8419 3.94993 15.1585 3.95049 15.3534 4.1461C15.5483 4.34171 15.5477 4.65829 15.3521 4.85321L10.1875 9.99942L15.3521 15.1456C15.5477 15.3406 15.5483 15.6571 15.3534 15.8527Z" }) });
   }
   function dismiss(className) {
-    return u2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: u2("path", { d: "M4.08859 4.21569L4.14645 4.14645C4.32001 3.97288 4.58944 3.9536 4.78431 4.08859L4.85355 4.14645L10 9.293L15.1464 4.14645C15.32 3.97288 15.5894 3.9536 15.7843 4.08859L15.8536 4.14645C16.0271 4.32001 16.0464 4.58944 15.9114 4.78431L15.8536 4.85355L10.707 10L15.8536 15.1464C16.0271 15.32 16.0464 15.5894 15.9114 15.7843L15.8536 15.8536C15.68 16.0271 15.4106 16.0464 15.2157 15.9114L15.1464 15.8536L10 10.707L4.85355 15.8536C4.67999 16.0271 4.41056 16.0464 4.21569 15.9114L4.14645 15.8536C3.97288 15.68 3.9536 15.4106 4.08859 15.2157L4.14645 15.1464L9.293 10L4.14645 4.85355C3.97288 4.67999 3.9536 4.41056 4.08859 4.21569L4.14645 4.14645L4.08859 4.21569Z" }) });
+    return a2("svg", { className, xmlns: "http://www.w3.org/2000/svg", width: "20", height: "20", viewBox: "0 0 20 20", fill: "currentColor", children: a2("path", { d: "M4.08859 4.21569L4.14645 4.14645C4.32001 3.97288 4.58944 3.9536 4.78431 4.08859L4.85355 4.14645L10 9.293L15.1464 4.14645C15.32 3.97288 15.5894 3.9536 15.7843 4.08859L15.8536 4.14645C16.0271 4.32001 16.0464 4.58944 15.9114 4.78431L15.8536 4.85355L10.707 10L15.8536 15.1464C16.0271 15.32 16.0464 15.5894 15.9114 15.7843L15.8536 15.8536C15.68 16.0271 15.4106 16.0464 15.2157 15.9114L15.1464 15.8536L10 10.707L4.85355 15.8536C4.67999 16.0271 4.41056 16.0464 4.21569 15.9114L4.14645 15.8536C3.97288 15.68 3.9536 15.4106 4.08859 15.2157L4.14645 15.1464L9.293 10L4.14645 4.85355C3.97288 4.67999 3.9536 4.41056 4.08859 4.21569L4.14645 4.14645L4.08859 4.21569Z" }) });
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8d512140.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/73e80061.js
   function intersectRects(rect1, rect2) {
     let res = {
       left: Math.max(rect1.left, rect2.left),
@@ -11538,7 +11527,7 @@
     return parents;
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a7fc0962.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b9ccfe7d.js
   var Slicer = class {
     constructor() {
       this.sliceBusinessHours = memoize2(this._sliceBusinessHours);
@@ -11590,14 +11579,16 @@
       );
     }
     _sliceBusinessHours(businessHours, dateProfile, nextDayThreshold, context, ...extraArgs) {
-      if (!businessHours) {
+      let activeRange = computeActiveRange(dateProfile, Boolean(nextDayThreshold));
+      if (!businessHours || !activeRange) {
         return [];
       }
-      return this._sliceEventStore(expandRecurring(businessHours, computeActiveRange(dateProfile, Boolean(nextDayThreshold)), context), EMPTY_EVENT_UI_BASES, dateProfile, nextDayThreshold, ...extraArgs).bg;
+      return this._sliceEventStore(expandRecurring(businessHours, activeRange, context), EMPTY_EVENT_UI_BASES, dateProfile, nextDayThreshold, ...extraArgs).bg;
     }
     _sliceEventStore(eventStore, eventUiBases, dateProfile, nextDayThreshold, ...extraArgs) {
-      if (eventStore) {
-        let rangeRes = sliceEventStore(eventStore, eventUiBases, computeActiveRange(dateProfile, Boolean(nextDayThreshold)), nextDayThreshold);
+      let activeRange = computeActiveRange(dateProfile, Boolean(nextDayThreshold));
+      if (eventStore && activeRange) {
+        let rangeRes = sliceEventStore(eventStore, eventUiBases, activeRange, nextDayThreshold);
         return {
           bg: this.sliceEventRanges(rangeRes.bg, extraArgs),
           fg: this.sliceEventRanges(rangeRes.fg, extraArgs)
@@ -11606,10 +11597,11 @@
       return { bg: [], fg: [] };
     }
     _sliceInteraction(interaction, eventUiBases, dateProfile, nextDayThreshold, ...extraArgs) {
-      if (!interaction) {
+      let activeRange = computeActiveRange(dateProfile, Boolean(nextDayThreshold));
+      if (!interaction || !activeRange) {
         return null;
       }
-      let rangeRes = sliceEventStore(interaction.mutatedEvents, eventUiBases, computeActiveRange(dateProfile, Boolean(nextDayThreshold)), nextDayThreshold);
+      let rangeRes = sliceEventStore(interaction.mutatedEvents, eventUiBases, activeRange, nextDayThreshold);
       return {
         segs: this.sliceEventRanges(rangeRes.fg, extraArgs),
         affectedInstances: interaction.affectedEvents.instances,
@@ -11617,10 +11609,10 @@
       };
     }
     _sliceDateSpan(dateSpan, dateProfile, nextDayThreshold, eventUiBases, context, ...extraArgs) {
-      if (!dateSpan) {
+      let activeRange = computeActiveRange(dateProfile, Boolean(nextDayThreshold));
+      if (!dateSpan || !activeRange) {
         return [];
       }
-      let activeRange = computeActiveRange(dateProfile, Boolean(nextDayThreshold));
       let slicedDateSpan = this.intersectDateSpan(dateSpan, activeRange, ...extraArgs);
       if (slicedDateSpan) {
         dateSpan = slicedDateSpan;
@@ -11665,7 +11657,7 @@
   };
   function computeActiveRange(dateProfile, isComponentAllDay) {
     let range2 = dateProfile.activeRange;
-    if (isComponentAllDay) {
+    if (!range2 || isComponentAllDay) {
       return range2;
     }
     return {
@@ -11807,9 +11799,9 @@
   }
   function buildDateDataConfigs(dateMarkers, datesRepDistinctDays, dateProfile, todayRange, dayHeaderFormat, context, colSpan = 1, keyPrefix = "", extraRenderProps = {}, extraAttrs = {}, className = "", isMajorMod, totalDateCnt = dateMarkers.length) {
     const { dateEnv, viewApi, options } = context;
-    return datesRepDistinctDays ? dateMarkers.map((dateMarker, i3) => {
+    return datesRepDistinctDays ? dateMarkers.map((dateMarker, i2) => {
       const dateMeta = getDateMeta(dateMarker, dateEnv, dateProfile, todayRange);
-      const isMajor = isMajorMod != null && !(i3 % isMajorMod);
+      const isMajor = isMajorMod != null && !(i2 % isMajorMod);
       const hasNavLink = options.navLinks && !dateMeta.isDisabled && totalDateCnt > 1;
       const renderProps = {
         ...dateMeta,
@@ -11848,7 +11840,7 @@
         hasNavLink,
         className
       };
-    }) : dateMarkers.map((dateMarker, i3) => {
+    }) : dateMarkers.map((dateMarker, i2) => {
       const dow = dateMarker.getUTCDay();
       const normDate = addDays3(firstSunday, dow);
       const dateMeta = {
@@ -11860,7 +11852,7 @@
         isToday: false,
         isOther: false
       };
-      const isMajor = isMajorMod != null && !(i3 % isMajorMod);
+      const isMajor = isMajorMod != null && !(i2 % isMajorMod);
       const renderProps = {
         ...dateMeta,
         isMajor,
@@ -11892,14 +11884,13 @@
       this.current = /* @__PURE__ */ new Map();
       this.callbacks = /* @__PURE__ */ new Map();
       this.handleValue = (val, key) => {
-        let { current, callbacks } = this;
+        let { current } = this;
         let priorExists = current.has(key);
         let priorVal = priorExists ? current.get(key) : null;
         let anyChange = false;
         if (val === null) {
           if (priorExists && !this.ignoreDeletes) {
             current.delete(key);
-            callbacks.delete(key);
             anyChange = true;
           }
         } else {
@@ -11914,13 +11905,25 @@
         }
       };
     }
+    /*
+    Returns the same callback for a key for as long as that key's element is mounted, so the
+    framework doesn't see a changed ref on every render. React's StrictMode calls a ref with the
+    element, then null, then the element again with the same callback, so a value restores the
+    callback's cache entry.
+    */
     createRef(key) {
-      let refCallback = this.callbacks.get(key);
+      let { callbacks } = this;
+      let refCallback = callbacks.get(key);
       if (!refCallback) {
         refCallback = (val) => {
+          if (val === null) {
+            callbacks.delete(key);
+          } else {
+            callbacks.set(key, refCallback);
+          }
           this.handleValue(val, key);
         };
-        this.callbacks.set(key, refCallback);
+        callbacks.set(key, refCallback);
       }
       return refCallback;
     }
@@ -11931,7 +11934,7 @@
       this.elRef = M();
     }
     render() {
-      return u2("div", { ref: this.elRef });
+      return a2("div", { ref: this.elRef });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -12045,10 +12048,10 @@
       };
       const outerClassName = joinClassNames(eventUi.className, classNames.fill, classNames.internalEvent, classNames.internalBgEvent, props.isVertical ? classNames.flexCol : classNames.flexRow);
       const innerClassName = joinClassNames(generateClassName(options.backgroundEventInnerClass, renderProps), classNames.liquid);
-      return u2(ContentContainer, { tag: "div", className: outerClassName, style: {
+      return a2(ContentContainer, { tag: "div", className: outerClassName, style: {
         "--fc-event-color": renderProps.color,
         "--fc-event-contrast-color": renderProps.contrastColor
-      }, defaultGenerator: renderInnerContent2, elRef: this.handleEl, renderProps, generatorName: "backgroundEventContent", customGenerator: options.backgroundEventContent, classNameGenerator: options.backgroundEventClass, didMount: options.backgroundEventDidMount, willUnmount: options.backgroundEventWillUnmount, children: (InnerContent) => u2(InnerContent, { tag: "div", className: innerClassName }) });
+      }, defaultGenerator: renderInnerContent2, elRef: this.handleEl, renderProps, generatorName: "backgroundEventContent", customGenerator: options.backgroundEventContent, classNameGenerator: options.backgroundEventClass, didMount: options.backgroundEventDidMount, willUnmount: options.backgroundEventWillUnmount, children: (InnerContent) => a2(InnerContent, { tag: "div", className: innerClassName }) });
     }
     componentDidUpdate(prevProps) {
       if (this.el && this.props.eventRange !== prevProps.eventRange) {
@@ -12058,10 +12061,10 @@
   };
   function renderInnerContent2(props) {
     let { title } = props.event;
-    return title && u2("div", { className: props.titleClass, children: props.event.title });
+    return title && a2("div", { className: props.titleClass, children: props.event.title });
   }
   function renderFill(fillType, options) {
-    return u2("div", { className: joinClassNames(fillType === "non-business" ? options.nonBusinessHoursClass : fillType === "highlight" ? options.highlightClass : void 0, classNames.fill) });
+    return a2("div", { className: joinClassNames(fillType === "non-business" ? options.nonBusinessHoursClass : fillType === "highlight" ? options.highlightClass : void 0, classNames.fill) });
   }
   var COL_BORDER_WIDTH = 1;
   var ROW_BORDER_WIDTH = 1;
@@ -12153,12 +12156,12 @@
       const { dayHeaderAlign } = options;
       const align = typeof dayHeaderAlign === "function" ? dayHeaderAlign({ level: 0, inPopover: true, isNarrow: false }) : dayHeaderAlign;
       const isRtl = computeElIsRtl(props.alignEl);
-      return $2(u2("div", {
+      return U2(a2("div", {
         "data-date": fullDateStr,
         id: props.id,
         role: "dialog",
         "aria-labelledby": props.titleId,
-        className: joinClassNames(options.popoverClass, classNames.flexCol, classNames.popoverZ, classNames.abs, classNames.borderBoxRoot, classNames.internalPopover),
+        className: joinClassNames(context.scopeClass, options.popoverClass, classNames.flexCol, classNames.abs, classNames.borderBoxRoot, classNames.internalPopover),
         style: {
           // positioning is mutated directly in updateSize, HOWEVER, we don't want popover to start
           // low on screen because might cause unnecessary scrollbars
@@ -12169,17 +12172,17 @@
         dir: isRtl ? "rtl" : void 0,
         "data-color-scheme": options.colorScheme || void 0,
         ref: this.handleRootEl,
-        children: [u2("div", { tabIndex: 0, style: { outline: "none" }, ref: this.focusStartRef }), u2("div", { className: joinClassNames(generateClassName(options.dayHeaderClass, dayHeaderRenderProps), classNames.flexCol, classNames.borderlessX, classNames.borderlessTop, align === "center" ? classNames.alignCenter : align === "end" ? classNames.alignEnd : classNames.alignStart), children: [u2("div", { children: u2(ContentContainer, { tag: "div", attrs: {
+        children: [a2("div", { tabIndex: 0, style: { outline: "none" }, ref: this.focusStartRef }), a2("div", { className: joinClassNames(generateClassName(options.dayHeaderClass, dayHeaderRenderProps), classNames.flexCol, classNames.borderlessX, classNames.borderlessTop, align === "center" ? classNames.alignCenter : align === "end" ? classNames.alignEnd : classNames.alignStart), children: [a2("div", { children: a2(ContentContainer, { tag: "div", attrs: {
           id: props.titleId
           // NOTE: more-popover never has nav-links
-        }, generatorName: "dayHeaderContent", renderProps: dayHeaderRenderProps, customGenerator: options.dayHeaderContent, defaultGenerator: renderText2, classNameGenerator: options.dayHeaderInnerClass, didMount: options.dayHeaderDidMount, willUnmount: options.dayHeaderWillUnmount }) }), u2(ContentContainer, { tag: "button", attrs: {
+        }, generatorName: "dayHeaderContent", renderProps: dayHeaderRenderProps, customGenerator: options.dayHeaderContent, defaultGenerator: renderText2, classNameGenerator: options.dayHeaderInnerClass, didMount: options.dayHeaderDidMount, willUnmount: options.dayHeaderWillUnmount }) }), a2(ContentContainer, { tag: "button", attrs: {
           "aria-label": options.closeHint,
           ...createAriaClickAttrs(this.handleClose)
-        }, elRef: this.closeRef, className: joinClassNames(options.popoverCloseClass, classNames.flexRow, classNames.cursorPointer), renderProps: {}, customGenerator: options.popoverCloseContent, generatorName: "popoverCloseContent" })] }), u2("div", { className: joinClassNames(generateClassName(options.dayCellClass, dayCellRenderProps), classNames.flexCol, classNames.borderless), children: u2("div", {
+        }, elRef: this.closeRef, className: joinClassNames(options.popoverCloseClass, classNames.flexRow, classNames.cursorPointer), renderProps: {}, customGenerator: options.popoverCloseContent, generatorName: "popoverCloseContent" })] }), a2("div", { className: joinClassNames(generateClassName(options.dayCellClass, dayCellRenderProps), classNames.flexCol, classNames.borderless), children: a2("div", {
           role: "list",
           className: generateClassName(options.dayCellInnerClass, dayCellRenderProps),
           children: props.children
-        }) }), u2("div", { tabIndex: 0, style: { outline: "none" }, ref: this.focusEndRef })]
+        }) }), a2("div", { tabIndex: 0, style: { outline: "none" }, ref: this.focusEndRef })]
       }), getAppendableRoot(props.alignEl));
     }
     queryHit(isRtl, positionLeft, positionTop, elWidth, elHeight) {
@@ -12214,13 +12217,43 @@
       this.focusStartRef.current.addEventListener("focus", this.handleClose);
       this.focusEndRef.current.addEventListener("focus", this.handleClose);
       this.closeRef.current.focus({ preventScroll: true });
+      this.applyZIndex();
       this.updateSize();
+    }
+    componentDidUpdate() {
+      if (this.rootEl.className !== this.zIndexClassName) {
+        this.applyZIndex();
+      }
     }
     componentWillUnmount() {
       document.removeEventListener("mousedown", this.handleDocumentMouseDown);
       document.removeEventListener("keydown", this.handleDocumentKeyDown);
       this.focusStartRef.current.removeEventListener("focus", this.handleClose);
       this.focusEndRef.current.removeEventListener("focus", this.handleClose);
+    }
+    /*
+    The popover's z-index comes from popoverClass, like the rest of its look. The deprecated
+    --fc-popover-z variable still works, ranked as it was when it was the only way:
+    1. set on the popover itself (by popoverClass, as themes did), it wins
+    2. otherwise, a z-index from popoverClass applies
+    3. otherwise, the variable inherited from the page (ex: :root) applies
+    4. otherwise, the old default
+    Set inline, so it beats an ordinary class but not an !important one, as the variable did.
+    TODO(v8): remove the variable and the default, leaving the theme's class.
+    */
+    applyZIndex() {
+      let { rootEl: popoverEl } = this;
+      this.zIndexClassName = popoverEl.className;
+      popoverEl.style.zIndex = "";
+      let computedStyle = window.getComputedStyle(popoverEl);
+      let zVar = computedStyle.getPropertyValue("--fc-popover-z").trim();
+      let parentEl = popoverEl.parentElement || popoverEl.parentNode?.host;
+      let inheritedZVar = parentEl ? window.getComputedStyle(parentEl).getPropertyValue("--fc-popover-z").trim() : "";
+      if (zVar && zVar !== inheritedZVar) {
+        popoverEl.style.zIndex = "var(--fc-popover-z)";
+      } else if (computedStyle.zIndex === "auto") {
+        popoverEl.style.zIndex = zVar ? "var(--fc-popover-z)" : "4";
+      }
     }
     updateSize() {
       let { alignEl, alignParentTop } = this.props;
@@ -12269,7 +12302,7 @@
       const { props, context } = this;
       const { options } = context;
       const renderProps = buildMoreLinkRenderProps(props.num, props.isNarrow, props.isMicro, props.display, props.renderProps, context);
-      return u2(ContentContainer, { tag: "div", elRef: props.elRef, className: joinClassNames(generateClassName(props.display === "row" ? options.rowMoreLinkClass : options.columnMoreLinkClass, renderProps), props.className, props.display === "row" ? classNames.flexRow : classNames.flexCol, classNames.internalMoreLink, classNames.cursorPointer), style: props.style, attrs: props.attrs, renderProps, generatorName: "moreLinkContent", customGenerator: options.moreLinkContent, defaultGenerator: renderMoreLinkText, classNameGenerator: options.moreLinkClass, didMount: props.didMount, willUnmount: props.willUnmount, children: (InnerContent) => u2(InnerContent, { tag: "div", className: joinClassNames(generateClassName(options.moreLinkInnerClass, renderProps), generateClassName(props.display === "row" ? options.rowMoreLinkInnerClass : options.columnMoreLinkInnerClass, renderProps), props.display === "row" ? classNames.stickyS : classNames.stickyT) }) });
+      return a2(ContentContainer, { tag: "div", elRef: props.elRef, className: joinClassNames(generateClassName(props.display === "row" ? options.rowMoreLinkClass : options.columnMoreLinkClass, renderProps), props.className, props.display === "row" ? classNames.flexRow : classNames.flexCol, classNames.internalMoreLink, classNames.cursorPointer), style: props.style, attrs: props.attrs, renderProps, generatorName: "moreLinkContent", customGenerator: options.moreLinkContent, defaultGenerator: renderMoreLinkText, classNameGenerator: options.moreLinkClass, didMount: props.didMount, willUnmount: props.willUnmount, children: (InnerContent) => a2(InnerContent, { tag: "div", className: joinClassNames(generateClassName(options.moreLinkInnerClass, renderProps), generateClassName(props.display === "row" ? options.rowMoreLinkInnerClass : options.columnMoreLinkInnerClass, renderProps), props.display === "row" ? classNames.stickyS : classNames.stickyT) }) });
     }
   };
   var MoreLinkContainer = class extends BaseComponent {
@@ -12332,7 +12365,7 @@
       const popoverId = baseId + "popover-" + range2.start.toISOString();
       const renderProps = buildMoreLinkRenderProps(moreCnt, props.isNarrow, props.isMicro, props.display, props.renderProps, context);
       const hint = formatWithOrdinals(options.moreLinkHint, [moreCnt], renderProps.longText);
-      return u2(S, { children: [Boolean(moreCnt) && u2(MoreLinkTrigger, { num: moreCnt, display: props.display, isNarrow: props.isNarrow, isMicro: props.isMicro, renderProps: props.renderProps, elRef: this.handleLinkEl, className: props.className, style: props.style, attrs: {
+      return a2($, { children: [Boolean(moreCnt) && a2(MoreLinkTrigger, { num: moreCnt, display: props.display, isNarrow: props.isNarrow, isMicro: props.isMicro, renderProps: props.renderProps, elRef: this.handleLinkEl, className: props.className, style: props.style, attrs: {
         ...props.attrs,
         ...createAriaClickAttrs(this.handleClick),
         title: hint,
@@ -12340,7 +12373,7 @@
         "aria-haspopup": "dialog",
         "aria-expanded": state.isPopoverOpen,
         "aria-controls": state.isPopoverOpen ? popoverId : void 0
-      }, didMount: options.moreLinkDidMount, willUnmount: options.moreLinkWillUnmount }), state.isPopoverOpen && u2(MorePopover, { id: popoverId, titleId: popoverId + "-title", startDate: range2.start, endDate: range2.end, dateProfile: props.dateProfile, todayRange: props.todayRange, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, alignEl: props.alignElRef ? props.alignElRef.current : this.linkEl, alignParentTop: props.alignParentTop, forceTimed: props.forceTimed, onClose: this.handlePopoverClose, children: props.popoverContent() })] });
+      }, didMount: options.moreLinkDidMount, willUnmount: options.moreLinkWillUnmount }), state.isPopoverOpen && a2(MorePopover, { id: popoverId, titleId: popoverId + "-title", startDate: range2.start, endDate: range2.end, dateProfile: props.dateProfile, todayRange: props.todayRange, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, alignEl: props.alignElRef ? props.alignElRef.current : this.linkEl, alignParentTop: props.alignParentTop, forceTimed: props.forceTimed, onClose: this.handlePopoverClose, children: props.popoverContent() })] });
     }
   };
   function renderMoreLinkText(props) {
@@ -12394,15 +12427,15 @@
   var DayGridMoreLink = class extends BaseComponent {
     render() {
       let { props } = this;
-      return u2(MoreLinkContainer, { display: "row", className: joinClassNames(props.className, DAY_GRID_CELL_CONTENT_Z_CLASS), isNarrow: props.isNarrow, isMicro: props.isMicro, dateProfile: props.dateProfile, todayRange: props.todayRange, allDayDate: props.allDayDate, segs: props.segs, hiddenSegs: props.hiddenSegs, alignElRef: props.alignElRef, alignParentTop: props.alignParentTop, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, popoverContent: () => u2(S, { children: props.segs.map((seg) => {
+      return a2(MoreLinkContainer, { display: "row", className: joinClassNames(props.className, DAY_GRID_CELL_CONTENT_Z_CLASS), isNarrow: props.isNarrow, isMicro: props.isMicro, dateProfile: props.dateProfile, todayRange: props.todayRange, allDayDate: props.allDayDate, segs: props.segs, hiddenSegs: props.hiddenSegs, alignElRef: props.alignElRef, alignParentTop: props.alignParentTop, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, popoverContent: () => a2($, { children: props.segs.map((seg) => {
         let { eventRange } = seg;
         let { instanceId } = eventRange.instance;
         let isDragging = Boolean(props.eventDrag && props.eventDrag.affectedInstances[instanceId]);
         let isResizing = Boolean(props.eventResize && props.eventResize.affectedInstances[instanceId]);
         let isInvisible = isDragging || isResizing;
-        return u2("div", { role: "listitem", style: {
+        return a2("div", { role: "listitem", style: {
           visibility: isInvisible ? "hidden" : void 0
-        }, children: u2(StandardEvent, { display: hasListItemDisplay(seg, eventRange) ? "list-item" : "row", eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror: false, isSelected: instanceId === props.eventSelection, defaultTimeFormat: DEFAULT_TABLE_EVENT_TIME_FORMAT, defaultDisplayEventEnd: false, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange) }) }, instanceId);
+        }, children: a2(StandardEvent, { display: hasListItemDisplay(seg, eventRange) ? "list-item" : "row", eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror: false, isSelected: instanceId === props.eventSelection, disableResizing: true, defaultTimeFormat: DEFAULT_TABLE_EVENT_TIME_FORMAT, defaultDisplayEventEnd: false, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange) }) }, instanceId);
       }) }) });
     }
   };
@@ -12468,11 +12501,11 @@
         businessHours: Boolean(options.businessHours)
       });
       if (dateMeta.isDisabled) {
-        return u2(CellTag, { role: "cell", "aria-disabled": true, className: joinClassNames(generateClassName(options.dayCellClass, renderProps), props.className, baseClassName), style: cellStyle, children: props.fills });
+        return a2(CellTag, { role: "cell", "aria-disabled": true, className: joinClassNames(generateClassName(options.dayCellClass, renderProps), props.className, baseClassName), style: cellStyle, children: props.fills });
       }
       const fullDateStr = buildDateStr(context, props.date);
       const hasA11yDateText = props.showDayNumber && !hasNavLink;
-      return u2(ContentContainer, {
+      return a2(ContentContainer, {
         tag: CellTag,
         elRef: this.rootElRef,
         className: joinClassNames(props.className, baseClassName),
@@ -12490,7 +12523,7 @@
         classNameGenerator: options.dayCellClass,
         didMount: options.dayCellDidMount,
         willUnmount: options.dayCellWillUnmount,
-        children: (InnerContent) => u2(S, { children: [props.fills, u2("div", {
+        children: (InnerContent) => a2($, { children: [props.fills, a2("div", {
           // otherwise VoiceOver finds an empty group when there's no day number (ex: TimeGrid all-day).
           // children (srOnly date, day number, custom content) stay readable
           role: "presentation",
@@ -12501,7 +12534,7 @@
             generateClassName(options.dayCellTopClass, renderProps)
           ),
           children: [hasA11yDateText && // a nav link is already labeled
-          u2("div", { className: classNames.srOnly, children: fullDateStr }), props.showDayNumber && u2(
+          a2("div", { className: classNames.srOnly, children: fullDateStr }), props.showDayNumber && a2(
             InnerContent,
             {
               tag: "div",
@@ -12509,7 +12542,7 @@
               className: generateClassName(options.dayCellTopInnerClass, renderProps)
             }
           )]
-        }), u2("div", { className: joinClassNames(!tableMode && classNames.flexCol, !tableMode && (props.fgLiquidHeight ? classNames.liquid : classNames.grow), tableMode && classNames.printCellContentMinHeight), ref: this.handleBodyEl, children: [u2("div", {
+        }), a2("div", { className: joinClassNames(!tableMode && classNames.flexCol, !tableMode && (props.fgLiquidHeight ? classNames.liquid : classNames.grow), tableMode && classNames.printCellContentMinHeight), ref: this.handleBodyEl, children: [a2("div", {
           // without events of its own, it's still sized (space reserved for multi-day events from
           // earlier days), and VoiceOver would find an empty group
           role: props.fgIsList ? "list" : "presentation",
@@ -12520,7 +12553,7 @@
           ),
           style: { minHeight: props.fgHeight },
           children: props.fg
-        }), u2(DayGridMoreLink, { className: classNames.rel, allDayDate: props.date, segs: props.segs, hiddenSegs: props.hiddenSegs, alignElRef: this.rootElRef, alignParentTop: props.showDayNumber ? "[role=row]" : `.${classNames.internalView}`, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, dateProfile: props.dateProfile, eventSelection: props.eventSelection, eventDrag: props.eventDrag, eventResize: props.eventResize, todayRange: props.todayRange, isNarrow: props.isNarrow, isMicro: props.isMicro })] }), u2("div", {
+        }), a2(DayGridMoreLink, { className: classNames.rel, allDayDate: props.date, segs: props.segs, hiddenSegs: props.hiddenSegs, alignElRef: this.rootElRef, alignParentTop: props.showDayNumber ? "[role=row]" : `.${classNames.internalView}`, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, dateProfile: props.dateProfile, eventSelection: props.eventSelection, eventDrag: props.eventDrag, eventResize: props.eventResize, todayRange: props.todayRange, isNarrow: props.isNarrow, isMicro: props.isMicro })] }), a2("div", {
           role: "presentation",
           className: joinClassNames(
             classNames.rel,
@@ -12545,7 +12578,7 @@
     };
   }
   function renderTopInner(props) {
-    return props.text || u2(S, { children: "\xA0" });
+    return props.text || a2($, { children: "\xA0" });
   }
   function shouldDisplayMonthStart(date, currentRange, dateEnv) {
     const { start: currentStart, end: currentEnd } = currentRange;
@@ -12590,7 +12623,7 @@
       view: raw.viewApi
     };
   }
-  var MeasuredHeightHarness = class extends C {
+  var MeasuredHeightHarness = class extends x {
     constructor() {
       super(...arguments);
       this.rootElRef = M();
@@ -12598,7 +12631,7 @@
     }
     render() {
       const { props } = this;
-      return u2("div", { ...props.attrs, className: props.className, style: props.style, ref: this.rootElRef, children: props.children });
+      return a2("div", { ...props.attrs, className: props.className, style: props.style, ref: this.rootElRef, children: props.children });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -12632,12 +12665,12 @@
       setRef(this.props.heightRef, null);
     }
   };
-  function doSpansIntersect(a3, b2) {
-    return a3.start < b2.end && b2.start < a3.end;
+  function doSpansIntersect(a4, b2) {
+    return a4.start < b2.end && b2.start < a4.end;
   }
-  function intersectSpans(a3, b2) {
-    const start = Math.max(a3.start, b2.start);
-    const end = Math.min(a3.end, b2.end);
+  function intersectSpans(a4, b2) {
+    const start = Math.max(a4.start, b2.start);
+    const end = Math.min(a4.end, b2.end);
     return start < end ? { start, end } : null;
   }
   function getSpanLength(span) {
@@ -12813,9 +12846,9 @@
   function findPackedLevelIndex(levels, span, orderStrict) {
     let levelIndex = 0;
     if (orderStrict) {
-      for (let i3 = 0; i3 < levels.length; i3++) {
-        if (findIntersections(levels[i3], span).length) {
-          levelIndex = i3 + 1;
+      for (let i2 = 0; i2 < levels.length; i2++) {
+        if (findIntersections(levels[i2], span).length) {
+          levelIndex = i2 + 1;
         }
       }
     } else {
@@ -12860,15 +12893,15 @@
   function computeLateralSpanPlacement(sliceLevels, span, sliceCoords, sliceHeights) {
     let bottom = 0;
     let levelIndex = 0;
-    for (let i3 = 0; i3 < sliceLevels.length; i3++) {
-      const level = sliceLevels[i3];
+    for (let i2 = 0; i2 < sliceLevels.length; i2++) {
+      const level = sliceLevels[i2];
       for (const slice of findIntersections(level, span)) {
         const key = getSliceKey(slice);
         const sliceTop = sliceCoords.get(key);
         const sliceHeight = sliceHeights.get(key);
         if (sliceTop !== void 0 && sliceHeight !== void 0) {
           bottom = Math.max(bottom, sliceTop + sliceHeight);
-          levelIndex = i3 + 1;
+          levelIndex = i2 + 1;
         }
       }
     }
@@ -12978,8 +13011,8 @@
       hiddenSlices.push(slice);
       const newMoreLinkSpans = addHiddenSliceToGroups(moreLinkGroups, slice);
       if (findMoreLinkLevel) {
-        for (let i3 = newMoreLinkSpans.length - 1; i3 >= 0; i3--) {
-          work.push({ type: "moreLink", span: newMoreLinkSpans[i3] });
+        for (let i2 = newMoreLinkSpans.length - 1; i2 >= 0; i2--) {
+          work.push({ type: "moreLink", span: newMoreLinkSpans[i2] });
         }
       }
     }
@@ -13006,8 +13039,8 @@
       }
     }
     function pushFire(slices) {
-      for (let i3 = slices.length - 1; i3 >= 0; i3--) {
-        work.push({ type: "fire", slice: slices[i3] });
+      for (let i2 = slices.length - 1; i2 >= 0; i2--) {
+        work.push({ type: "fire", slice: slices[i2] });
       }
     }
   }
@@ -13052,7 +13085,7 @@
           addToUnion(blockers, reservation);
         }
       }
-      const runs = subtractSpansFromSlice(slice, blockers).filter((run) => isWithinLevelFence(run, levelIndex, state)).sort((a3, b2) => getSpanLength(b2) - getSpanLength(a3) || a3.start - b2.start);
+      const runs = subtractSpansFromSlice(slice, blockers).filter((run) => isWithinLevelFence(run, levelIndex, state)).sort((a4, b2) => getSpanLength(b2) - getSpanLength(a4) || a4.start - b2.start);
       let visibleLength = 0;
       for (let sliceCount = 1; sliceCount <= Math.min(MAX_SLICES_PER_PLAN, runs.length); sliceCount++) {
         visibleLength += getSpanLength(runs[sliceCount - 1]);
@@ -13141,14 +13174,14 @@
   function isPartialSlice(slice) {
     return slice.start !== slice.sourceSeg.start || slice.end !== slice.sourceSeg.end;
   }
-  function compareByEventOrder(a3, b2) {
-    return a3.sourceSeg.orderIndex - b2.sourceSeg.orderIndex || a3.start - b2.start || b2.end - a3.end;
+  function compareByEventOrder(a4, b2) {
+    return a4.sourceSeg.orderIndex - b2.sourceSeg.orderIndex || a4.start - b2.start || b2.end - a4.end;
   }
   function sortByEventOrder(slices) {
     return [...slices].sort(compareByEventOrder);
   }
-  function compareByAxisOrder(a3, b2) {
-    return a3.start - b2.start || a3.sourceSeg.orderIndex - b2.sourceSeg.orderIndex;
+  function compareByAxisOrder(a4, b2) {
+    return a4.start - b2.start || a4.sourceSeg.orderIndex - b2.sourceSeg.orderIndex;
   }
   function sortByAxisOrder(items) {
     return [...items].sort(compareByAxisOrder);
@@ -13435,7 +13468,7 @@
       const fullWeekStr = buildDateStr(context, weekDateMarker, "week");
       const weekNumberRenderProps = this.buildWeekNumberRenderProps(weekDateMarker, context, props.cellIsNarrow, hasNavLink);
       const fillsByCol = cells.map(() => []);
-      const weekNumberNode = props.showWeekNumbers && !props.cellIsMicro ? u2(ContentContainer, { tag: "div", attrs: {
+      const weekNumberNode = props.showWeekNumbers && !props.cellIsMicro ? a2(ContentContainer, { tag: "div", attrs: {
         ...hasNavLink ? buildNavLinkAttrs(
           context,
           weekDateMarker,
@@ -13450,7 +13483,7 @@
         // HACK: never part of a11y tree because row already has label and role not allowed
       }, className: DAY_GRID_EVENT_Z_CLASS, renderProps: weekNumberRenderProps, generatorName: "inlineWeekNumberContent", customGenerator: options.inlineWeekNumberContent, defaultGenerator: renderText, classNameGenerator: options.inlineWeekNumberClass, didMount: options.inlineWeekNumberDidMount, willUnmount: options.inlineWeekNumberWillUnmount }) : null;
       if (tableMode && weekNumberNode) {
-        fillsByCol[0].push(u2("div", { className: joinClassNames(classNames.fillY, classNames.start0, classNames.pointerEventsNone), style: {
+        fillsByCol[0].push(a2("div", { className: joinClassNames(classNames.fillY, classNames.start0, classNames.pointerEventsNone), style: {
           width: this.computeSpanWidth(0, cells.length)
         }, children: weekNumberNode }, "week-number"));
       }
@@ -13458,7 +13491,7 @@
       this.appendFillSegs(fillsByCol, props.bgEventSegs, "bg-event", DAY_GRID_BG_EVENT_Z_CLASS);
       this.appendFillSegs(fillsByCol, highlightSegs, "highlight", DAY_GRID_HIGHLIGHT_Z_CLASS);
       const RowTag = tableMode ? "tr" : "div";
-      return u2(RowTag, {
+      return a2(RowTag, {
         role: props.role,
         "aria-label": props.role === "row" ? fullWeekStr : void 0,
         className: joinClassNames(
@@ -13489,7 +13522,7 @@
               ...this.renderMirrorFgSegs(col, screenMainOffsetsByCol[col], screenSliceCoords)
             ];
           }
-          return u2(DayGridCell, {
+          return a2(DayGridCell, {
             dateProfile: props.dateProfile,
             todayRange: props.todayRange,
             date: cell.date,
@@ -13542,7 +13575,7 @@
         const isDragging = Boolean(props.eventDrag && props.eventDrag.affectedInstances[instanceId]);
         const isResizing = Boolean(props.eventResize && props.eventResize.affectedInstances[instanceId]);
         const isSelected = instanceId === eventSelection;
-        nodes.push(u2(MeasuredHeightHarness, { attrs: { "aria-hidden": true }, className: joinClassNames(classNames.abs, classNames.start0, DAY_GRID_INTERACTION_Z_CLASS), style: {
+        nodes.push(a2(MeasuredHeightHarness, { attrs: { "aria-hidden": true }, className: joinClassNames(classNames.abs, classNames.start0, DAY_GRID_INTERACTION_Z_CLASS), style: {
           top,
           width: this.computeSpanWidth(seg.start, seg.end)
         }, heightRef: null, children: this.renderEventContent(seg, eventRange, {
@@ -13569,7 +13602,7 @@
         const isResizing = Boolean(props.eventResize && props.eventResize.affectedInstances[instanceId]);
         const isInvisible = isDragging || isResizing || top == null;
         const isSelected = instanceId === eventSelection;
-        nodes.push(u2(MeasuredHeightHarness, { attrs: { role: "listitem" }, className: joinClassNames(classNames.abs, classNames.start0, isSelected ? DAY_GRID_INTERACTION_Z_CLASS : DAY_GRID_EVENT_Z_CLASS), style: {
+        nodes.push(a2(MeasuredHeightHarness, { attrs: { role: "listitem" }, className: joinClassNames(classNames.abs, classNames.start0, isSelected ? DAY_GRID_INTERACTION_Z_CLASS : DAY_GRID_EVENT_Z_CLASS), style: {
           visibility: isInvisible ? "hidden" : void 0,
           top,
           // HACK: a slice with no top is hidden but stays mounted so its height can be measured. Pinning its bottom
@@ -13593,7 +13626,7 @@
       const { props } = this;
       const isListItem = hasListItemDisplay(range2, eventRange);
       const cellRenderProps = props.cells[range2.start]?.renderProps;
-      return u2(StandardEvent, { display: isListItem ? "list-item" : "row", eventRange, isStart: range2.isStart, isEnd: range2.isEnd, isDragging: Boolean(interaction.isDragging), isResizing: Boolean(interaction.isResizing), isMirror: Boolean(interaction.isMirror), isSelected: Boolean(interaction.isSelected), isNarrow: props.cellIsNarrow, defaultTimeFormat: DEFAULT_TABLE_EVENT_TIME_FORMAT, defaultDisplayEventEnd: props.cells.length === 1, disableResizing: isListItem, forcedTimeText: props.cellIsMicro ? "" : void 0, renderProps: cellRenderProps, ...getEventRangeMeta(eventRange, props.todayRange) });
+      return a2(StandardEvent, { display: isListItem ? "list-item" : "row", eventRange, isStart: range2.isStart, isEnd: range2.isEnd, isDragging: Boolean(interaction.isDragging), isResizing: Boolean(interaction.isResizing), isMirror: Boolean(interaction.isMirror), isSelected: Boolean(interaction.isSelected), isNarrow: props.cellIsNarrow, defaultTimeFormat: DEFAULT_TABLE_EVENT_TIME_FORMAT, defaultDisplayEventEnd: props.cells.length === 1, disableResizing: isListItem, forcedTimeText: props.cellIsMicro ? "" : void 0, renderProps: cellRenderProps, ...getEventRangeMeta(eventRange, props.todayRange) });
     }
     /** Renders aligned print slots with in-flow event wrappers that can paginate with their bands. */
     renderPrintBandSlots(slots) {
@@ -13603,11 +13636,11 @@
         let eventNode = null;
         if (slice) {
           const sliceKey = getDayGridPrintSliceKey(slice);
-          eventNode = u2(MeasuredHeightHarness, { className: joinClassNames(classNames.rel, classNames.flowRoot, DAY_GRID_EVENT_Z_CLASS), style: {
+          eventNode = a2(MeasuredHeightHarness, { className: joinClassNames(classNames.rel, classNames.flowRoot, DAY_GRID_EVENT_Z_CLASS), style: {
             width: this.computeSpanWidth(slice.start, slice.end)
           }, heightRef: printSegHeightRefMap.createRef(sliceKey), children: this.renderEventContent(slice, slice.sourceSeg.eventRange, {}) }, sliceKey);
         }
-        return u2("div", { className: classNames.breakInsideAvoid, style: { height: slot.thickness }, children: eventNode }, slot.levelIndex);
+        return a2("div", { className: classNames.breakInsideAvoid, style: { height: slot.thickness }, children: eventNode }, slot.levelIndex);
       });
     }
     computeSpanWidth(start, end) {
@@ -13621,9 +13654,9 @@
       const { props, context } = this;
       const { todayRange } = props;
       for (const seg of segs) {
-        fillsByCol[seg.start].push(u2("div", { "aria-hidden": true, className: joinClassNames(classNames.fillY, classNames.start0, zClassName), style: {
+        fillsByCol[seg.start].push(a2("div", { "aria-hidden": true, className: joinClassNames(classNames.fillY, classNames.start0, zClassName), style: {
           width: this.computeSpanWidth(seg.start, seg.end)
-        }, children: fillType === "bg-event" ? u2(BgEvent, { eventRange: seg.eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isNarrow: props.cellIsNarrow, isVertical: false, renderProps: props.cells[seg.start]?.renderProps, ...getEventRangeMeta(seg.eventRange, todayRange) }) : renderFill(fillType, context.options) }, `${fillType}:${buildEventRangeKey(seg.eventRange)}:${seg.start}:${seg.end}`));
+        }, children: fillType === "bg-event" ? a2(BgEvent, { eventRange: seg.eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isNarrow: props.cellIsNarrow, isVertical: false, renderProps: props.cells[seg.start]?.renderProps, ...getEventRangeMeta(seg.eventRange, todayRange) }) : renderFill(fillType, context.options) }, `${fillType}:${buildEventRangeKey(seg.eventRange)}:${seg.start}:${seg.end}`));
       }
     }
     // Sizing
@@ -13928,12 +13961,12 @@
       let rowBasis = computeRowBasis(props.visibleWidth, rowCount, isHeightAuto, options);
       const needsMoreLinkProbe = !props.forPrint && resolveDayGridPlacementMode(props.dayMaxEvents, props.dayMaxEventRows) === "auto";
       const RowsTag = tableMode ? "tbody" : "div";
-      return u2(S, { children: [u2(RowsTag, { role: "rowgroup", className: joinClassNames(
+      return a2($, { children: [a2(RowsTag, { role: "rowgroup", className: joinClassNames(
         props.className,
         // HACK for Safari. Can't do break-inside:avoid with flexbox items, likely b/c it's not standard:
         // https://stackoverflow.com/a/60256345
         !tableMode && !props.forPrint && classNames.flexCol
-      ), style: tableMode ? void 0 : { width: props.width }, ref: this.handleRootEl, children: cellRows.map((cells, row) => u2(DayGridRow, {
+      ), style: tableMode ? void 0 : { width: props.width }, ref: this.handleRootEl, children: cellRows.map((cells, row) => a2(DayGridRow, {
         role: "row",
         dateProfile: props.dateProfile,
         todayRange: props.todayRange,
@@ -13963,7 +13996,7 @@
         moreLinkHeight: state.moreLinkHeight,
         // refs
         heightRef: rowHeightRefMap.createRef(cells[0].key)
-      }, firstCellKey + ":" + cells[0].key)) }), needsMoreLinkProbe && u2(MoreLinkTrigger, { num: 1, display: "row", isNarrow: props.cellIsNarrow, isMicro: props.cellIsMicro, elRef: this.handleMoreLinkEl, className: classNames.offscreen, attrs: {
+      }, firstCellKey + ":" + cells[0].key)) }), needsMoreLinkProbe && a2(MoreLinkTrigger, { num: 1, display: "row", isNarrow: props.cellIsNarrow, isMicro: props.cellIsMicro, elRef: this.handleMoreLinkEl, className: classNames.offscreen, attrs: {
         "aria-hidden": true
         // redundant with .offscreen's visibility, but marks it as a probe
       } })] });
@@ -14060,7 +14093,7 @@
       const CellTag = tableMode ? "th" : "div";
       const baseClassName = joinClassNames(dataConfig.className, classNames.noMargin, classNames.noPadding, !tableMode && classNames.flexCol, classNames.borderlessTop, classNames.borderlessEnd, !props.borderStart && classNames.borderlessStart, !(tableMode && props.borderBottom) && classNames.borderlessBottom, isLiquid && !isSpanning && classNames.liquid);
       if (dataConfig.blank) {
-        return u2(CellTag, {
+        return a2(CellTag, {
           role: "cell",
           "aria-colspan": dataConfig.colSpan,
           colSpan: tableMode ? colSpan : void 0,
@@ -14098,7 +14131,7 @@
         }
       }
       const alignClassName = align === "center" ? classNames.alignCenter : align === "end" ? classNames.alignEnd : classNames.alignStart;
-      return u2(ContentContainer, { tag: CellTag, attrs: {
+      return a2(ContentContainer, { tag: CellTag, attrs: {
         role: "columnheader",
         "aria-colspan": dataConfig.colSpan,
         colSpan: tableMode ? colSpan : void 0,
@@ -14107,10 +14140,10 @@
         // don't use custom classNames if disabled
         // TODO: make DRY with DayCellContainer
         isDisabled ? void 0 : renderConfig.classNameGenerator
-      ), didMount: renderConfig.didMount, willUnmount: renderConfig.willUnmount, children: (InnerContainer) => u2(S, { children: [dataConfig.a11yText && u2("div", { className: classNames.srOnly, children: dataConfig.a11yText }), u2("div", { "aria-hidden": dataConfig.a11yText ? true : void 0, ref: this.handleInnerEl, className: joinClassNames(classNames.flexCol, classNames.noShrink, classNames.whiteSpaceNoWrap, tableMode && alignClassName, isSticky && classNames.sticky), style: {
+      ), didMount: renderConfig.didMount, willUnmount: renderConfig.willUnmount, children: (InnerContainer) => a2($, { children: [dataConfig.a11yText && a2("div", { className: classNames.srOnly, children: dataConfig.a11yText }), a2("div", { "aria-hidden": dataConfig.a11yText ? true : void 0, ref: this.handleInnerEl, className: joinClassNames(classNames.flexCol, classNames.noShrink, classNames.whiteSpaceNoWrap, tableMode && alignClassName, isSticky && classNames.sticky), style: {
         left: edgeCoord,
         right: edgeCoord
-      }, children: u2(InnerContainer, { tag: "div", attrs: dataConfig.innerAttrs, className: generateClassName(renderConfig.innerClassNameGenerator, finalRenderProps) }) })] }) });
+      }, children: a2(InnerContainer, { tag: "div", attrs: dataConfig.innerAttrs, className: generateClassName(renderConfig.innerClassNameGenerator, finalRenderProps) }) })] }) });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -14168,9 +14201,9 @@
       const { tableMode } = props;
       const { options } = context;
       const RowTag = tableMode ? "tr" : "div";
-      return u2(RowTag, { role: props.role, "aria-rowindex": props.rowIndex != null ? 1 + props.rowIndex : void 0, className: joinClassNames(options.dayHeaderRowClass, props.className, tableMode && classNames.borderless, !tableMode && classNames.flexRow, !tableMode && classNames.contentBox, !tableMode && classNames.borderlessX, !tableMode && classNames.borderlessTop, !tableMode && !props.borderBottom && classNames.borderlessBottom), style: {
+      return a2(RowTag, { role: props.role, "aria-rowindex": props.rowIndex != null ? 1 + props.rowIndex : void 0, className: joinClassNames(options.dayHeaderRowClass, props.className, tableMode && classNames.borderless, !tableMode && classNames.flexRow, !tableMode && classNames.contentBox, !tableMode && classNames.borderlessX, !tableMode && classNames.borderlessTop, !tableMode && !props.borderBottom && classNames.borderlessBottom), style: {
         height: props.height
-      }, children: props.dataConfigs.map((dataConfig, cellI) => u2(DayGridHeaderCell, { renderConfig: props.renderConfig, dataConfig, borderStart: Boolean(cellI), colWidth: props.colWidth, viewportWidth: props.viewportWidth, innerHeightRef: this.innerHeightRefMap.createRef(dataConfig.key), cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowLevel: props.rowLevel, tableMode, borderBottom: props.borderBottom }, dataConfig.key)) });
+      }, children: props.dataConfigs.map((dataConfig, cellI) => a2(DayGridHeaderCell, { renderConfig: props.renderConfig, dataConfig, borderStart: Boolean(cellI), colWidth: props.colWidth, viewportWidth: props.viewportWidth, innerHeightRef: this.innerHeightRefMap.createRef(dataConfig.key), cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowLevel: props.rowLevel, tableMode, borderBottom: props.borderBottom }, dataConfig.key)) });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -14185,7 +14218,7 @@
     render() {
       const { props } = this;
       const { headerTiers, tableMode } = props;
-      return headerTiers.map((rowConfig, i3) => k(DayGridHeaderRow, { ...rowConfig, key: i3, role: "row", borderBottom: i3 < headerTiers.length - 1, colWidth: props.colWidth, viewportWidth: props.viewportWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowLevel: headerTiers.length - i3 - 1, tableMode }));
+      return headerTiers.map((rowConfig, i2) => k(DayGridHeaderRow, { ...rowConfig, key: i2, role: "row", borderBottom: i2 < headerTiers.length - 1, colWidth: props.colWidth, viewportWidth: props.viewportWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowLevel: headerTiers.length - i2 - 1, tableMode }));
     }
   };
   var DayGridLayoutPrint = class extends BaseComponent {
@@ -14198,24 +14231,24 @@
         borderlessBottom: props.borderlessBottom,
         multiMonthColumns: props.multiMonthColumns
       };
-      return u2("table", { role: "presentation", className: joinClassNames(generateClassName(options.tableClass, tableDisplayInfo), classNames.printTable), style: props.style, children: [u2("colgroup", { children: props.cellRows[0].map((cell) => u2("col", {}, cell.key)) }), props.showHeader && u2("thead", { ref: props.headerElRef, role: "rowgroup", className: generateClassName(options.tableHeaderClass, {
+      return a2("table", { role: "presentation", className: joinClassNames(generateClassName(options.tableClass, tableDisplayInfo), classNames.printTable), style: props.style, children: [a2("colgroup", { children: props.cellRows[0].map((cell) => a2("col", {}, cell.key)) }), props.showHeader && a2("thead", { ref: props.headerElRef, role: "rowgroup", className: generateClassName(options.tableHeaderClass, {
         ...tableDisplayInfo,
         isSticky: false
-      }), children: [u2(DayGridHeaderRows, { tableMode: true, headerTiers: props.headerTiers, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro }), u2("tr", { role: "presentation", children: u2("th", { role: "presentation", colSpan: props.cellRows[0].length, className: joinClassNames(classNames.noPadding, generateClassName(options.dayHeaderDividerClass, {
+      }), children: [a2(DayGridHeaderRows, { tableMode: true, headerTiers: props.headerTiers, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro }), a2("tr", { role: "presentation", children: a2("th", { role: "presentation", colSpan: props.cellRows[0].length, className: joinClassNames(classNames.noPadding, generateClassName(options.dayHeaderDividerClass, {
         isSticky: false,
         multiMonthColumns: props.multiMonthColumns,
         options: { allDaySlot: Boolean(options.allDaySlot) }
-      })) }) })] }), u2(DayGridRows, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, forPrint: true, tableMode: true, className: generateClassName(options.tableBodyClass, tableDisplayInfo), dayMaxEvents: void 0, dayMaxEventRows: props.dayMaxEventRows, fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, dateSelectionSegs: [], eventDrag: null, eventResize: null, eventSelection: props.eventSelection, visibleWidth: props.visibleWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowHeightRefMap: props.rowHeightRefMap })] });
+      })) }) })] }), a2(DayGridRows, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, forPrint: true, tableMode: true, className: generateClassName(options.tableBodyClass, tableDisplayInfo), dayMaxEvents: void 0, dayMaxEventRows: props.dayMaxEventRows, fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, dateSelectionSegs: [], eventDrag: null, eventResize: null, eventSelection: props.eventSelection, visibleWidth: props.visibleWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro, rowHeightRefMap: props.rowHeightRefMap })] });
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/34962c89.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/da4043cc.js
   var DayGridHeader = class extends BaseComponent {
     render() {
       const { props } = this;
-      return u2("div", { role: "rowgroup", className: joinClassNames(props.className, classNames.flexCol, props.width == null && classNames.liquid), style: {
+      return a2("div", { role: "rowgroup", className: joinClassNames(props.className, classNames.flexCol, props.width == null && classNames.liquid), style: {
         width: props.width
-      }, children: u2(DayGridHeaderRows, { headerTiers: props.headerTiers, colWidth: props.colWidth, viewportWidth: props.viewportWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro }) });
+      }, children: a2(DayGridHeaderRows, { headerTiers: props.headerTiers, colWidth: props.colWidth, viewportWidth: props.viewportWidth, cellIsNarrow: props.cellIsNarrow, cellIsMicro: props.cellIsMicro }) });
     }
   };
   var DayGridLayoutNormal = class extends BaseComponent {
@@ -14252,19 +14285,19 @@
       const cellIsMicro = measuredColWidth != null && measuredColWidth <= dayMicroWidth;
       const cellIsNarrow = cellIsMicro || measuredColWidth != null && measuredColWidth <= options.dayNarrowWidth;
       if (props.forPrint) {
-        return u2(DayGridLayoutPrint, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, headerTiers: props.headerTiers, showHeader: Boolean(options.dayHeaders), fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, eventSelection: props.eventSelection, dayMaxEventRows: options.dayMaxEventRows, borderlessX, borderlessTop, borderlessBottom, multiMonthColumns: 0, visibleWidth: totalWidth, cellIsNarrow, cellIsMicro, rowHeightRefMap: props.rowHeightRefMap });
+        return a2(DayGridLayoutPrint, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, headerTiers: props.headerTiers, showHeader: Boolean(options.dayHeaders), fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, eventSelection: props.eventSelection, dayMaxEventRows: options.dayMaxEventRows, borderlessX, borderlessTop, borderlessBottom, multiMonthColumns: 0, visibleWidth: totalWidth, cellIsNarrow, cellIsMicro, rowHeightRefMap: props.rowHeightRefMap });
       }
-      return u2(S, { children: [options.dayHeaders && u2("div", { className: joinClassNames(generateClassName(options.tableHeaderClass, {
+      return a2($, { children: [options.dayHeaders && a2("div", { className: joinClassNames(generateClassName(options.tableHeaderClass, {
         isSticky: tableHeaderSticky,
         borderlessX,
         borderlessTop,
         borderlessBottom,
         multiMonthColumns: 0
-      }), classNames.flexCol, tableHeaderSticky && classNames.tableHeaderSticky), children: [u2("div", { className: classNames.flexRow, children: [u2(DayGridHeader, { headerTiers: props.headerTiers, cellIsNarrow, cellIsMicro }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), u2("div", { className: generateClassName(options.dayHeaderDividerClass, {
+      }), classNames.flexCol, tableHeaderSticky && classNames.tableHeaderSticky), children: [a2("div", { className: classNames.flexRow, children: [a2(DayGridHeader, { headerTiers: props.headerTiers, cellIsNarrow, cellIsMicro }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), a2("div", { className: generateClassName(options.dayHeaderDividerClass, {
         isSticky: tableHeaderSticky,
         multiMonthColumns: 0,
         options: { allDaySlot: Boolean(options.allDaySlot) }
-      }) })] }), u2(Scroller, { vertical: verticalScrollbars, className: joinClassNames(
+      }) })] }), a2(Scroller, { vertical: verticalScrollbars, className: joinClassNames(
         generateClassName(options.tableBodyClass, {
           borderlessX,
           borderlessTop,
@@ -14275,7 +14308,7 @@
         // https://stackoverflow.com/a/60256345
         !props.forPrint && classNames.flexCol,
         verticalScrollbars && classNames.liquid
-      ), ref: this.handleScroller, clientWidthRef: this.handleClientWidth, children: u2(DayGridRows, {
+      ), ref: this.handleScroller, clientWidthRef: this.handleClientWidth, children: a2(DayGridRows, {
         dateProfile: props.dateProfile,
         todayRange: props.todayRange,
         cellRows: props.cellRows,
@@ -14298,7 +14331,7 @@
         cellIsMicro,
         // refs
         rowHeightRefMap: props.rowHeightRefMap
-      }) }), u2(Ruler, { widthRef: this.handleTotalWidth })] });
+      }) }), a2(Ruler, { widthRef: this.handleTotalWidth })] });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -14314,7 +14347,7 @@
     }
     render() {
       const { props } = this;
-      return u2("div", { ref: this.rootElRef, className: joinClassNames(classNames.footerScrollbar, props.isSticky && classNames.footerScrollbarSticky), children: u2(Scroller, { horizontal: true, ref: props.scrollerRef, children: u2("div", { style: { minWidth: props.canvasWidth } }) }) });
+      return a2("div", { ref: this.rootElRef, className: joinClassNames(classNames.footerScrollbar, props.isSticky && classNames.footerScrollbarSticky), children: a2(Scroller, { horizontal: true, ref: props.scrollerRef, children: a2("div", { style: { minWidth: props.canvasWidth } }) }) });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -14363,19 +14396,19 @@
       const cellIsMicro = measuredColWidth != null && measuredColWidth <= dayMicroWidth;
       const cellIsNarrow = cellIsMicro || measuredColWidth != null && measuredColWidth <= options.dayNarrowWidth;
       if (props.forPrint) {
-        return u2(DayGridLayoutPrint, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, headerTiers: props.headerTiers, showHeader: Boolean(options.dayHeaders), fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, eventSelection: props.eventSelection, dayMaxEventRows: options.dayMaxEventRows, borderlessX, borderlessTop, borderlessBottom, multiMonthColumns: 0, visibleWidth: totalWidth, cellIsNarrow, cellIsMicro, rowHeightRefMap: props.rowHeightRefMap });
+        return a2(DayGridLayoutPrint, { dateProfile: props.dateProfile, todayRange: props.todayRange, cellRows: props.cellRows, headerTiers: props.headerTiers, showHeader: Boolean(options.dayHeaders), fgEventSegs: props.fgEventSegs, bgEventSegs: props.bgEventSegs, businessHourSegs: props.businessHourSegs, eventSelection: props.eventSelection, dayMaxEventRows: options.dayMaxEventRows, borderlessX, borderlessTop, borderlessBottom, multiMonthColumns: 0, visibleWidth: totalWidth, cellIsNarrow, cellIsMicro, rowHeightRefMap: props.rowHeightRefMap });
       }
-      return u2(S, { children: [options.dayHeaders && u2("div", { className: joinClassNames(generateClassName(options.tableHeaderClass, {
+      return a2($, { children: [options.dayHeaders && a2("div", { className: joinClassNames(generateClassName(options.tableHeaderClass, {
         isSticky: tableHeaderSticky,
         borderlessX,
         borderlessTop,
         borderlessBottom,
         multiMonthColumns: 0
-      }), classNames.flexCol, tableHeaderSticky && classNames.tableHeaderSticky), children: [u2(Scroller, { horizontal: true, hideScrollbars: true, className: classNames.flexRow, ref: this.headerScrollerRef, children: [u2(DayGridHeader, { headerTiers: props.headerTiers, colWidth: appliedColWidth, viewportWidth: clientWidth, width: canvasWidth, cellIsNarrow, cellIsMicro }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), u2("div", { className: generateClassName(options.dayHeaderDividerClass, {
+      }), classNames.flexCol, tableHeaderSticky && classNames.tableHeaderSticky), children: [a2(Scroller, { horizontal: true, hideScrollbars: true, className: classNames.flexRow, ref: this.headerScrollerRef, children: [a2(DayGridHeader, { headerTiers: props.headerTiers, colWidth: appliedColWidth, viewportWidth: clientWidth, width: canvasWidth, cellIsNarrow, cellIsMicro }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), a2("div", { className: generateClassName(options.dayHeaderDividerClass, {
         isSticky: tableHeaderSticky,
         multiMonthColumns: 0,
         options: { allDaySlot: Boolean(options.allDaySlot) }
-      }) })] }), u2(Scroller, {
+      }) })] }), a2(Scroller, {
         vertical: verticalScrollbars,
         horizontal: true,
         hideScrollbars: footerScrollbarSticky || props.forPrint,
@@ -14393,7 +14426,7 @@
         ),
         ref: this.bodyScrollerRef,
         clientWidthRef: this.handleClientWidth,
-        children: u2(DayGridRows, {
+        children: a2(DayGridRows, {
           dateProfile: props.dateProfile,
           todayRange: props.todayRange,
           cellRows: props.cellRows,
@@ -14419,7 +14452,7 @@
           // refs
           rowHeightRefMap: props.rowHeightRefMap
         })
-      }), Boolean(footerScrollbarSticky) && u2(FooterScrollbar, { isSticky: true, canvasWidth, scrollerRef: this.footerScrollerRef }), u2(Ruler, { widthRef: this.handleTotalWidth })] });
+      }), Boolean(footerScrollbarSticky) && a2(FooterScrollbar, { isSticky: true, canvasWidth, scrollerRef: this.footerScrollerRef }), a2(Ruler, { widthRef: this.handleTotalWidth })] });
     }
     // Lifecycle
     // -----------------------------------------------------------------------------------------------
@@ -14493,7 +14526,7 @@
         scrollerRef: this.scrollerRef,
         rowHeightRefMap: this.rowHeightRefMap
       };
-      return u2(ViewContainer, { viewSpec: context.viewSpec, attrs: {
+      return a2(ViewContainer, { viewSpec: context.viewSpec, attrs: {
         role: "table",
         "aria-rowcount": props.headerTiers.length + props.cellRows.length,
         "aria-colcount": props.cellRows[0].length,
@@ -14504,7 +14537,7 @@
         borderlessTop,
         borderlessBottom,
         multiMonthColumns: 0
-      })), children: options.dayMinWidth ? u2(DayGridLayoutPannable, { ...commonLayoutProps, dayMinWidth: options.dayMinWidth }) : u2(DayGridLayoutNormal, { ...commonLayoutProps }) });
+      })), children: options.dayMinWidth ? a2(DayGridLayoutPannable, { ...commonLayoutProps, dayMinWidth: options.dayMinWidth }) : a2(DayGridLayoutNormal, { ...commonLayoutProps }) });
     }
     // Lifecycle
     // -----------------------------------------------------------------------------------------------
@@ -14545,7 +14578,7 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9d8f57df.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/4fe20439.js
   var TableDateProfileGenerator = class extends DateProfileGenerator {
     // Computes the date range that will be rendered
     buildRenderRange(currentRange, currentRangeUnit, isRangeAllDay) {
@@ -14582,7 +14615,7 @@
     return { start, end };
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/1a5e02e6.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/229c7b51.js
   var DayGridView = class extends BaseComponent {
     constructor() {
       super(...arguments);
@@ -14599,9 +14632,9 @@
       const datesRepDistinctDays = dayTableModel.rowCount === 1;
       const dayHeaderFormat = this.createDayHeaderFormatter(context.options.dayHeaderFormat, datesRepDistinctDays, dayTableModel.colCount);
       const slicedProps = this.slicer.sliceProps(props, dateProfile, options.nextDayThreshold, context, dayTableModel);
-      return u2(NowTimer, { unit: "day", children: (nowDate, todayRange) => {
+      return a2(NowTimer, { unit: "day", children: (nowDate, todayRange) => {
         const headerTiers = this.buildDateRowConfigs(dayTableModel.headerDates, datesRepDistinctDays, dateProfile, todayRange, dayHeaderFormat, context);
-        return u2(DayGridLayout, {
+        return a2(DayGridLayout, {
           labelId: props.labelId,
           labelStr: props.labelStr,
           dateProfile,
@@ -14651,7 +14684,7 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/53f7335e.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f28d779b.js
   function buildDayColsFromSeries(daySeries, dateEnv, config2 = {}) {
     const { slotRange, majorUnit = "", activeRange } = config2;
     return daySeries.dates.map((date) => ({
@@ -14814,13 +14847,13 @@
   };
   function organizeSegsByCol(segs, colCount) {
     let segsByCol = [];
-    let i3;
-    for (i3 = 0; i3 < colCount; i3 += 1) {
+    let i2;
+    for (i2 = 0; i2 < colCount; i2 += 1) {
       segsByCol.push([]);
     }
     if (segs) {
-      for (i3 = 0; i3 < segs.length; i3 += 1) {
-        segsByCol[segs[i3].col].push(segs[i3]);
+      for (i2 = 0; i2 < segs.length; i2 += 1) {
+        segsByCol[segs[i2].col].push(segs[i2]);
       }
     }
     return segsByCol;
@@ -14828,12 +14861,12 @@
   function splitInteractionByCol(ui, colCount) {
     let byRow = [];
     if (!ui) {
-      for (let i3 = 0; i3 < colCount; i3 += 1) {
-        byRow[i3] = null;
+      for (let i2 = 0; i2 < colCount; i2 += 1) {
+        byRow[i2] = null;
       }
     } else {
-      for (let i3 = 0; i3 < colCount; i3 += 1) {
-        byRow[i3] = {
+      for (let i2 = 0; i2 < colCount; i2 += 1) {
+        byRow[i2] = {
           affectedInstances: ui.affectedInstances,
           isEvent: ui.isEvent,
           segs: []
@@ -14858,7 +14891,7 @@
     let slatIterator = createDuration(0);
     let labelInterval = explicitLabelInterval || computeLabelInterval(slotDuration);
     let metas = [];
-    let i3 = 0;
+    let i2 = 0;
     while (asRoughMs(slatTime) < asRoughMs(slotMaxTime)) {
       let date = dateEnv.add(dayStart, slatTime);
       let isLabeled = wholeDivideDurations(slatIterator, labelInterval) !== null;
@@ -14869,20 +14902,20 @@
         // we can't use the isoTimeStr for uniqueness when minTime/maxTime beyone 0h/24h
         isoTimeStr: formatIsoTimeString(date),
         isLabeled,
-        isFirst: i3 === 0
+        isFirst: i2 === 0
       });
       slatTime = addDurations(slatTime, slotDuration);
       slatIterator = addDurations(slatIterator, slotDuration);
-      i3 += 1;
+      i2 += 1;
     }
     return metas;
   }
   function computeLabelInterval(slotDuration) {
-    let i3;
+    let i2;
     let labelInterval;
     let slotsPerLabel;
-    for (i3 = STOCK_SUB_DURATIONS.length - 1; i3 >= 0; i3 -= 1) {
-      labelInterval = createDuration(STOCK_SUB_DURATIONS[i3]);
+    for (i2 = STOCK_SUB_DURATIONS.length - 1; i2 >= 0; i2 -= 1) {
+      labelInterval = createDuration(STOCK_SUB_DURATIONS[i2]);
       slotsPerLabel = wholeDivideDurations(labelInterval, slotDuration);
       if (slotsPerLabel !== null && slotsPerLabel > 1) {
         return labelInterval;
@@ -14903,11 +14936,11 @@
         view: viewApi,
         isNarrow: props.isNarrow
       };
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         role: "rowheader"
       }, className: joinClassNames(classNames.flexRow, classNames.noMargin, classNames.noPadding, classNames.contentBox), style: {
         width: props.width
-      }, renderProps, generatorName: "allDayHeaderContent", customGenerator: options.allDayHeaderContent, defaultGenerator: renderAllDayInner, classNameGenerator: options.allDayHeaderClass, didMount: options.allDayHeaderDidMount, willUnmount: options.allDayHeaderWillUnmount, children: (InnerContent) => u2("div", { className: joinClassNames(classNames.flexRow, classNames.noShrink, classNames.whiteSpacePre), ref: this.innerElRef, children: u2(InnerContent, { tag: "div", className: generateClassName(options.allDayHeaderInnerClass, renderProps) }) }) });
+      }, renderProps, generatorName: "allDayHeaderContent", customGenerator: options.allDayHeaderContent, defaultGenerator: renderAllDayInner, classNameGenerator: options.allDayHeaderClass, didMount: options.allDayHeaderDidMount, willUnmount: options.allDayHeaderWillUnmount, children: (InnerContent) => a2("div", { className: joinClassNames(classNames.flexRow, classNames.noShrink, classNames.whiteSpacePre), ref: this.innerElRef, children: a2(InnerContent, { tag: "div", className: generateClassName(options.allDayHeaderInnerClass, renderProps) }) }) });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -14958,13 +14991,13 @@
     render() {
       const { props, state } = this;
       const needsMoreLinkProbe = !props.forPrint && resolveDayGridPlacementMode(props.dayMaxEvents, props.dayMaxEventRows) === "auto";
-      return u2(S, { children: [u2(DayGridRow, {
+      return a2($, { children: [a2(DayGridRow, {
         ...props,
         moreLinkHeight: state.moreLinkHeight,
         /* BAD: these overwrite the props! caller might want to pass them */
         rootElRef: this.handleRootEl,
         heightRef: this.heightRef
-      }), needsMoreLinkProbe && u2(MoreLinkTrigger, { num: 1, display: "row", isNarrow: props.cellIsNarrow, isMicro: props.cellIsMicro, elRef: this.handleMoreLinkEl, className: classNames.offscreen, attrs: {
+      }), needsMoreLinkProbe && a2(MoreLinkTrigger, { num: 1, display: "row", isNarrow: props.cellIsNarrow, isMicro: props.cellIsMicro, elRef: this.handleMoreLinkEl, className: classNames.offscreen, attrs: {
         "aria-hidden": true
         // redundant with .offscreen's visibility, but marks it as a probe
       } })] });
@@ -15232,7 +15265,7 @@
   var TimeGridEvent = class extends BaseComponent {
     render() {
       const { props } = this;
-      return u2(StandardEvent, { ...props, display: "column", level: props.level, isNarrow: props.isNarrow, isShort: props.isShort, className: (
+      return a2(StandardEvent, { ...props, display: "column", level: props.level, isNarrow: props.isNarrow, isShort: props.isShort, className: (
         // see note in TimeGridCol on why we use flexbox
         props.isLiquid ? classNames.liquid : ""
       ), disableLiquid: !props.isLiquid, defaultTimeFormat: DEFAULT_TIME_FORMAT });
@@ -15241,10 +15274,10 @@
   var TimeGridMoreLink = class extends BaseComponent {
     render() {
       let { props } = this;
-      return u2("div", { role: "listitem", className: joinClassNames(classNames.abs, classNames.flexCol, classNames.end0, classNames.z9999), style: {
+      return a2("div", { role: "listitem", className: joinClassNames(classNames.abs, classNames.flexCol, classNames.end0, classNames.z9999), style: {
         top: props.top,
         height: props.height
-      }, children: u2(MoreLinkContainer, { className: classNames.liquid, display: "column", allDayDate: null, segs: props.hiddenSegs, hiddenSegs: props.hiddenSegs, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, dateProfile: props.dateProfile, todayRange: props.todayRange, popoverContent: () => renderPlainFgSegs(
+      }, children: a2(MoreLinkContainer, { className: classNames.liquid, display: "column", allDayDate: null, segs: props.hiddenSegs, hiddenSegs: props.hiddenSegs, dateSpanProps: props.dateSpanProps, renderProps: props.renderProps, dateProfile: props.dateProfile, todayRange: props.todayRange, popoverContent: () => renderPlainFgSegs(
         props.hiddenSegs,
         props,
         /* isMirror = */
@@ -15252,21 +15285,21 @@
       ), forceTimed: true, isNarrow: props.isNarrow, isMicro: props.isMicro }) });
     }
   };
-  var NowIndicatorDot = (props) => u2(ViewContextType.Consumer, { children: (context) => {
+  var NowIndicatorDot = (props) => a2(ViewContextType.Consumer, { children: (context) => {
     let { options } = context;
-    return u2("div", { className: joinClassNames(props.className, options.nowIndicatorDotClass), style: props.style });
+    return a2("div", { className: joinClassNames(props.className, options.nowIndicatorDotClass), style: props.style });
   } });
-  var NowIndicatorLineContainer = (props) => u2(ViewContextType.Consumer, { children: (context) => {
+  var NowIndicatorLineContainer = (props) => a2(ViewContextType.Consumer, { children: (context) => {
     let { options } = context;
     let renderProps = {
       date: context.dateEnv.toDate(props.date),
       view: context.viewApi
     };
-    return u2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, className: props.className, style: props.style, renderProps, generatorName: "nowIndicatorLineContent", customGenerator: options.nowIndicatorLineContent, classNameGenerator: options.nowIndicatorLineClass, didMount: options.nowIndicatorLineDidMount, willUnmount: options.nowIndicatorLineWillUnmount, children: props.children });
+    return a2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, className: props.className, style: props.style, renderProps, generatorName: "nowIndicatorLineContent", customGenerator: options.nowIndicatorLineContent, classNameGenerator: options.nowIndicatorLineClass, didMount: options.nowIndicatorLineDidMount, willUnmount: options.nowIndicatorLineWillUnmount, children: props.children });
   } });
   function TimeGridNowIndicatorLine(props) {
     const top = props.totalHeight != null ? props.totalHeight * computeDateTopFrac(props.nowDate, props.dateProfile, props.dayDate) : void 0;
-    return u2("div", { className: joinClassNames(classNames.fill, classNames.pointerEventsNone, classNames.z2), children: [u2(NowIndicatorLineContainer, { className: joinClassNames(classNames.fillX, classNames.noMarginX, classNames.borderlessX), style: { top }, date: props.nowDate }), (props.showDot ?? true) && u2(NowIndicatorDot, { className: joinClassNames(classNames.abs, classNames.start0), style: { top } })] });
+    return a2("div", { className: joinClassNames(classNames.fill, classNames.pointerEventsNone, classNames.z2), children: [a2(NowIndicatorLineContainer, { className: joinClassNames(classNames.fillX, classNames.noMarginX, classNames.borderlessX), style: { top }, date: props.nowDate }), (props.showDot ?? true) && a2(NowIndicatorDot, { className: joinClassNames(classNames.abs, classNames.start0), style: { top } })] });
   }
   var TimeGridCol = class extends BaseComponent {
     constructor() {
@@ -15305,16 +15338,16 @@
         view: context.viewApi
       };
       if (dateMeta.isDisabled) {
-        return u2("div", { role: "cell", "aria-disabled": true, className: joinClassNames(generateClassName(options.dayLaneClass, renderProps), baseClassName), style: baseStyle });
+        return a2("div", { role: "cell", "aria-disabled": true, className: joinClassNames(generateClassName(options.dayLaneClass, renderProps), baseClassName), style: baseStyle });
       }
       const innerClassName = joinClassNames(generateClassName(options.dayLaneInnerClass, renderProps), !isStack && classNames.fill, classNames.z1);
       const sortedFgSegs = this.sortEventSegs(props.fgEventSegs, options.eventOrder);
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         ...props.attrs,
         role: "cell",
         ...dateMeta.isToday ? { "aria-current": "date" } : {},
         "data-date": formatDayString(props.date)
-      }, className: baseClassName, style: baseStyle, renderProps, generatorName: void 0, classNameGenerator: options.dayLaneClass, didMount: options.dayLaneDidMount, willUnmount: options.dayLaneWillUnmount, children: () => u2(S, { children: [this.renderFillSegs(props.businessHourSegs, "non-business"), this.renderFillSegs(props.bgEventSegs, "bg-event"), this.renderFillSegs(props.dateSelectionSegs, "highlight"), u2("div", {
+      }, className: baseClassName, style: baseStyle, renderProps, generatorName: void 0, classNameGenerator: options.dayLaneClass, didMount: options.dayLaneDidMount, willUnmount: options.dayLaneWillUnmount, children: () => a2($, { children: [this.renderFillSegs(props.businessHourSegs, "non-business"), this.renderFillSegs(props.bgEventSegs, "bg-event"), this.renderFillSegs(props.dateSelectionSegs, "highlight"), a2("div", {
         // events and more-links are list items
         role: sortedFgSegs.length ? "list" : void 0,
         className: innerClassName,
@@ -15324,7 +15357,7 @@
           false
         )
       }), Boolean(mirrorSegs.length) && // but only show it when there are actual mirror events, to avoid blocking clicks
-      u2("div", { className: innerClassName, children: this.renderFgSegs(
+      a2("div", { className: innerClassName, children: this.renderFgSegs(
         mirrorSegs,
         /* isMirror = */
         true
@@ -15344,7 +15377,7 @@
       let { eventMaxStack, eventOrderStrict } = this.context.options;
       let segVerticals = this.computeSegVerticals(segs);
       let { placements, hiddenGroups } = buildTimeGridSegPlacements(segs, segVerticals, eventOrderStrict, eventMaxStack);
-      return u2(S, { children: [placements.map((placement) => this.renderPositionedSeg(
+      return a2($, { children: [placements.map((placement) => this.renderPositionedSeg(
         placement.seg,
         placement.segVertical,
         this.computeSegHStyle(placement),
@@ -15378,7 +15411,7 @@
       let isDragging = Boolean(props.eventDrag && props.eventDrag.affectedInstances[instanceId]);
       let isResizing = Boolean(props.eventResize && props.eventResize.affectedInstances[instanceId]);
       let isInvisible = !isMirror && (isDragging || isResizing);
-      return u2("div", {
+      return a2("div", {
         role: isMirror ? void 0 : "listitem",
         // we would have used classNames.fill, but multi-page spanning breaks in Firefox
         // we would have used height:100%, but multi-page spanning breaks in Safari
@@ -15389,7 +15422,7 @@
           height: segVertical.size,
           ...hStyle
         },
-        children: u2(TimeGridEvent, { eventRange, slicedStart: seg.startDate, slicedEnd: seg.endDate, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror, isSelected, level, isNarrow: props.isNarrow, isShort: segVertical.isShort || false, isLiquid: true, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange, props.nowDate, props.nowMs) })
+        children: a2(TimeGridEvent, { eventRange, slicedStart: seg.startDate, slicedEnd: seg.endDate, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror, isSelected, level, isNarrow: props.isNarrow, isShort: segVertical.isShort || false, isLiquid: true, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange, props.nowDate, props.nowMs) })
       }, instanceId);
     }
     /*
@@ -15409,17 +15442,17 @@
     */
     renderHiddenGroups(hiddenGroups) {
       let { dateSpanProps, renderProps, dateProfile, todayRange, nowDate, nowMs, eventSelection, eventDrag, eventResize, isNarrow, isMicro } = this.props;
-      return u2(S, { children: hiddenGroups.map((hiddenGroup) => {
-        return u2(TimeGridMoreLink, { hiddenSegs: hiddenGroup.segs, top: hiddenGroup.start, height: hiddenGroup.end - hiddenGroup.start, isNarrow, isMicro, dateSpanProps, renderProps, dateProfile, todayRange, nowDate, nowMs, eventSelection, eventDrag, eventResize }, hiddenGroup.key);
+      return a2($, { children: hiddenGroups.map((hiddenGroup) => {
+        return a2(TimeGridMoreLink, { hiddenSegs: hiddenGroup.segs, top: hiddenGroup.start, height: hiddenGroup.end - hiddenGroup.start, isNarrow, isMicro, dateSpanProps, renderProps, dateProfile, todayRange, nowDate, nowMs, eventSelection, eventDrag, eventResize }, hiddenGroup.key);
       }) });
     }
     renderFillSegs(segs, fillType) {
       let { props, context } = this;
       let segVerticals = this.computeSegVerticals(segs);
-      return u2(S, { children: segs.map((seg, index4) => {
+      return a2($, { children: segs.map((seg, index4) => {
         const { eventRange } = seg;
         const segVertical = segVerticals[index4] || {};
-        return u2("div", { "aria-hidden": true, className: classNames.fillX, style: {
+        return a2("div", { "aria-hidden": true, className: classNames.fillX, style: {
           top: segVertical.start,
           height: segVertical.size,
           // HACK to get bg fills to overlap cell-start border
@@ -15427,7 +15460,7 @@
           // which is important because all-day background events, in TimeGrid,
           // will render on both at the same time
           marginInlineStart: -1
-        }, children: fillType === "bg-event" ? u2(BgEvent, { eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isNarrow: props.isNarrow, isShort: segVertical.isShort || false, isVertical: true, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange, props.nowDate, props.nowMs) }) : renderFill(fillType, context.options) }, buildEventRangeKey(eventRange));
+        }, children: fillType === "bg-event" ? a2(BgEvent, { eventRange, isStart: seg.isStart, isEnd: seg.isEnd, isNarrow: props.isNarrow, isShort: segVertical.isShort || false, isVertical: true, renderProps: props.renderProps, ...getEventRangeMeta(eventRange, props.todayRange, props.nowDate, props.nowMs) }) : renderFill(fillType, context.options) }, buildEventRangeKey(eventRange));
       }) });
     }
     renderNowIndicator(segs) {
@@ -15435,7 +15468,7 @@
       if (props.forPrint || this.getIsStack()) {
         return;
       }
-      return segs.map((seg, i3) => u2(TimeGridNowIndicatorLine, { nowDate: seg.startDate, dayDate: props.date, dateProfile: props.dateProfile, totalHeight: props.slatHeight != null ? props.slatHeight * props.slatCnt : void 0, showDot: seg.showDot ?? true }, i3));
+      return segs.map((seg, i2) => a2(TimeGridNowIndicatorLine, { nowDate: seg.startDate, dayDate: props.date, dateProfile: props.dateProfile, totalHeight: props.slatHeight != null ? props.slatHeight * props.slatCnt : void 0, showDot: seg.showDot ?? true }, i2));
     }
     /*
     TODO: eventually move to width, not left+right
@@ -15466,13 +15499,13 @@
     }
   };
   function renderPlainFgSegs(sortedFgSegs, { todayRange, nowDate, nowMs, eventSelection, eventDrag, eventResize, renderProps }, isMirror) {
-    return u2(S, { children: sortedFgSegs.map((seg) => {
+    return a2($, { children: sortedFgSegs.map((seg) => {
       let { eventRange } = seg;
       let { instanceId } = eventRange.instance;
       let isDragging = Boolean(eventDrag && eventDrag.affectedInstances[instanceId]);
       let isResizing = Boolean(eventResize && eventResize.affectedInstances[instanceId]);
       let isInvisible = isDragging || isResizing;
-      return u2("div", { role: isMirror ? void 0 : "listitem", className: classNames.breakInsideAvoid, style: { visibility: isInvisible ? "hidden" : void 0 }, children: u2(TimeGridEvent, { eventRange, slicedStart: seg.startDate, slicedEnd: seg.endDate, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror, isSelected: instanceId === eventSelection, level: 0, isShort: false, isNarrow: false, disableResizing: true, renderProps, ...getEventRangeMeta(eventRange, todayRange, nowDate, nowMs) }) }, instanceId);
+      return a2("div", { role: isMirror ? void 0 : "listitem", className: classNames.breakInsideAvoid, style: { visibility: isInvisible ? "hidden" : void 0 }, children: a2(TimeGridEvent, { eventRange, slicedStart: seg.startDate, slicedEnd: seg.endDate, isStart: seg.isStart, isEnd: seg.isEnd, isDragging, isResizing, isMirror, isSelected: instanceId === eventSelection, level: 0, isShort: false, isNarrow: false, disableResizing: true, renderProps, ...getEventRangeMeta(eventRange, todayRange, nowDate, nowMs) }) }, instanceId);
     }) });
   }
   var TimeGridCols = class extends DateComponent {
@@ -15493,7 +15526,7 @@
     }
     render() {
       const { props } = this;
-      return u2("div", { role: props.role, className: joinClassNames(props.className, classNames.flexRow), ref: this.handleRootEl, children: props.cells.map((cell, col) => u2(TimeGridCol, {
+      return a2("div", { role: props.role, className: joinClassNames(props.className, classNames.flexRow), ref: this.handleRootEl, children: props.cells.map((cell, col) => a2(TimeGridCol, {
         dateProfile: props.dateProfile,
         nowDate: props.nowDate,
         nowMs: props.nowMs,
@@ -15537,6 +15570,8 @@
       const partial = (positionTop - slatTop) / slatHeight;
       const localSnapIndex = Math.floor(partial * snapsPerSlot);
       const snapIndex = slatIndex * snapsPerSlot + localSnapIndex;
+      const snapHeight = slatHeight / snapsPerSlot;
+      const snapTop = slatTop + localSnapIndex * snapHeight;
       const time = addDurations(dateProfile.slotMinTime, multiplyDuration(snapDuration, snapIndex));
       const start = dateEnv.add(cell.date, time);
       const end = dateEnv.add(start, snapDuration);
@@ -15548,11 +15583,13 @@
           ...cell.dateSpanProps
         },
         getDayEl: () => getCellEl(this.rootEl, col),
+        // the snap cell, not the whole slot, so a drag that starts from the event's center starts in
+        // the snap cell under the pointer (see HitDragging's processFirstCoord)
         rect: {
           left,
           right,
-          top: slatTop,
-          bottom: slatTop + slatHeight
+          top: snapTop,
+          bottom: snapTop + snapHeight
         },
         layer: 0
       };
@@ -15570,20 +15607,20 @@
     }
     return { snapDuration, snapsPerSlot };
   }
-  var NowIndicatorHeaderContainer = (props) => u2(ViewContextType.Consumer, { children: (context) => {
+  var NowIndicatorHeaderContainer = (props) => a2(ViewContextType.Consumer, { children: (context) => {
     let { options } = context;
     let renderProps = {
       date: context.dateEnv.toDate(props.date),
       view: context.viewApi
     };
-    return u2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, className: props.className, style: props.style, renderProps, generatorName: "nowIndicatorHeaderContent", customGenerator: options.nowIndicatorHeaderContent, classNameGenerator: options.nowIndicatorHeaderClass, didMount: options.nowIndicatorHeaderDidMount, willUnmount: options.nowIndicatorHeaderWillUnmount, children: props.children });
+    return a2(ContentContainer, { elRef: props.elRef, tag: props.tag || "div", attrs: props.attrs, className: props.className, style: props.style, renderProps, generatorName: "nowIndicatorHeaderContent", customGenerator: options.nowIndicatorHeaderContent, classNameGenerator: options.nowIndicatorHeaderClass, didMount: options.nowIndicatorHeaderDidMount, willUnmount: options.nowIndicatorHeaderWillUnmount, children: props.children });
   } });
   function TimeGridNowIndicatorArrow(props) {
-    return u2("div", {
+    return a2("div", {
       // crop any overflow that the arrow/line might cause
       // TODO: just do this on the entire canvas within the scroller
       className: joinClassNames(classNames.fill, classNames.crop, classNames.pointerEventsNone, classNames.z2),
-      children: u2(NowIndicatorHeaderContainer, { className: classNames.abs, style: {
+      children: a2(NowIndicatorHeaderContainer, { className: classNames.abs, style: {
         top: props.totalHeight != null ? props.totalHeight * computeDateTopFrac(props.nowDate, props.dateProfile, props.dayDate) : void 0
       }, date: props.nowDate })
     });
@@ -15610,15 +15647,15 @@
       let renderProps = this.createRenderProps(props.date, props.time, !props.isLabeled, props.isNarrow, props.isFirst, headerFormat, context);
       let className = joinClassNames(props.liquidHeight && classNames.liquid, classNames.flexRow, classNames.alignStart, classNames.noMargin, classNames.noPadding, classNames.borderlessX, classNames.borderlessBottom, !props.borderTop && classNames.borderlessTop);
       if (!props.isLabeled) {
-        return u2("div", { className: joinClassNames(generateClassName(options.slotHeaderClass, renderProps), className), "data-time": props.isoTimeStr, style: {
+        return a2("div", { className: joinClassNames(generateClassName(options.slotHeaderClass, renderProps), className), "data-time": props.isoTimeStr, style: {
           height: props.height
         } });
       }
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         "data-time": props.isoTimeStr
       }, style: {
         height: props.height
-      }, className, renderProps, generatorName: "slotHeaderContent", customGenerator: options.slotHeaderContent, defaultGenerator: renderInnerContent3, classNameGenerator: options.slotHeaderClass, didMount: options.slotHeaderDidMount, willUnmount: options.slotHeaderWillUnmount, children: (InnerContent) => u2("div", { ref: this.innerElRef, className: joinClassNames(classNames.noShrink, classNames.whiteSpaceNoWrap, classNames.flexRow), children: u2(InnerContent, { tag: "div", className: generateClassName(options.slotHeaderInnerClass, renderProps) }) }) });
+      }, className, renderProps, generatorName: "slotHeaderContent", customGenerator: options.slotHeaderContent, defaultGenerator: renderInnerContent3, classNameGenerator: options.slotHeaderClass, didMount: options.slotHeaderDidMount, willUnmount: options.slotHeaderWillUnmount, children: (InnerContent) => a2("div", { ref: this.innerElRef, className: joinClassNames(classNames.noShrink, classNames.whiteSpaceNoWrap, classNames.flexRow), children: a2(InnerContent, { tag: "div", className: generateClassName(options.slotHeaderInnerClass, renderProps) }) }) });
     }
     componentDidMount() {
       this._isUnmounting = false;
@@ -15685,7 +15722,7 @@
         isMinor: !props.isLabeled,
         view: context.viewApi
       };
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         "data-time": props.isoTimeStr
       }, className: joinClassNames(classNames.noMargin, classNames.noPadding, classNames.liquid, classNames.borderlessX, classNames.borderlessBottom, !props.borderTop && classNames.borderlessTop), renderProps, generatorName: void 0, classNameGenerator: options.slotLaneClass, didMount: options.slotLaneDidMount, willUnmount: options.slotLaneWillUnmount });
     }
@@ -15717,12 +15754,12 @@
         hasNavLink,
         options: { dayMinWidth: options.dayMinWidth }
       };
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         role: "columnheader"
       }, className: joinClassNames(classNames.flexRow, classNames.noMargin, classNames.noPadding, props.isLiquid ? classNames.liquid : classNames.contentBox), style: {
         width: props.width
-      }, renderProps: weekNumberRenderProps, generatorName: "weekNumberHeaderContent", customGenerator: options.weekNumberHeaderContent, defaultGenerator: renderText, classNameGenerator: options.weekNumberHeaderClass, didMount: options.weekNumberHeaderDidMount, willUnmount: options.weekNumberHeaderWillUnmount, children: (InnerContent) => u2(S, { children: [!hasNavLink && // navlink is already labeled
-      u2("div", { className: classNames.srOnly, children: fullDateStr }), u2("div", { "aria-hidden": hasNavLink ? void 0 : true, ref: this.innerElRef, className: joinClassNames(classNames.flexRow, classNames.noShrink, classNames.whiteSpaceNoWrap), children: u2(InnerContent, { tag: "div", attrs: hasNavLink ? buildNavLinkAttrs(
+      }, renderProps: weekNumberRenderProps, generatorName: "weekNumberHeaderContent", customGenerator: options.weekNumberHeaderContent, defaultGenerator: renderText, classNameGenerator: options.weekNumberHeaderClass, didMount: options.weekNumberHeaderDidMount, willUnmount: options.weekNumberHeaderWillUnmount, children: (InnerContent) => a2($, { children: [!hasNavLink && // navlink is already labeled
+      a2("div", { className: classNames.srOnly, children: fullDateStr }), a2("div", { "aria-hidden": hasNavLink ? void 0 : true, ref: this.innerElRef, className: joinClassNames(classNames.flexRow, classNames.noShrink, classNames.whiteSpaceNoWrap), children: a2(InnerContent, { tag: "div", attrs: hasNavLink ? buildNavLinkAttrs(
         context,
         range2.start,
         "week",
@@ -15753,7 +15790,7 @@
     }
   };
   function TimeGridAxisEmpty(props) {
-    return u2("div", {
+    return a2("div", {
       role: "cell",
       className: props.isLiquid ? classNames.liquid : classNames.contentBox,
       style: { width: props.width }
@@ -15888,7 +15925,7 @@
       const rowsNotExpanding = verticalScrolling && !options.expandRows && clientHeight != null && clientHeight > totalSlatHeight;
       const firstBodyRowIndex = options.dayHeaders ? headerTiers.length + 1 : 1;
       const bottomScrollbarWidth = footerScrollbarSticky ? sticykBottomScrollbarWidth : bodyHeight != null && clientHeight != null ? bodyHeight - clientHeight : void 0;
-      return u2(S, { children: [options.dayHeaders && u2("div", { className: joinClassNames(
+      return a2($, { children: [options.dayHeaders && a2("div", { className: joinClassNames(
         generateClassName(options.tableHeaderClass, {
           isSticky: tableHeaderSticky,
           borderlessX,
@@ -15900,30 +15937,30 @@
         classNames.flexCol,
         tableHeaderSticky && classNames.tableHeaderSticky,
         classNames.z1
-      ), children: [u2("div", { className: classNames.flexRow, children: [u2("div", { role: "rowgroup", className: classNames.contentBox, style: { width: axisWidth }, children: headerTiers.map((rowConfig, tierNum) => u2("div", { role: "row", "aria-rowindex": tierNum + 1, className: joinClassNames(options.dayHeaderRowClass, classNames.flexRow, classNames.contentBox, classNames.borderlessX, classNames.borderlessTop, tierNum === props.headerTiers.length - 1 && classNames.borderlessBottom), style: {
+      ), children: [a2("div", { className: classNames.flexRow, children: [a2("div", { role: "rowgroup", className: classNames.contentBox, style: { width: axisWidth }, children: headerTiers.map((rowConfig, tierNum) => a2("div", { role: "row", "aria-rowindex": tierNum + 1, className: joinClassNames(options.dayHeaderRowClass, classNames.flexRow, classNames.contentBox, classNames.borderlessX, classNames.borderlessTop, tierNum === props.headerTiers.length - 1 && classNames.borderlessBottom), style: {
         height: state.headerTierHeights[tierNum]
-      }, children: options.weekNumbers && rowConfig.isDateRow ? u2(TimeGridWeekNumber, { dateProfile: props.dateProfile, innerWidthRef: headerLabelInnerWidthRefMap.createRef(tierNum), innerHeightRef: headerLabelInnerHeightRefMap.createRef(tierNum), width: void 0, isLiquid: true, isNarrow: cellIsNarrow }) : u2(TimeGridAxisEmpty, { width: void 0, isLiquid: true }) }, tierNum)) }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      }, children: options.weekNumbers && rowConfig.isDateRow ? a2(TimeGridWeekNumber, { dateProfile: props.dateProfile, innerWidthRef: headerLabelInnerWidthRefMap.createRef(tierNum), innerHeightRef: headerLabelInnerHeightRefMap.createRef(tierNum), width: void 0, isLiquid: true, isNarrow: cellIsNarrow }) : a2(TimeGridAxisEmpty, { width: void 0, isLiquid: true }) }, tierNum)) }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: true,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2(Scroller, { horizontal: true, hideScrollbars: true, className: joinClassNames(classNames.flexRow, classNames.liquid), ref: this.headerScrollerRef, children: [u2("div", { role: "rowgroup", className: canvasWidth == null ? classNames.liquid : "", style: { width: canvasWidth }, children: props.headerTiers.map((rowConfig, tierNum) => k(DayGridHeaderRow, { ...rowConfig, key: tierNum, role: "row", rowIndex: tierNum, borderBottom: tierNum < props.headerTiers.length - 1, height: state.headerTierHeights[tierNum], colWidth: appliedColWidth, viewportWidth: clientWidth, innerHeightRef: headerMainInnerHeightRefMap.createRef(tierNum), cellIsNarrow, cellIsMicro, rowLevel: props.headerTiers.length - tierNum - 1 })) }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] })] }), u2("div", { className: generateClassName(options.dayHeaderDividerClass, {
+      }) }), a2(Scroller, { horizontal: true, hideScrollbars: true, className: joinClassNames(classNames.flexRow, classNames.liquid), ref: this.headerScrollerRef, children: [a2("div", { role: "rowgroup", className: canvasWidth == null ? classNames.liquid : "", style: { width: canvasWidth }, children: props.headerTiers.map((rowConfig, tierNum) => k(DayGridHeaderRow, { ...rowConfig, key: tierNum, role: "row", rowIndex: tierNum, borderBottom: tierNum < props.headerTiers.length - 1, height: state.headerTierHeights[tierNum], colWidth: appliedColWidth, viewportWidth: clientWidth, innerHeightRef: headerMainInnerHeightRefMap.createRef(tierNum), cellIsNarrow, cellIsMicro, rowLevel: props.headerTiers.length - tierNum - 1 })) }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] })] }), a2("div", { className: generateClassName(options.dayHeaderDividerClass, {
         isSticky: tableHeaderSticky,
         multiMonthColumns: 0,
         options: { allDaySlot: Boolean(options.allDaySlot) }
-      }) })] }), u2("div", { role: "rowgroup", className: joinClassNames(generateClassName(options.tableBodyClass, {
+      }) })] }), a2("div", { role: "rowgroup", className: joinClassNames(generateClassName(options.tableBodyClass, {
         borderlessX,
         borderlessTop,
         borderlessBottom,
         multiMonthColumns: 0
-      }), classNames.flexCol, verticalScrolling && classNames.liquid, classNames.isolate, classNames.z0), children: [options.allDaySlot && u2(S, { children: [u2("div", { role: "row", "aria-rowindex": firstBodyRowIndex, className: joinClassNames(classNames.flexRow, classNames.z1), children: [u2(TimeGridAllDayHeader, { width: axisWidth, innerWidthRef: this.handleAllDayLabelInnerWidth, isNarrow: cellIsNarrow }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      }), classNames.flexCol, verticalScrolling && classNames.liquid, classNames.isolate, classNames.z0), children: [options.allDaySlot && a2($, { children: [a2("div", { role: "row", "aria-rowindex": firstBodyRowIndex, className: joinClassNames(classNames.flexRow, classNames.z1), children: [a2(TimeGridAllDayHeader, { width: axisWidth, innerWidthRef: this.handleAllDayLabelInnerWidth, isNarrow: cellIsNarrow }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: false,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2(Scroller, {
+      }) }), a2(Scroller, {
         horizontal: true,
         hideScrollbars: true,
         // fill remaining width
         className: joinClassNames(classNames.flexRow, classNames.liquidX),
         ref: this.allDayScrollerRef,
-        children: [u2("div", { className: classNames.flexRow, style: { width: canvasWidth }, children: u2(TimeGridAllDayLane, {
+        children: [a2("div", { className: classNames.flexRow, style: { width: canvasWidth }, children: a2(TimeGridAllDayLane, {
           dateProfile: props.dateProfile,
           todayRange: props.todayRange,
           cells: props.cells,
@@ -15945,36 +15982,36 @@
           dayMaxEventRows: props.dayMaxEventRows,
           // dimensions
           colWidth: appliedColWidth
-        }) }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })]
-      })] }), u2("div", { className: joinClassNames(options.allDayDividerClass, classNames.z2) })] }), u2("div", { role: "row", "aria-rowindex": firstBodyRowIndex + (options.allDaySlot ? 1 : 0), className: joinClassNames(
+        }) }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })]
+      })] }), a2("div", { className: joinClassNames(options.allDayDividerClass, classNames.z2) })] }), a2("div", { role: "row", "aria-rowindex": firstBodyRowIndex + (options.allDaySlot ? 1 : 0), className: joinClassNames(
         classNames.flexRow,
         classNames.rel,
         // for Ruler.fillStart
         verticalScrolling && classNames.liquid,
         classNames.z0
-      ), children: [u2(Scroller, { vertical: verticalScrolling, hideScrollbars: true, className: joinClassNames(classNames.flexCol, classNames.contentBox), style: {
+      ), children: [a2(Scroller, { vertical: verticalScrolling, hideScrollbars: true, className: joinClassNames(classNames.flexCol, classNames.contentBox), style: {
         width: axisWidth
-      }, ref: this.axisScrollerRef, clientHeightRef: this.handleBodyHeight, children: !simplePrint && u2(S, { children: u2("div", { role: "rowheader", className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
+      }, ref: this.axisScrollerRef, clientHeightRef: this.handleBodyHeight, children: !simplePrint && a2($, { children: a2("div", { role: "rowheader", className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
         height: forcedBodyHeight
-      }, children: [u2("div", { className: classNames.srOnly, children: options.timedText }), u2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint && classNames.fillX), children: props.slatMetas.map((slatMeta, slatI) => k(TimeGridSlatHeader, { ...slatMeta, key: slatMeta.key, innerWidthRef: slatLabelInnerWidthRefMap.createRef(slatMeta.key), innerHeightRef: slatLabelInnerHeightRefMap.createRef(slatMeta.key), borderTop: Boolean(slatI), isNarrow: cellIsNarrow, height: slatLiquidHeight ? void 0 : slatHeight, liquidHeight: slatLiquidHeight })) }), nowIndicatorDayDate && u2(TimeGridNowIndicatorArrow, { nowDate, dayDate: nowIndicatorDayDate, dateProfile: props.dateProfile, totalHeight: slatHeight != null ? slatHeight * slatCnt : void 0 }), Boolean(rowsNotExpanding || bottomScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, rowsNotExpanding && classNames.liquid), style: {
+      }, children: [a2("div", { className: classNames.srOnly, children: options.timedText }), a2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint && classNames.fillX), children: props.slatMetas.map((slatMeta, slatI) => k(TimeGridSlatHeader, { ...slatMeta, key: slatMeta.key, innerWidthRef: slatLabelInnerWidthRefMap.createRef(slatMeta.key), innerHeightRef: slatLabelInnerHeightRefMap.createRef(slatMeta.key), borderTop: Boolean(slatI), isNarrow: cellIsNarrow, height: slatLiquidHeight ? void 0 : slatHeight, liquidHeight: slatLiquidHeight })) }), nowIndicatorDayDate && a2(TimeGridNowIndicatorArrow, { nowDate, dayDate: nowIndicatorDayDate, dateProfile: props.dateProfile, totalHeight: slatHeight != null ? slatHeight * slatCnt : void 0 }), Boolean(rowsNotExpanding || bottomScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, rowsNotExpanding && classNames.liquid), style: {
         minHeight: bottomScrollbarWidth
-      } })] }) }) }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      } })] }) }) }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: false,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2("div", {
+      }) }), a2("div", {
         // we need this div because it's bad for Scroller to have left/right borders,
         // AND because we need to containt the FooterScrollbar
         className: joinClassNames(classNames.flexCol, classNames.liquid),
-        children: [u2(Scroller, { vertical: verticalScrolling, horizontal: true, hideScrollbars: footerScrollbarSticky || // also means height:auto, so won't need vertical scrollbars anyway
+        children: [a2(Scroller, { vertical: verticalScrolling, horizontal: true, hideScrollbars: footerScrollbarSticky || // also means height:auto, so won't need vertical scrollbars anyway
         forPrint, className: joinClassNames(
           classNames.flexCol,
           classNames.rel,
           // for Ruler.fillStart
           verticalScrolling && classNames.liquid
-        ), ref: this.mainScrollerRef, clientWidthRef: this.handleClientWidth, clientHeightRef: this.handleClientHeight, children: u2("div", { className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
+        ), ref: this.mainScrollerRef, clientWidthRef: this.handleClientWidth, clientHeightRef: this.handleClientHeight, children: a2("div", { className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
           width: canvasWidth,
           height: forcedBodyHeight
-        }, children: [u2(TimeGridCols, {
+        }, children: [a2(TimeGridCols, {
           dateProfile: props.dateProfile,
           nowDate: props.nowDate,
           nowMs: props.nowMs,
@@ -15998,10 +16035,10 @@
           slatHeight,
           cellIsNarrow,
           cellIsMicro
-        }), !simplePrint && u2(S, { children: [u2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint ? classNames.fillX : classNames.rel), children: props.slatMetas.map((slatMeta, slatI) => u2("div", { className: joinClassNames(classNames.flexRow, slatLiquidHeight && classNames.liquid), style: {
+        }), !simplePrint && a2($, { children: [a2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint ? classNames.fillX : classNames.rel), children: props.slatMetas.map((slatMeta, slatI) => a2("div", { className: joinClassNames(classNames.flexRow, slatLiquidHeight && classNames.liquid), style: {
           height: slatLiquidHeight ? "" : slatHeight
-        }, children: k(TimeGridSlatLane, { ...slatMeta, key: slatMeta.key, borderTop: Boolean(slatI) }) }, slatMeta.key)) }), rowsNotExpanding && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, classNames.liquid) })] })] }) }), Boolean(footerScrollbarSticky) && u2(FooterScrollbar, { isSticky: true, canvasWidth, scrollerRef: this.footScrollerRef, scrollbarWidthRef: this.handleStickyBottomScrollbarWidth })]
-      })] })] }), u2(Ruler, { widthRef: this.handleTotalWidth })] });
+        }, children: k(TimeGridSlatLane, { ...slatMeta, key: slatMeta.key, borderTop: Boolean(slatI) }) }, slatMeta.key)) }), rowsNotExpanding && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, classNames.liquid) })] })] }) }), Boolean(footerScrollbarSticky) && a2(FooterScrollbar, { isSticky: true, canvasWidth, scrollerRef: this.footScrollerRef, scrollbarWidthRef: this.handleStickyBottomScrollbarWidth })]
+      })] })] }), a2(Ruler, { widthRef: this.handleTotalWidth })] });
     }
     // Lifecycle
     // -----------------------------------------------------------------------------------------------
@@ -16152,7 +16189,7 @@
       const measuredColWidth = clientWidth != null ? clientWidth / colCount : void 0;
       const cellIsMicro = measuredColWidth != null && measuredColWidth <= dayMicroWidth;
       const cellIsNarrow = cellIsMicro || measuredColWidth != null && measuredColWidth <= options.dayNarrowWidth;
-      return u2(S, { children: [options.dayHeaders && u2("div", { role: "rowgroup", className: joinClassNames(
+      return a2($, { children: [options.dayHeaders && a2("div", { role: "rowgroup", className: joinClassNames(
         generateClassName(options.tableHeaderClass, {
           isSticky: tableHeaderSticky,
           borderlessX,
@@ -16164,22 +16201,22 @@
         classNames.flexCol,
         tableHeaderSticky && classNames.tableHeaderSticky,
         classNames.z1
-      ), children: [props.headerTiers.map((rowConfig, tierNum) => u2("div", { role: "row", className: classNames.flexRow, children: [u2("div", { className: joinClassNames(options.dayHeaderRowClass, classNames.flexRow, classNames.borderlessX, classNames.borderlessTop, tierNum === props.headerTiers.length - 1 && classNames.borderlessBottom), children: options.weekNumbers && rowConfig.isDateRow ? u2(TimeGridWeekNumber, { dateProfile: props.dateProfile, innerWidthRef: this.handleWeekNumberInnerWidth, innerHeightRef: headerLabelInnerWidthRefMap.createRef(tierNum), width: axisWidth, isLiquid: false, isNarrow: cellIsNarrow }) : u2(TimeGridAxisEmpty, { width: axisWidth, isLiquid: false }) }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      ), children: [props.headerTiers.map((rowConfig, tierNum) => a2("div", { role: "row", className: classNames.flexRow, children: [a2("div", { className: joinClassNames(options.dayHeaderRowClass, classNames.flexRow, classNames.borderlessX, classNames.borderlessTop, tierNum === props.headerTiers.length - 1 && classNames.borderlessBottom), children: options.weekNumbers && rowConfig.isDateRow ? a2(TimeGridWeekNumber, { dateProfile: props.dateProfile, innerWidthRef: this.handleWeekNumberInnerWidth, innerHeightRef: headerLabelInnerWidthRefMap.createRef(tierNum), width: axisWidth, isLiquid: false, isNarrow: cellIsNarrow }) : a2(TimeGridAxisEmpty, { width: axisWidth, isLiquid: false }) }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: true,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2(DayGridHeaderRow, { ...rowConfig, className: classNames.liquid, borderBottom: tierNum < props.headerTiers.length - 1, viewportWidth: clientWidth, cellIsNarrow, cellIsMicro, rowLevel: props.headerTiers.length - tierNum - 1 }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }, tierNum)), u2("div", { className: generateClassName(options.dayHeaderDividerClass, {
+      }) }), a2(DayGridHeaderRow, { ...rowConfig, className: classNames.liquid, borderBottom: tierNum < props.headerTiers.length - 1, viewportWidth: clientWidth, cellIsNarrow, cellIsMicro, rowLevel: props.headerTiers.length - tierNum - 1 }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: true }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }, tierNum)), a2("div", { className: generateClassName(options.dayHeaderDividerClass, {
         isSticky: tableHeaderSticky,
         multiMonthColumns: 0,
         options: { allDaySlot: Boolean(options.allDaySlot) }
-      }) })] }), u2("div", { role: "rowgroup", className: joinClassNames(generateClassName(options.tableBodyClass, {
+      }) })] }), a2("div", { role: "rowgroup", className: joinClassNames(generateClassName(options.tableBodyClass, {
         borderlessX,
         borderlessTop,
         borderlessBottom,
         multiMonthColumns: 0
-      }), classNames.flexCol, verticalScrolling && classNames.liquid, classNames.isolate, classNames.z0), children: [options.allDaySlot && u2(S, { children: [u2("div", { role: "row", className: joinClassNames(classNames.flexRow, classNames.z1), children: [u2(TimeGridAllDayHeader, { width: axisWidth, innerWidthRef: this.handleAllDayLabelInnerWidth, isNarrow: cellIsNarrow }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      }), classNames.flexCol, verticalScrolling && classNames.liquid, classNames.isolate, classNames.z0), children: [options.allDaySlot && a2($, { children: [a2("div", { role: "row", className: joinClassNames(classNames.flexRow, classNames.z1), children: [a2(TimeGridAllDayHeader, { width: axisWidth, innerWidthRef: this.handleAllDayLabelInnerWidth, isNarrow: cellIsNarrow }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: false,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2(TimeGridAllDayLane, {
+      }) }), a2(TimeGridAllDayLane, {
         dateProfile: props.dateProfile,
         todayRange: props.todayRange,
         cells: props.cells,
@@ -16199,21 +16236,21 @@
         eventSelection: props.eventSelection,
         dayMaxEvents: props.dayMaxEvents,
         dayMaxEventRows: props.dayMaxEventRows
-      }), Boolean(endScrollbarWidth) && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), u2("div", { className: joinClassNames(options.allDayDividerClass, classNames.z2) })] }), u2(Scroller, { vertical: verticalScrolling, className: joinClassNames(
+      }), Boolean(endScrollbarWidth) && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessY, classNames.borderlessEnd), style: { minWidth: endScrollbarWidth } })] }), a2("div", { className: joinClassNames(options.allDayDividerClass, classNames.z2) })] }), a2(Scroller, { vertical: verticalScrolling, className: joinClassNames(
         classNames.flexCol,
         classNames.rel,
         // for Ruler.fillStart
         verticalScrolling && classNames.liquid,
         classNames.z0
-      ), ref: props.timeScrollerRef, clientWidthRef: this.handleClientWidth, clientHeightRef: this.handleClientHeight, children: u2("div", { className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
+      ), ref: props.timeScrollerRef, clientWidthRef: this.handleClientWidth, clientHeightRef: this.handleClientHeight, children: a2("div", { className: joinClassNames(classNames.flexCol, classNames.grow, classNames.rel), style: {
         // in print mode, this div creates the height and everything is absolutely positioned within
         // we need to do this so that slats positioning synces with events's positioning
         // otherwise, get out of sync on second page
         height: forcedBodyHeight
-      }, children: [u2("div", { role: "row", className: joinClassNames(classNames.flexRow, !simplePrint && classNames.fill), children: [u2("div", { role: "rowheader", className: classNames.contentBox, style: { width: axisWidth }, children: u2("div", { className: classNames.srOnly, children: options.timedText }) }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      }, children: [a2("div", { role: "row", className: joinClassNames(classNames.flexRow, !simplePrint && classNames.fill), children: [a2("div", { role: "rowheader", className: classNames.contentBox, style: { width: axisWidth }, children: a2("div", { className: classNames.srOnly, children: options.timedText }) }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: false,
         options: { dayMinWidth: options.dayMinWidth }
-      }) }), u2(TimeGridCols, {
+      }) }), a2(TimeGridCols, {
         dateProfile: props.dateProfile,
         nowDate: props.nowDate,
         nowMs: props.nowMs,
@@ -16236,18 +16273,18 @@
         slatHeight,
         cellIsNarrow,
         cellIsMicro
-      })] }), !simplePrint && u2(S, { children: [u2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint ? classNames.fillX : classNames.rel), children: props.slatMetas.map((slatMeta, slatI) => u2("div", { className: joinClassNames(slatLiquidHeight && classNames.liquid, classNames.flexRow), style: {
+      })] }), !simplePrint && a2($, { children: [a2("div", { "aria-hidden": true, className: joinClassNames(classNames.flexCol, verticalScrolling && options.expandRows && classNames.grow, absPrint ? classNames.fillX : classNames.rel), children: props.slatMetas.map((slatMeta, slatI) => a2("div", { className: joinClassNames(slatLiquidHeight && classNames.liquid, classNames.flexRow), style: {
         height: slatLiquidHeight ? void 0 : slatHeight
-      }, children: [u2("div", {
+      }, children: [a2("div", {
         // the pannable version of TimeGrid has axis labels all consecutive in one column
         // simulate this for the non-pannable version
         className: classNames.flexCol,
         style: { width: axisWidth },
         children: k(TimeGridSlatHeader, { ...slatMeta, key: slatMeta.key, innerWidthRef: slatLabelInnerWidthRefMap.createRef(slatMeta.key), innerHeightRef: slatLabelInnerHeightRefMap.createRef(slatMeta.key), borderTop: Boolean(slatI), isNarrow: cellIsNarrow, height: slatLiquidHeight ? void 0 : slatHeight, liquidHeight: slatLiquidHeight })
-      }), u2("div", { className: generateClassName(options.slotHeaderDividerClass, {
+      }), a2("div", { className: generateClassName(options.slotHeaderDividerClass, {
         inTableHeader: false,
         options: { dayMinWidth: options.dayMinWidth }
-      }), style: { visibility: "hidden" } }), k(TimeGridSlatLane, { ...slatMeta, key: slatMeta.key, borderTop: Boolean(slatI) })] }, slatMeta.key)) }), rowsNotExpanding && u2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, classNames.liquid) }), nowIndicatorDayDate && u2(TimeGridNowIndicatorArrow, { nowDate, dayDate: nowIndicatorDayDate, dateProfile: props.dateProfile, totalHeight: slatHeight != null ? slatHeight * slatCnt : void 0 })] })] }) })] }), u2(Ruler, { widthRef: this.handleTotalWidth })] });
+      }), style: { visibility: "hidden" } }), k(TimeGridSlatLane, { ...slatMeta, key: slatMeta.key, borderTop: Boolean(slatI) })] }, slatMeta.key)) }), rowsNotExpanding && a2("div", { className: joinClassNames(generateClassName(options.fillerClass, { inTableHeader: false }), classNames.borderlessX, classNames.borderlessBottom, classNames.liquid) }), nowIndicatorDayDate && a2(TimeGridNowIndicatorArrow, { nowDate, dayDate: nowIndicatorDayDate, dateProfile: props.dateProfile, totalHeight: slatHeight != null ? slatHeight * slatCnt : void 0 })] })] }) })] }), a2(Ruler, { widthRef: this.handleTotalWidth })] });
     }
     // Lifecycle
     // -----------------------------------------------------------------------------------------------
@@ -16372,7 +16409,7 @@
         borderlessX,
         borderlessBottom
       };
-      return u2(ViewContainer, { attrs: {
+      return a2(ViewContainer, { attrs: {
         role: "table",
         "aria-colcount": props.cells.length + 1,
         "aria-labelledby": props.labelId,
@@ -16393,7 +16430,7 @@
         // - Safari was never able to do repeated headers in the first place
         !props.forPrint && classNames.flexCol,
         classNames.isolate
-      ), viewSpec: context.viewSpec, children: dayMinWidth ? u2(TimeGridLayoutPannable, { ...commonLayoutProps, dayMinWidth, dayScrollerRef: this.dayScrollerRef }) : u2(TimeGridLayoutNormal, { ...commonLayoutProps }) });
+      ), viewSpec: context.viewSpec, children: dayMinWidth ? a2(TimeGridLayoutPannable, { ...commonLayoutProps, dayMinWidth, dayScrollerRef: this.dayScrollerRef }) : a2(TimeGridLayoutNormal, { ...commonLayoutProps }) });
     }
     // Lifecycle
     // -----------------------------------------------------------------------------------------------
@@ -16447,7 +16484,7 @@
     return { dayMaxEvents, dayMaxEventRows };
   }
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ef5eda5c.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/e9596998.js
   var TimeGridView = class extends DateComponent {
     constructor() {
       super(...arguments);
@@ -16488,7 +16525,7 @@
         // datesRepDistinctDays
         cols.length
       );
-      return u2(NowTimer, { unit: options.nowIndicator ? "minute" : "day", children: (nowDate, todayRange, nowMs) => {
+      return a2(NowTimer, { unit: options.nowIndicator ? "minute" : "day", children: (nowDate, todayRange, nowMs) => {
         const colCount = cols.length;
         const nowIndicatorSeg = !props.forPrint && options.nowIndicator && this.dayTimeColsSlicer.sliceNowDate(nowDate, dateProfile, options.nextDayThreshold, context, dayRanges);
         const fgEventSegsByCol = this.splitFgEventSegs(timedProps.fgEventSegs, colCount);
@@ -16507,7 +16544,7 @@
           dayHeaderFormat,
           context
         );
-        return u2(TimeGridLayout, {
+        return a2(TimeGridLayout, {
           labelId: props.labelId,
           labelStr: props.labelStr,
           dateProfile,
@@ -16565,7 +16602,7 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ca7b4af6.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b84f6c77.js
   var ListDayHeaderInner = class extends BaseComponent {
     render() {
       const { props, context } = this;
@@ -16598,7 +16635,7 @@
         /* isTabbable = */
         this.props.isTabbable
       ) : {};
-      return u2(ContentContainer, { tag: "div", attrs: navLinkAttrs, renderProps, generatorName: "listDayHeaderContent", customGenerator: options.listDayHeaderContent, defaultGenerator: renderText, classNameGenerator: options.listDayHeaderInnerClass });
+      return a2(ContentContainer, { tag: "div", attrs: navLinkAttrs, renderProps, generatorName: "listDayHeaderContent", customGenerator: options.listDayHeaderContent, defaultGenerator: renderText, classNameGenerator: options.listDayHeaderInnerClass });
     }
   };
   var ListDayHeader = class extends BaseComponent {
@@ -16612,10 +16649,10 @@
         ...dateMeta,
         view: viewApi
       };
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         "data-date": formatDayString(dayDate),
         ...dateMeta.isToday ? { "aria-current": "date" } : {}
-      }, className: stickyHeaderDates ? classNames.stickyT : "", renderProps, generatorName: void 0, classNameGenerator: options.listDayHeaderClass, didMount: options.listDayHeaderDidMount, willUnmount: options.listDayHeaderWillUnmount, children: () => u2(S, { children: [Boolean(listDayFormat) && u2(ListDayHeaderInner, { dayDate, dayFormat: listDayFormat, isTabbable: true, dateMeta, level: 0 }), Boolean(listDayAltFormat) && u2(ListDayHeaderInner, { dayDate, dayFormat: listDayAltFormat, isTabbable: false, dateMeta, level: 1 })] }) });
+      }, className: stickyHeaderDates ? classNames.stickyT : "", renderProps, generatorName: void 0, classNameGenerator: options.listDayHeaderClass, didMount: options.listDayHeaderDidMount, willUnmount: options.listDayHeaderWillUnmount, children: () => a2($, { children: [Boolean(listDayFormat) && a2(ListDayHeaderInner, { dayDate, dayFormat: listDayFormat, isTabbable: true, dateMeta, level: 0 }), Boolean(listDayAltFormat) && a2(ListDayHeaderInner, { dayDate, dayFormat: listDayAltFormat, isTabbable: false, dateMeta, level: 1 })] }) });
     }
   };
   function createDefaultListDayFormat({ durationUnit, singleUnit }) {
@@ -16646,7 +16683,7 @@
       let { eventRange } = props;
       const { displayEventTime } = context.options;
       let forcedTimeText = displayEventTime !== false && (eventRange.def.allDay || !props.isStart && !props.isEnd) ? context.options.allDayText : void 0;
-      return u2(StandardEvent, { ...props, forcedTimeText, defaultTimeFormat: DEFAULT_TIME_FORMAT2, disableDragging: true, disableResizing: true, disableZindexes: true, display: "list-item" });
+      return a2(StandardEvent, { ...props, forcedTimeText, defaultTimeFormat: DEFAULT_TIME_FORMAT2, disableDragging: true, disableResizing: true, disableZindexes: true, display: "list-item" });
     }
   };
   var ListDay = class extends BaseComponent {
@@ -16672,13 +16709,13 @@
         ...dateMeta,
         view: context.viewApi
       };
-      return u2("div", { role: "listitem", "aria-label": fullDateStr, className: generateClassName(options.listDayClass, listDayData), children: [u2(ListDayHeader, { dayDate: props.dayDate, dateMeta, forPrint: props.forPrint }), u2("div", { role: "list", "aria-label": options.eventsHint, className: joinClassNames(generateClassName(options.listDayBodyClass, listDayEventsData), classNames.flexCol), children: segs.map((seg, index4) => {
+      return a2("div", { role: "listitem", "aria-label": fullDateStr, className: generateClassName(options.listDayClass, listDayData), children: [a2(ListDayHeader, { dayDate: props.dayDate, dateMeta, forPrint: props.forPrint }), a2("div", { role: "list", "aria-label": options.eventsHint, className: joinClassNames(generateClassName(options.listDayBodyClass, listDayEventsData), classNames.flexCol), children: segs.map((seg, index4) => {
         const key = seg.eventRange.instance.instanceId;
         const isFirst = index4 === 0;
         const isLast = index4 === segs.length - 1;
         return (
           // unstyled list item wraps the event, so the event's own role (link, button) is preserved
-          u2("div", { role: "listitem", className: classNames.flexCol, children: u2(ListEvent, { eventRange: seg.eventRange, slicedStart: seg.slicedStart, slicedEnd: seg.slicedEnd, isStart: seg.isStart, isEnd: seg.isEnd, isFirst, isLast, isDragging: false, isResizing: false, isMirror: false, isSelected: false, ...getEventRangeMeta(seg.eventRange, todayRange, nowDate, props.nowMs) }) }, key)
+          a2("div", { role: "listitem", className: classNames.flexCol, children: a2(ListEvent, { eventRange: seg.eventRange, slicedStart: seg.slicedStart, slicedEnd: seg.slicedEnd, isStart: seg.isStart, isEnd: seg.isEnd, isFirst, isLast, isDragging: false, isResizing: false, isMirror: false, isSelected: false, ...getEventRangeMeta(seg.eventRange, todayRange, nowDate, props.nowMs) }) }, key)
         );
       }) })] });
     }
@@ -16706,7 +16743,7 @@
       let { dayDates, dayRanges } = this.computeDateVars(props.dateProfile);
       let eventSegs = this.eventStoreToSegs(props.eventStore, props.eventUiBases, dayRanges);
       let verticalScrolling = !props.forPrint && !getIsHeightAuto(options);
-      return u2(ViewContainer, { viewSpec: context.viewSpec, className: joinClassNames(props.className, classNames.flexCol), elRef: this.setRootEl, children: eventSegs.length ? u2(
+      return a2(ViewContainer, { viewSpec: context.viewSpec, className: joinClassNames(props.className, classNames.flexCol), elRef: this.setRootEl, children: eventSegs.length ? a2(
         Scroller,
         { vertical: verticalScrolling, className: joinClassNames(classNames.flexCol, verticalScrolling ? classNames.liquid : ""), children: this.renderSegList(eventSegs, dayDates) }
       ) : this.renderEmptyMessage() });
@@ -16717,15 +16754,15 @@
         text: options.noEventsText,
         view: viewApi
       };
-      return u2(ContentContainer, { tag: "div", attrs: {
+      return a2(ContentContainer, { tag: "div", attrs: {
         role: "status"
         // does a polite announcement
-      }, renderProps, generatorName: "noEventsContent", customGenerator: options.noEventsContent, defaultGenerator: renderNoEventsInner, classNameGenerator: options.noEventsClass, className: classNames.grow, didMount: options.noEventsDidMount, willUnmount: options.noEventsWillUnmount, children: (InnerContent) => u2(InnerContent, { tag: "div", className: generateClassName(options.noEventsInnerClass, renderProps) }) });
+      }, renderProps, generatorName: "noEventsContent", customGenerator: options.noEventsContent, defaultGenerator: renderNoEventsInner, classNameGenerator: options.noEventsClass, className: classNames.grow, didMount: options.noEventsDidMount, willUnmount: options.noEventsWillUnmount, children: (InnerContent) => a2(InnerContent, { tag: "div", className: generateClassName(options.noEventsInnerClass, renderProps) }) });
     }
     renderSegList(allSegs, dayDates) {
       let { options } = this.context;
       let segsByDay = groupSegsByDay(allSegs);
-      return u2("div", { role: "list", "aria-labelledby": this.props.labelId, "aria-label": this.props.labelStr, className: joinClassNames(classNames.flexCol, joinClassNames(options.listDaysClass)), children: u2(NowTimer, { unit: "day", children: (nowDate, todayRange, nowMs) => {
+      return a2("div", { role: "list", "aria-labelledby": this.props.labelId, "aria-label": this.props.labelStr, className: joinClassNames(classNames.flexCol, joinClassNames(options.listDaysClass)), children: a2(NowTimer, { unit: "day", children: (nowDate, todayRange, nowMs) => {
         const dayNodes = [];
         const populatedDayCount = segsByDay.reduce((count, daySegs) => count + (daySegs ? 1 : 0), 0);
         let populatedDayIndex = 0;
@@ -16736,11 +16773,11 @@
             const key = formatDayString(dayDate);
             const isFirst = populatedDayIndex === 0;
             const isLast = populatedDayIndex === populatedDayCount - 1;
-            dayNodes.push(u2(ListDay, { dayDate, nowDate, nowMs, todayRange, segs: daySegs, isFirst, isLast, forPrint: this.props.forPrint }, key));
+            dayNodes.push(a2(ListDay, { dayDate, nowDate, nowMs, todayRange, segs: daySegs, isFirst, isLast, forPrint: this.props.forPrint }, key));
             populatedDayIndex += 1;
           }
         }
-        return u2(S, { children: dayNodes });
+        return a2($, { children: dayNodes });
       } }) });
     }
     _eventStoreToSegs(eventStore, eventUiBases, dayRanges) {
@@ -16799,10 +16836,10 @@
   }
   function groupSegsByDay(segs) {
     let segsByDay = [];
-    let i3;
+    let i2;
     let seg;
-    for (i3 = 0; i3 < segs.length; i3 += 1) {
-      seg = segs[i3];
+    for (i2 = 0; i2 < segs.length; i2 += 1) {
+      seg = segs[i2];
       (segsByDay[seg.dayIndex] || (segsByDay[seg.dayIndex] = [])).push(seg);
     }
     return segsByDay;
@@ -16879,49 +16916,49 @@
     }
     _b64_encode(data) {
       let b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-      let o1, o2, o3, h1, h22, h3, h4, bits, i3 = 0, ac = 0, enc = "", tmp_arr = [];
+      let o1, o22, o3, h1, h22, h3, h4, bits, i2 = 0, ac = 0, enc = "", tmp_arr = [];
       if (!data) {
         return data;
       }
       do {
-        o1 = data.charCodeAt(i3++);
-        o2 = data.charCodeAt(i3++);
-        o3 = data.charCodeAt(i3++);
-        bits = o1 << 16 | o2 << 8 | o3;
+        o1 = data.charCodeAt(i2++);
+        o22 = data.charCodeAt(i2++);
+        o3 = data.charCodeAt(i2++);
+        bits = o1 << 16 | o22 << 8 | o3;
         h1 = bits >> 18 & 63;
         h22 = bits >> 12 & 63;
         h3 = bits >> 6 & 63;
         h4 = bits & 63;
         tmp_arr[ac++] = b64.charAt(h1) + b64.charAt(h22) + b64.charAt(h3) + b64.charAt(h4);
-      } while (i3 < data.length);
+      } while (i2 < data.length);
       enc = tmp_arr.join("");
       let r3 = data.length % 3;
       return (r3 ? enc.slice(0, r3 - 3) : enc) + "===".slice(r3 || 3);
     }
     _b64_decode(data) {
       let b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-      let o1, o2, o3, h1, h22, h3, h4, bits, i3 = 0, ac = 0, dec = "", tmp_arr = [];
+      let o1, o22, o3, h1, h22, h3, h4, bits, i2 = 0, ac = 0, dec = "", tmp_arr = [];
       if (!data) {
         return data;
       }
       data += "";
       do {
-        h1 = b64.indexOf(data.charAt(i3++));
-        h22 = b64.indexOf(data.charAt(i3++));
-        h3 = b64.indexOf(data.charAt(i3++));
-        h4 = b64.indexOf(data.charAt(i3++));
+        h1 = b64.indexOf(data.charAt(i2++));
+        h22 = b64.indexOf(data.charAt(i2++));
+        h3 = b64.indexOf(data.charAt(i2++));
+        h4 = b64.indexOf(data.charAt(i2++));
         bits = h1 << 18 | h22 << 12 | h3 << 6 | h4;
         o1 = bits >> 16 & 255;
-        o2 = bits >> 8 & 255;
+        o22 = bits >> 8 & 255;
         o3 = bits & 255;
         if (h3 == 64) {
           tmp_arr[ac++] = String.fromCharCode(o1);
         } else if (h4 == 64) {
-          tmp_arr[ac++] = String.fromCharCode(o1, o2);
+          tmp_arr[ac++] = String.fromCharCode(o1, o22);
         } else {
-          tmp_arr[ac++] = String.fromCharCode(o1, o2, o3);
+          tmp_arr[ac++] = String.fromCharCode(o1, o22, o3);
         }
-      } while (i3 < data.length);
+      } while (i2 < data.length);
       dec = tmp_arr.join("");
       return dec;
     }
@@ -17701,9 +17738,9 @@
       }
       return this.#epochTime;
     }
-    static _cmp_attr(a3, b2, attr) {
-      if (a3[attr] > b2[attr]) return 1;
-      if (a3[attr] < b2[attr]) return -1;
+    static _cmp_attr(a4, b2, attr) {
+      if (a4[attr] > b2[attr]) return 1;
+      if (a4[attr] < b2[attr]) return -1;
       return 0;
     }
     /**
@@ -17996,9 +18033,9 @@
         return _Time._dowCache[dowCacheKey];
       }
       let q4 = this.day;
-      let m3 = this.month + (this.month < 3 ? 12 : 0);
+      let m2 = this.month + (this.month < 3 ? 12 : 0);
       let Y2 = this.year - (this.month < 3 ? 1 : 0);
-      let h3 = q4 + Y2 + trunc((m3 + 1) * 26 / 10) + trunc(Y2 / 4);
+      let h3 = q4 + Y2 + trunc((m2 + 1) * 26 / 10) + trunc(Y2 / 4);
       {
         h3 += trunc(Y2 / 100) * 6 + trunc(Y2 / 400);
       }
@@ -18307,10 +18344,10 @@
       if (other instanceof Period) {
         return -1 * other.compare(this);
       } else {
-        let a3 = this.toUnixTime();
+        let a4 = this.toUnixTime();
         let b2 = other.toUnixTime();
-        if (a3 > b2) return 1;
-        if (b2 > a3) return -1;
+        if (a4 > b2) return 1;
+        if (b2 > a4) return -1;
         return 0;
       }
     }
@@ -18322,12 +18359,12 @@
      * @return {Number}                     -1, 0 or 1 for less/equal/greater
      */
     compareDateOnlyTz(other, tz) {
-      let a3 = this.convertToZone(tz);
+      let a4 = this.convertToZone(tz);
       let b2 = other.convertToZone(tz);
       let rc = 0;
-      if ((rc = _Time._cmp_attr(a3, b2, "year")) != 0) return rc;
-      if ((rc = _Time._cmp_attr(a3, b2, "month")) != 0) return rc;
-      if ((rc = _Time._cmp_attr(a3, b2, "day")) != 0) return rc;
+      if ((rc = _Time._cmp_attr(a4, b2, "year")) != 0) return rc;
+      if ((rc = _Time._cmp_attr(a4, b2, "month")) != 0) return rc;
+      if ((rc = _Time._cmp_attr(a4, b2, "day")) != 0) return rc;
       return rc;
     }
     /**
@@ -18562,11 +18599,11 @@
         "isDate"
       ];
       let result = /* @__PURE__ */ Object.create(null);
-      let i3 = 0;
+      let i2 = 0;
       let len = copy.length;
       let prop;
-      for (; i3 < len; i3++) {
-        prop = copy[i3];
+      for (; i2 < len; i2++) {
+        prop = copy[i2];
         result[prop] = this[prop];
       }
       if (this.zone) {
@@ -18831,8 +18868,8 @@
     return [result, value, valuePos];
   };
   parse2._rfc6868Escape = function(val) {
-    return val.replace(/\^['n^]/g, function(x3) {
-      return RFC6868_REPLACE_MAP$1[x3];
+    return val.replace(/\^['n^]/g, function(x4) {
+      return RFC6868_REPLACE_MAP$1[x4];
     });
   };
   parse2._parseMultiValue = function(buffer, delim, type, result, innerMulti, designSet, structuredValue) {
@@ -18895,19 +18932,19 @@
   };
   var OPTIONS = ["tzid", "location", "tznames", "latitude", "longitude"];
   var Timezone = class _Timezone {
-    static _compare_change_fn(a3, b2) {
-      if (a3.year < b2.year) return -1;
-      else if (a3.year > b2.year) return 1;
-      if (a3.month < b2.month) return -1;
-      else if (a3.month > b2.month) return 1;
-      if (a3.day < b2.day) return -1;
-      else if (a3.day > b2.day) return 1;
-      if (a3.hour < b2.hour) return -1;
-      else if (a3.hour > b2.hour) return 1;
-      if (a3.minute < b2.minute) return -1;
-      else if (a3.minute > b2.minute) return 1;
-      if (a3.second < b2.second) return -1;
-      else if (a3.second > b2.second) return 1;
+    static _compare_change_fn(a4, b2) {
+      if (a4.year < b2.year) return -1;
+      else if (a4.year > b2.year) return 1;
+      if (a4.month < b2.month) return -1;
+      else if (a4.month > b2.month) return 1;
+      if (a4.day < b2.day) return -1;
+      else if (a4.day > b2.day) return 1;
+      if (a4.hour < b2.hour) return -1;
+      else if (a4.hour > b2.hour) return 1;
+      if (a4.minute < b2.minute) return -1;
+      else if (a4.minute > b2.minute) return 1;
+      if (a4.second < b2.second) return -1;
+      else if (a4.second > b2.second) return 1;
       return 0;
     }
     /**
@@ -19395,24 +19432,24 @@
     }
   };
   function updateTimezones(vcal) {
-    let allsubs, properties, vtimezones, reqTzid, i3;
+    let allsubs, properties, vtimezones, reqTzid, i2;
     if (!vcal || vcal.name !== "vcalendar") {
       return vcal;
     }
     allsubs = vcal.getAllSubcomponents();
     properties = [];
     vtimezones = {};
-    for (i3 = 0; i3 < allsubs.length; i3++) {
-      if (allsubs[i3].name === "vtimezone") {
-        let tzid = allsubs[i3].getFirstProperty("tzid").getFirstValue();
-        vtimezones[tzid] = allsubs[i3];
+    for (i2 = 0; i2 < allsubs.length; i2++) {
+      if (allsubs[i2].name === "vtimezone") {
+        let tzid = allsubs[i2].getFirstProperty("tzid").getFirstValue();
+        vtimezones[tzid] = allsubs[i2];
       } else {
-        properties = properties.concat(allsubs[i3].getAllProperties());
+        properties = properties.concat(allsubs[i2].getAllProperties());
       }
     }
     reqTzid = {};
-    for (i3 = 0; i3 < properties.length; i3++) {
-      let tzid = properties[i3].getParameter("tzid");
+    for (i2 = 0; i2 < properties.length; i2++) {
+      let tzid = properties[i2].getParameter("tzid");
       if (tzid) {
         reqTzid[tzid] = true;
       }
@@ -19490,8 +19527,8 @@
       return aSrc.clone();
     } else if (Array.isArray(aSrc)) {
       let arr = [];
-      for (let i3 = 0; i3 < aSrc.length; i3++) {
-        arr.push(aDeep ? clone(aSrc[i3], true) : aSrc[i3]);
+      for (let i2 = 0; i2 < aSrc.length; i2++) {
+        arr.push(aDeep ? clone(aSrc[i2], true) : aSrc[i2]);
       }
       return arr;
     } else {
@@ -19681,9 +19718,9 @@
      * @return {Number}                     -1, 0 or 1 for less/equal/greater
      */
     compare(other) {
-      let a3 = this.toSeconds();
+      let a4 = this.toSeconds();
       let b2 = other.toSeconds();
-      return (a3 > b2) - (b2 > a3);
+      return (a4 > b2) - (b2 > a4);
     }
     _normalize() {
       let secs = this.toSeconds();
@@ -19723,8 +19760,8 @@
      * @return {VCardTime}        The date/time instance
      */
     static fromDateAndOrTimeString(aValue, aIcalType) {
-      function part(v3, s2, e3) {
-        return v3 ? strictParseInt(v3.slice(s2, s2 + e3)) : null;
+      function part(v3, s3, e3) {
+        return v3 ? strictParseInt(v3.slice(s3, s3 + e3)) : null;
       }
       let parts = aValue.split("T");
       let dt = parts[0], tmz = parts[1];
@@ -19734,7 +19771,7 @@
       let tmlen = tm ? tm.length : 0;
       let hasDashDate = dt && dt[0] == "-" && dt[1] == "-";
       let hasDashTime = tm && tm[0] == "-";
-      let o2 = {
+      let o3 = {
         year: hasDashDate ? null : part(dt, 0, 4),
         month: hasDashDate && (dtlen == 4 || dtlen == 7) ? part(dt, 2, 2) : dtlen == 7 ? part(dt, 5, 2) : dtlen == 10 ? part(dt, 5, 2) : null,
         day: dtlen == 5 ? part(dt, 3, 2) : dtlen == 7 && hasDashDate ? part(dt, 5, 2) : dtlen == 10 ? part(dt, 8, 2) : null,
@@ -19749,7 +19786,7 @@
       } else {
         zone = null;
       }
-      return new _VCardTime(o2, zone, aIcalType);
+      return new _VCardTime(o3, zone, aIcalType);
     }
     /**
      * Creates a new ICAL.VCardTime instance.
@@ -19816,12 +19853,12 @@
      * @return {String}
      */
     toString() {
-      let y3 = this.year, m3 = this.month, d3 = this.day;
-      let h3 = this.hour, mm = this.minute, s2 = this.second;
-      let hasYear = y3 !== null, hasMonth = m3 !== null, hasDay = d3 !== null;
-      let hasHour = h3 !== null, hasMinute = mm !== null, hasSecond = s2 !== null;
-      let datepart = (hasYear ? pad2(y3) + (hasMonth || hasDay ? "-" : "") : hasMonth || hasDay ? "--" : "") + (hasMonth ? pad2(m3) : "") + (hasDay ? "-" + pad2(d3) : "");
-      let timepart = (hasHour ? pad2(h3) : "-") + (hasHour && hasMinute ? ":" : "") + (hasMinute ? pad2(mm) : "") + (!hasHour && !hasMinute ? "-" : "") + (hasMinute && hasSecond ? ":" : "") + (hasSecond ? pad2(s2) : "");
+      let y3 = this.year, m2 = this.month, d3 = this.day;
+      let h3 = this.hour, mm = this.minute, s3 = this.second;
+      let hasYear = y3 !== null, hasMonth = m2 !== null, hasDay = d3 !== null;
+      let hasHour = h3 !== null, hasMinute = mm !== null, hasSecond = s3 !== null;
+      let datepart = (hasYear ? pad2(y3) + (hasMonth || hasDay ? "-" : "") : hasMonth || hasDay ? "--" : "") + (hasMonth ? pad2(m2) : "") + (hasDay ? "-" + pad2(d3) : "");
+      let timepart = (hasHour ? pad2(h3) : "-") + (hasHour && hasMinute ? ":" : "") + (hasMinute ? pad2(mm) : "") + (!hasHour && !hasMinute ? "-" : "") + (hasMinute && hasSecond ? ":" : "") + (hasSecond ? pad2(s3) : "");
       let zone;
       if (this.zone === Timezone.utcTimezone) {
         zone = "Z";
@@ -20285,8 +20322,8 @@
           newRules.push(rule);
         }
       }
-      return newRules.sort(function(a3, b2) {
-        return a3 - b2;
+      return newRules.sort(function(a4, b2) {
+        return a4 - b2;
       });
     }
     /**
@@ -20560,7 +20597,7 @@
       return end_of_data;
     }
     increment_monthday(inc) {
-      for (let i3 = 0; i3 < inc; i3++) {
+      for (let i2 = 0; i2 < inc; i2++) {
         let daysInMonth3 = Time.daysInMonth(this.last.month, this.last.year);
         this.last.day++;
         if (this.last.day > daysInMonth3) {
@@ -20748,8 +20785,8 @@
             }
           }
         }
-        this.days.sort(function(a3, b2) {
-          return a3 - b2;
+        this.days.sort(function(a4, b2) {
+          return a4 - b2;
         });
       } else if (partCount == 2 && "BYDAY" in parts && "BYMONTHDAY" in parts) {
         let expandedDays = this.expand_by_day(aYear);
@@ -20794,10 +20831,10 @@
         this.days = [];
       }
       let daysInYear3 = Time.isLeapYear(aYear) ? 366 : 365;
-      this.days.sort((a3, b2) => {
-        if (a3 < 0) a3 += daysInYear3 + 1;
+      this.days.sort((a4, b2) => {
+        if (a4 < 0) a4 += daysInYear3 + 1;
         if (b2 < 0) b2 += daysInYear3 + 1;
-        return a3 - b2;
+        return a4 - b2;
       });
       return 0;
     }
@@ -20874,14 +20911,14 @@
       return false;
     }
     sort_byday_rules(aRules) {
-      for (let i3 = 0; i3 < aRules.length; i3++) {
-        for (let j4 = 0; j4 < i3; j4++) {
-          let one = this.ruleDayOfWeek(aRules[j4], this.rule.wkst)[1];
-          let two = this.ruleDayOfWeek(aRules[i3], this.rule.wkst)[1];
+      for (let i2 = 0; i2 < aRules.length; i2++) {
+        for (let j3 = 0; j3 < i2; j3++) {
+          let one = this.ruleDayOfWeek(aRules[j3], this.rule.wkst)[1];
+          let two = this.ruleDayOfWeek(aRules[i2], this.rule.wkst)[1];
           if (one > two) {
-            let tmp = aRules[i3];
-            aRules[i3] = aRules[j4];
-            aRules[j4] = tmp;
+            let tmp = aRules[i2];
+            aRules[i2] = aRules[j3];
+            aRules[j3] = tmp;
           }
         }
       }
@@ -21015,8 +21052,8 @@
       let dict = /* @__PURE__ */ Object.create(null);
       let values = string.split(";");
       let len = values.length;
-      for (let i3 = 0; i3 < len; i3++) {
-        let parts = values[i3].split("=");
+      for (let i2 = 0; i2 < len; i2++) {
+        let parts = values[i2].split("=");
         let ucname = parts[0].toUpperCase();
         let lcname = parts[0].toLowerCase();
         let name = fmtIcal ? lcname : ucname;
@@ -22298,11 +22335,11 @@
     if (typeof jCal[0] == "string") {
       jCal = [jCal];
     }
-    let i3 = 0;
+    let i2 = 0;
     let len = jCal.length;
     let result = "";
-    for (; i3 < len; i3++) {
-      result += stringify.component(jCal[i3]) + LINE_ENDING;
+    for (; i2 < len; i2++) {
+      result += stringify.component(jCal[i2]) + LINE_ENDING;
     }
     return result;
   }
@@ -22437,14 +22474,14 @@
   stringify.multiValue = function(values, delim, type, innerMulti, designSet, structuredValue) {
     let result = "";
     let len = values.length;
-    let i3 = 0;
-    for (; i3 < len; i3++) {
-      if (innerMulti && Array.isArray(values[i3])) {
-        result += stringify.multiValue(values[i3], innerMulti, type, null, designSet, structuredValue);
+    let i2 = 0;
+    for (; i2 < len; i2++) {
+      if (innerMulti && Array.isArray(values[i2])) {
+        result += stringify.multiValue(values[i2], innerMulti, type, null, designSet, structuredValue);
       } else {
-        result += stringify.value(values[i3], type, designSet, structuredValue);
+        result += stringify.value(values[i2], type, designSet, structuredValue);
       }
-      if (i3 !== len - 1) {
+      if (i2 !== len - 1) {
         result += delim;
       }
     }
@@ -22457,8 +22494,8 @@
     return value;
   };
   stringify._rfc6868Unescape = function(val) {
-    return val.replace(/[\n^"]/g, function(x3) {
-      return RFC6868_REPLACE_MAP[x3];
+    return val.replace(/[\n^"]/g, function(x4) {
+      return RFC6868_REPLACE_MAP[x4];
     });
   };
   var NAME_INDEX$1 = 0;
@@ -22716,10 +22753,10 @@
       if (len < 1) {
         return [];
       }
-      let i3 = 0;
+      let i2 = 0;
       let result = [];
-      for (; i3 < len; i3++) {
-        result[i3] = this._hydrateValue(i3);
+      for (; i2 < len; i2++) {
+        result[i2] = this._hydrateValue(i2);
       }
       return result;
     }
@@ -22745,18 +22782,18 @@
         );
       }
       let len = values.length;
-      let i3 = 0;
+      let i2 = 0;
       this.removeAllValues();
       if (len > 0 && typeof values[0] === "object" && "icaltype" in values[0]) {
         this.resetType(values[0].icaltype);
       }
       if (this.isDecorated) {
-        for (; i3 < len; i3++) {
-          this._setDecoratedValue(values[i3], i3);
+        for (; i2 < len; i2++) {
+          this._setDecoratedValue(values[i2], i2);
         }
       } else {
-        for (; i3 < len; i3++) {
-          this.jCal[VALUE_INDEX + i3] = values[i3];
+        for (; i2 < len; i2++) {
+          this.jCal[VALUE_INDEX + i2] = values[i2];
         }
       }
     }
@@ -22930,12 +22967,12 @@
      */
     getFirstSubcomponent(name) {
       if (name) {
-        let i3 = 0;
+        let i2 = 0;
         let comps = this.jCal[COMPONENT_INDEX];
         let len = comps.length;
-        for (; i3 < len; i3++) {
-          if (comps[i3][NAME_INDEX] === name) {
-            let result = this._hydrateComponent(i3);
+        for (; i2 < len; i2++) {
+          if (comps[i2][NAME_INDEX] === name) {
+            let result = this._hydrateComponent(i2);
             return result;
           }
         }
@@ -22954,22 +22991,22 @@
      */
     getAllSubcomponents(name) {
       let jCalLen = this.jCal[COMPONENT_INDEX].length;
-      let i3 = 0;
+      let i2 = 0;
       if (name) {
         let comps = this.jCal[COMPONENT_INDEX];
         let result = [];
-        for (; i3 < jCalLen; i3++) {
-          if (name === comps[i3][NAME_INDEX]) {
+        for (; i2 < jCalLen; i2++) {
+          if (name === comps[i2][NAME_INDEX]) {
             result.push(
-              this._hydrateComponent(i3)
+              this._hydrateComponent(i2)
             );
           }
         }
         return result;
       } else {
         if (!this._components || this._hydratedComponentCount !== jCalLen) {
-          for (; i3 < jCalLen; i3++) {
-            this._hydrateComponent(i3);
+          for (; i2 < jCalLen; i2++) {
+            this._hydrateComponent(i2);
           }
         }
         return this._components || [];
@@ -22984,9 +23021,9 @@
     hasProperty(name) {
       let props = this.jCal[PROPERTY_INDEX];
       let len = props.length;
-      let i3 = 0;
-      for (; i3 < len; i3++) {
-        if (props[i3][NAME_INDEX] === name) {
+      let i2 = 0;
+      for (; i2 < len; i2++) {
+        if (props[i2][NAME_INDEX] === name) {
           return true;
         }
       }
@@ -23000,12 +23037,12 @@
      */
     getFirstProperty(name) {
       if (name) {
-        let i3 = 0;
+        let i2 = 0;
         let props = this.jCal[PROPERTY_INDEX];
         let len = props.length;
-        for (; i3 < len; i3++) {
-          if (props[i3][NAME_INDEX] === name) {
-            let result = this._hydrateProperty(i3);
+        for (; i2 < len; i2++) {
+          if (props[i2][NAME_INDEX] === name) {
+            let result = this._hydrateProperty(i2);
             return result;
           }
         }
@@ -23038,22 +23075,22 @@
      */
     getAllProperties(name) {
       let jCalLen = this.jCal[PROPERTY_INDEX].length;
-      let i3 = 0;
+      let i2 = 0;
       if (name) {
         let props = this.jCal[PROPERTY_INDEX];
         let result = [];
-        for (; i3 < jCalLen; i3++) {
-          if (name === props[i3][NAME_INDEX]) {
+        for (; i2 < jCalLen; i2++) {
+          if (name === props[i2][NAME_INDEX]) {
             result.push(
-              this._hydrateProperty(i3)
+              this._hydrateProperty(i2)
             );
           }
         }
         return result;
       } else {
         if (!this._properties || this._hydratedPropertyCount !== jCalLen) {
-          for (; i3 < jCalLen; i3++) {
-            this._hydrateProperty(i3);
+          for (; i2 < jCalLen; i2++) {
+            this._hydrateProperty(i2);
           }
         }
         return this._properties || [];
@@ -23077,21 +23114,21 @@
      * @private
      */
     _removeObject(jCalIndex, cache, nameOrObject) {
-      let i3 = 0;
+      let i2 = 0;
       let objects = this.jCal[jCalIndex];
       let len = objects.length;
       let cached = this[cache];
       if (typeof nameOrObject === "string") {
-        for (; i3 < len; i3++) {
-          if (objects[i3][NAME_INDEX] === nameOrObject) {
-            this._removeObjectByIndex(jCalIndex, cached, i3);
+        for (; i2 < len; i2++) {
+          if (objects[i2][NAME_INDEX] === nameOrObject) {
+            this._removeObjectByIndex(jCalIndex, cached, i2);
             return true;
           }
         }
       } else if (cached) {
-        for (; i3 < len; i3++) {
-          if (cached[i3] && cached[i3] === nameOrObject) {
-            this._removeObjectByIndex(jCalIndex, cached, i3);
+        for (; i2 < len; i2++) {
+          if (cached[i2] && cached[i2] === nameOrObject) {
+            this._removeObjectByIndex(jCalIndex, cached, i2);
             return true;
           }
         }
@@ -23104,10 +23141,10 @@
     _removeAllObjects(jCalIndex, cache, name) {
       let cached = this[cache];
       let objects = this.jCal[jCalIndex];
-      let i3 = objects.length - 1;
-      for (; i3 >= 0; i3--) {
-        if (!name || objects[i3][NAME_INDEX] === name) {
-          this._removeObjectByIndex(jCalIndex, cached, i3);
+      let i2 = objects.length - 1;
+      for (; i2 >= 0; i2--) {
+        if (!name || objects[i2][NAME_INDEX] === name) {
+          this._removeObjectByIndex(jCalIndex, cached, i2);
         }
       }
     }
@@ -23422,10 +23459,10 @@
      * @param {Time} a   The one object to compare
      * @param {Time} b   The other object to compare
      */
-    _compare_special(a3, b2) {
-      if (!a3.isDate && b2.isDate)
-        return new Time({ year: a3.year, month: a3.month, day: a3.day }).compare(b2);
-      return a3.compare(b2);
+    _compare_special(a4, b2) {
+      if (!a4.isDate && b2.isDate)
+        return new Time({ year: a4.year, month: a4.month, day: a4.day }).compare(b2);
+      return a4.compare(b2);
     }
     /**
      * Retrieve the next occurrence in the series.
@@ -23506,12 +23543,12 @@
     _extractDates(component, propertyName) {
       let result = [];
       let props = component.getAllProperties(propertyName);
-      for (let i3 = 0, len = props.length; i3 < len; i3++) {
-        for (let prop of props[i3].getValues()) {
+      for (let i2 = 0, len = props.length; i2 < len; i2++) {
+        for (let prop of props[i2].getValues()) {
           let idx = binsearchInsert(
             result,
             prop,
-            (a3, b2) => a3.compare(b2)
+            (a4, b2) => a4.compare(b2)
           );
           result.splice(idx, 0, prop);
         }
@@ -23541,19 +23578,19 @@
           this.ruleDateInc = binsearchInsert(
             this.ruleDates,
             this.last,
-            (a3, b2) => a3.compare(b2)
+            (a4, b2) => a4.compare(b2)
           );
         }
         this.ruleDate = this.ruleDates[this.ruleDateInc];
       }
       if (component.hasProperty("rrule")) {
         let rules = component.getAllProperties("rrule");
-        let i3 = 0;
+        let i2 = 0;
         let len = rules.length;
         let rule;
         let iter2;
-        for (; i3 < len; i3++) {
-          rule = rules[i3].getFirstValue();
+        for (; i2 < len; i2++) {
+          rule = rules[i2].getFirstValue();
           iter2 = rule.iterator(this.dtstart);
           this.ruleIterators.push(iter2);
           iter2.next();
@@ -23853,11 +23890,11 @@
      */
     getRecurrenceTypes() {
       let rules = this.component.getAllProperties("rrule");
-      let i3 = 0;
+      let i2 = 0;
       let len = rules.length;
       let result = /* @__PURE__ */ Object.create(null);
-      for (; i3 < len; i3++) {
-        let value = rules[i3].getFirstValue();
+      for (; i2 < len; i2++) {
+        let value = rules[i2].getFirstValue();
         result[value.freq] = true;
       }
       return result;
@@ -24047,9 +24084,9 @@
       return this.component.toString();
     }
   };
-  function compareRangeException(a3, b2) {
-    if (a3[0] > b2[0]) return 1;
-    if (b2[0] > a3[0]) return -1;
+  function compareRangeException(a4, b2) {
+    if (a4[0] > b2[0]) return 1;
+    if (b2[0] > a4[0]) return -1;
     return 0;
   }
   var ComponentParser = class {
@@ -24140,11 +24177,11 @@
         ical = new Component(ical);
       }
       let components = ical.getAllSubcomponents();
-      let i3 = 0;
+      let i2 = 0;
       let len = components.length;
       let component;
-      for (; i3 < len; i3++) {
-        component = components[i3];
+      for (; i2 < len; i2++) {
+        component = components[i2];
         switch (component.name) {
           case "vtimezone":
             if (this.parseTimezone) {
@@ -24255,9 +24292,9 @@
         if (event.isRecurring()) {
           const iterator = event.iterator();
           let next;
-          let i3 = 0;
+          let i2 = 0;
           do {
-            i3 += 1;
+            i2 += 1;
             next = iterator.next();
             if (next) {
               const occurrence = event.getOccurrenceDetails(next);
@@ -24274,7 +24311,7 @@
                 }
               }
             }
-          } while (next && (!this.maxIterations || i3 < this.maxIterations));
+          } while (next && (!this.maxIterations || i2 < this.maxIterations));
           return;
         }
         const { startTime, endTime } = getTimes(event);
@@ -24989,8 +25026,8 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/2e14db02.js
-  var l23 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/17ef022b.js
+  var l24 = {
     code: "eo",
     week: {
       dow: 1,
@@ -25012,8 +25049,8 @@
     noEventsText: "Neniuj eventoj por montri"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ec51c942.js
-  var l24 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9097b3e0.js
+  var l25 = {
     code: "es",
     week: {
       dow: 0,
@@ -25043,8 +25080,8 @@
     noEventsText: "No hay eventos para mostrar"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/59ff284f.js
-  var l25 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8f197a00.js
+  var l26 = {
     code: "es",
     week: {
       dow: 1,
@@ -25080,8 +25117,8 @@
     eventsHint: "Eventos"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/c72f1c70.js
-  var l26 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7add8f72.js
+  var l27 = {
     code: "et",
     week: {
       dow: 1,
@@ -25105,8 +25142,8 @@
     noEventsText: "Kuvamiseks puuduvad s\xFCndmused"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/67ffa90b.js
-  var l27 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f54ed604.js
+  var l28 = {
     code: "eu",
     week: {
       dow: 1,
@@ -25128,8 +25165,8 @@
     noEventsText: "Ez dago ekitaldirik erakusteko"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/c8705882.js
-  var l28 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ebe47113.js
+  var l29 = {
     code: "fa",
     week: {
       dow: 6,
@@ -25171,8 +25208,8 @@
     eventsHint: "\u0631\u0648\u06CC\u062F\u0627\u062F\u0647\u0627"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/d9e1b164.js
-  var l29 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/1f094932.js
+  var l30 = {
     code: "fi",
     week: {
       dow: 1,
@@ -25194,8 +25231,8 @@
     noEventsText: "Ei n\xE4ytett\xE4vi\xE4 tapahtumia"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/c78e6a20.js
-  var l30 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/549e18c0.js
+  var l31 = {
     code: "fr",
     prevText: "Pr\xE9c\xE9dent",
     nextText: "Suivant",
@@ -25211,8 +25248,8 @@
     noEventsText: "Aucun \xE9v\xE8nement \xE0 afficher"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3919efc1.js
-  var l31 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/1a9610cc.js
+  var l32 = {
     code: "fr-ch",
     week: {
       dow: 1,
@@ -25234,8 +25271,8 @@
     noEventsText: "Aucun \xE9v\xE8nement \xE0 afficher"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/4cb239c3.js
-  var l32 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/2718c491.js
+  var l33 = {
     code: "fr",
     week: {
       dow: 1,
@@ -25257,8 +25294,8 @@
     noEventsText: "Aucun \xE9v\xE8nement \xE0 afficher"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9cb5389e.js
-  var l33 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a01001fc.js
+  var l34 = {
     code: "gl",
     week: {
       dow: 1,
@@ -25294,8 +25331,8 @@
     eventsHint: "Eventos"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/48804e93.js
-  var l34 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a5042a89.js
+  var l35 = {
     code: "he",
     direction: "rtl",
     prevText: "\u05D4\u05E7\u05D5\u05D3\u05DD",
@@ -25311,8 +25348,8 @@
     noEventsText: "\u05D0\u05D9\u05DF \u05D0\u05D9\u05E8\u05D5\u05E2\u05D9\u05DD \u05DC\u05D4\u05E6\u05D2\u05D4"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9789701c.js
-  var l35 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/5cc347e3.js
+  var l36 = {
     code: "hi",
     week: {
       dow: 0,
@@ -25336,8 +25373,8 @@
     noEventsText: "\u0915\u094B\u0908 \u0918\u091F\u0928\u093E\u0913\u0902 \u0915\u094B \u092A\u094D\u0930\u0926\u0930\u094D\u0936\u093F\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a5419a33.js
-  var l36 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/55d68567.js
+  var l37 = {
     code: "hr",
     week: {
       dow: 1,
@@ -25361,8 +25398,8 @@
     noEventsText: "Nema doga\u0111aja za prikaz"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/6b4e1e18.js
-  var l37 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7129fc1f.js
+  var l38 = {
     code: "hu",
     week: {
       dow: 1,
@@ -25383,8 +25420,8 @@
     noEventsText: "Nincs megjelen\xEDthet\u0151 esem\xE9ny"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/df021800.js
-  var l38 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/68246ab2.js
+  var l39 = {
     code: "hy-am",
     week: {
       dow: 1,
@@ -25408,8 +25445,8 @@
     noEventsText: "\u0532\u0561\u0581\u0561\u056F\u0561\u0575\u0578\u0582\u0574 \u0567 \u056B\u0580\u0561\u0564\u0561\u0580\u0571\u0578\u0582\u0569\u0575\u0578\u0582\u0576\u0568 \u0581\u0578\u0582\u0581\u0561\u0564\u0580\u0565\u056C\u0578\u0582"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a018ee0e.js
-  var l39 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/1cc859e5.js
+  var l40 = {
     code: "id",
     week: {
       dow: 1,
@@ -25431,8 +25468,8 @@
     noEventsText: "Tidak ada acara untuk ditampilkan"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/588c5911.js
-  var l40 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/cc7bd50c.js
+  var l41 = {
     code: "is",
     week: {
       dow: 1,
@@ -25453,8 +25490,8 @@
     noEventsText: "Engir vi\xF0bur\xF0ir til a\xF0 s\xFDna"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ff3da282.js
-  var l41 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a0d425f6.js
+  var l42 = {
     code: "it",
     week: {
       dow: 1,
@@ -25478,8 +25515,8 @@
     noEventsText: "Non ci sono eventi da visualizzare"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/1603e6d0.js
-  var l42 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3e4db729.js
+  var l43 = {
     code: "ja",
     prevText: "\u524D",
     nextText: "\u6B21",
@@ -25496,8 +25533,8 @@
     noEventsText: "\u8868\u793A\u3059\u308B\u4E88\u5B9A\u306F\u3042\u308A\u307E\u305B\u3093"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/252e9ac7.js
-  var l43 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/92596b28.js
+  var l44 = {
     code: "ka",
     week: {
       dow: 1,
@@ -25519,8 +25556,8 @@
     noEventsText: "\u10E6\u10DD\u10DC\u10D8\u10E1\u10EB\u10D8\u10D4\u10D1\u10D4\u10D1\u10D8 \u10D0\u10E0 \u10D0\u10E0\u10D8\u10E1"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/e3e2e4bc.js
-  var l44 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/65cbdc53.js
+  var l45 = {
     code: "kk",
     week: {
       dow: 1,
@@ -25543,8 +25580,8 @@
     noEventsText: "\u041A\u04E9\u0440\u0441\u0435\u0442\u0443 \u04AF\u0448\u0456\u043D \u043E\u049B\u0438\u0493\u0430\u043B\u0430\u0440 \u0436\u043E\u049B"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/91d714e4.js
-  var l45 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/854f0d57.js
+  var l46 = {
     code: "km",
     week: {
       dow: 1,
@@ -25565,8 +25602,8 @@
     noEventsText: "\u1782\u17D2\u1798\u17B6\u1793\u1796\u17D2\u179A\u17B9\u178F\u17D2\u178F\u17B7\u1780\u17B6\u179A\u178E\u17CD\u178F\u17D2\u179A\u17BC\u179C\u1794\u1784\u17D2\u17A0\u17B6\u1789"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/eb12ffd7.js
-  var l46 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ac05655e.js
+  var l47 = {
     code: "ko",
     prevText: "\uC774\uC804",
     nextText: "\uB2E4\uC74C",
@@ -25583,8 +25620,8 @@
     noEventsText: "\uC77C\uC815\uC774 \uC5C6\uC2B5\uB2C8\uB2E4"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ed111b60.js
-  var l47 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/985a1147.js
+  var l48 = {
     code: "ku",
     week: {
       dow: 6,
@@ -25606,8 +25643,8 @@
     noEventsText: "\u0647\u06CC\u0686 \u0695\u0648\u0648\u062F\u0627\u0648\u06CE\u0643 \u0646\u06CC\u06D5"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/4b069df5.js
-  var l48 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3fa1f9ba.js
+  var l49 = {
     code: "lb",
     week: {
       dow: 1,
@@ -25629,8 +25666,8 @@
     noEventsText: "Nee Evenementer ze affich\xE9ieren"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/98aa0f9f.js
-  var l49 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b2d0b3b2.js
+  var l50 = {
     code: "lt",
     week: {
       dow: 1,
@@ -25652,8 +25689,8 @@
     noEventsText: "N\u0117ra \u012Fvyki\u0173 rodyti"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/231b2088.js
-  var l50 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/460990df.js
+  var l51 = {
     code: "lv",
     week: {
       dow: 1,
@@ -25677,8 +25714,8 @@
     noEventsText: "Nav notikumu"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7783f561.js
-  var l51 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/0961ff16.js
+  var l52 = {
     code: "mk",
     prevText: "\u043F\u0440\u0435\u0442\u0445\u043E\u0434\u043D\u043E",
     nextText: "\u0441\u043B\u0435\u0434\u043D\u043E",
@@ -25696,8 +25733,8 @@
     noEventsText: "\u041D\u0435\u043C\u0430 \u043D\u0430\u0441\u0442\u0430\u043D\u0438 \u0437\u0430 \u043F\u0440\u0438\u043A\u0430\u0436\u0443\u0432\u0430\u045A\u0435"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/6bcc4442.js
-  var l52 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3ff668d9.js
+  var l53 = {
     code: "ms",
     week: {
       dow: 1,
@@ -25721,8 +25758,8 @@
     noEventsText: "Tiada peristiwa untuk dipaparkan"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3afe0c3a.js
-  var l53 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/83148c37.js
+  var l54 = {
     code: "nb",
     week: {
       dow: 1,
@@ -25751,8 +25788,8 @@
     }
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ee493988.js
-  var l54 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3b90e760.js
+  var l55 = {
     code: "ne",
     // code for nepal
     week: {
@@ -25774,8 +25811,8 @@
     noEventsText: "\u0926\u0947\u0916\u093E\u0909\u0928\u0915\u094B \u0932\u093E\u0917\u093F \u0915\u0941\u0928\u0948 \u0918\u091F\u0928\u093E\u0939\u0930\u0942 \u091B\u0948\u0928\u0928\u094D"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9e01cae7.js
-  var l55 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b420ed4d.js
+  var l56 = {
     code: "nl",
     week: {
       dow: 1,
@@ -25796,7 +25833,7 @@
     noEventsText: "Geen evenementen om te laten zien"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/7f98e44b.js
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/47465b70.js
   function unitLabel2(unitText) {
     return (unitText || "periode").toLocaleLowerCase("nn");
   }
@@ -25806,7 +25843,7 @@
     month: "Denne m\xE5naden",
     year: "I \xE5r"
   };
-  var l56 = {
+  var l57 = {
     code: "nn",
     week: {
       dow: 1,
@@ -25845,8 +25882,8 @@
     eventsHint: "Hendingar"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/d8aff20d.js
-  var l57 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ec782f15.js
+  var l58 = {
     code: "pl",
     week: {
       dow: 1,
@@ -25868,8 +25905,8 @@
     noEventsText: "Brak wydarze\u0144 do wy\u015Bwietlenia"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/21344588.js
-  var l58 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/6f43c163.js
+  var l59 = {
     code: "pt-br",
     prevText: "Anterior",
     nextText: "Pr\xF3ximo",
@@ -25903,8 +25940,8 @@
     eventsHint: "Eventos"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/e6ea8eef.js
-  var l59 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f0298a6f.js
+  var l60 = {
     code: "pt",
     week: {
       dow: 1,
@@ -25926,8 +25963,8 @@
     noEventsText: "N\xE3o h\xE1 eventos para mostrar"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/e06c9ff0.js
-  var l60 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/967da917.js
+  var l61 = {
     code: "ro",
     week: {
       dow: 1,
@@ -25951,8 +25988,8 @@
     noEventsText: "Nu exist\u0103 evenimente de afi\u0219at"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/be24a822.js
-  var l61 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/fe3d5bae.js
+  var l62 = {
     code: "ru",
     week: {
       dow: 1,
@@ -25976,8 +26013,8 @@
     noEventsText: "\u041D\u0435\u0442 \u0441\u043E\u0431\u044B\u0442\u0438\u0439 \u0434\u043B\u044F \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/21ae4032.js
-  var l62 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/50940159.js
+  var l63 = {
     code: "si-lk",
     week: {
       dow: 1,
@@ -25999,8 +26036,8 @@
     noEventsText: "\u0DB8\u0DD4\u0D9A\u0DD4\u0DAD\u0DCA \u0DB1\u0DD0\u0DAD"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/84466fc0.js
-  var l63 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9cb7245d.js
+  var l64 = {
     code: "sk",
     week: {
       dow: 1,
@@ -26024,8 +26061,8 @@
     noEventsText: "\u017Diadne akcie na zobrazenie"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8077a96d.js
-  var l64 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/febf754e.js
+  var l65 = {
     code: "sl",
     week: {
       dow: 1,
@@ -26046,8 +26083,8 @@
     noEventsText: "Ni dogodkov za prikaz"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/2e6b2d23.js
-  var l65 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/70909bb9.js
+  var l66 = {
     code: "sm",
     prevText: "Talu ai",
     nextText: "Mulimuli atu",
@@ -26062,8 +26099,8 @@
     noEventsText: "Leai ni mea na tutupu"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b2bd9c22.js
-  var l66 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/3c66edf8.js
+  var l67 = {
     code: "sq",
     week: {
       dow: 1,
@@ -26087,8 +26124,8 @@
     noEventsText: "Nuk ka evente p\xEBr t\xEB shfaqur"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/91b24338.js
-  var l67 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/0e07cca7.js
+  var l68 = {
     code: "sr-cyrl",
     week: {
       dow: 1,
@@ -26112,8 +26149,8 @@
     noEventsText: "\u041D\u0435\u043C\u0430 \u0434\u043E\u0433\u0430\u0452\u0430\u0458\u0430 \u0437\u0430 \u043F\u0440\u0438\u043A\u0430\u0437"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/ee263d0c.js
-  var l68 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/30f21f5b.js
+  var l69 = {
     code: "sr",
     week: {
       dow: 1,
@@ -26137,8 +26174,8 @@
     noEventsText: "N\u0435ma doga\u0111aja za prikaz"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8673d7cb.js
-  var l69 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/97de0449.js
+  var l70 = {
     code: "sv",
     week: {
       dow: 1,
@@ -26176,8 +26213,8 @@
     eventsHint: "H\xE4ndelser"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/b4facd36.js
-  var l70 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/05323953.js
+  var l71 = {
     code: "ta-in",
     week: {
       dow: 1,
@@ -26200,8 +26237,8 @@
     noEventsText: "\u0B95\u0BBE\u0BA3\u0BCD\u0BAA\u0BBF\u0B95\u0BCD\u0B95 \u0BA8\u0BBF\u0B95\u0BB4\u0BCD\u0BB5\u0BC1\u0B95\u0BB3\u0BCD \u0B87\u0BB2\u0BCD\u0BB2\u0BC8"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/13e5ac15.js
-  var l71 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/acdd95b4.js
+  var l72 = {
     code: "tg",
     week: {
       dow: 1,
@@ -26226,8 +26263,8 @@
     eventsHint: "\u0420\u04EF\u0439\u0434\u043E\u0434\u04B3\u043E"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/9ca0d6e1.js
-  var l72 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/8c26131c.js
+  var l73 = {
     code: "th",
     week: {
       dow: 1,
@@ -26250,8 +26287,8 @@
     noEventsText: "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E34\u0E08\u0E01\u0E23\u0E23\u0E21\u0E17\u0E35\u0E48\u0E08\u0E30\u0E41\u0E2A\u0E14\u0E07"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/e8fabd18.js
-  var l73 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/20720825.js
+  var l74 = {
     code: "tr",
     week: {
       dow: 1,
@@ -26273,8 +26310,8 @@
     noEventsText: "G\xF6sterilecek etkinlik yok"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f17b0fb2.js
-  var l74 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/d9497462.js
+  var l75 = {
     code: "ug",
     prevText: "\u0626\u0627\u0644\u062F\u0649\u0646\u0642\u0649",
     nextText: "\u0643\u06D0\u064A\u0649\u0646\u0643\u0649",
@@ -26287,8 +26324,8 @@
     allDayText: "\u067E\u06C8\u062A\u06C8\u0646 \u0643\u06C8\u0646"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/a9707292.js
-  var l75 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/cac6c3aa.js
+  var l76 = {
     code: "uk",
     week: {
       dow: 1,
@@ -26312,8 +26349,8 @@
     noEventsText: "\u041D\u0435\u043C\u0430\u0454 \u043F\u043E\u0434\u0456\u0439 \u0434\u043B\u044F \u0432\u0456\u0434\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u043D\u044F"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/41f30021.js
-  var l76 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/30f14653.js
+  var l77 = {
     code: "uz-cy",
     week: {
       dow: 1,
@@ -26335,8 +26372,8 @@
     noEventsText: "\u041A\u045E\u0440\u0441\u0430\u0442\u0438\u0448 \u0443\u0447\u0443\u043D \u0432\u043E\u049B\u0435\u0430\u043B\u0430\u0440 \u0439\u045E\u049B"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/75d26228.js
-  var l77 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/21cdd5c1.js
+  var l78 = {
     code: "uz",
     week: {
       dow: 1,
@@ -26359,8 +26396,8 @@
     noEventsText: "Ko'rsatish uchun voqealar yo'q"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/f26fddac.js
-  var l78 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/4e3ca4a3.js
+  var l79 = {
     code: "vi",
     week: {
       dow: 1,
@@ -26384,8 +26421,8 @@
     noEventsText: "Kh\xF4ng c\xF3 s\u1EF1 ki\u1EC7n \u0111\u1EC3 hi\u1EC3n th\u1ECB"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/2cfa23a2.js
-  var l79 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/84b3f526.js
+  var l80 = {
     code: "zh-cn",
     week: {
       // GB/T 7408-1994《数据元和交换格式·信息交换·日期和时间表示法》与ISO 8601:1988等效
@@ -26409,8 +26446,8 @@
     noEventsText: "\u6CA1\u6709\u4E8B\u4EF6\u663E\u793A"
   };
 
-  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/acf7b7fd.js
-  var l80 = {
+  // ns-hugo-imp:/home/runner/work/hugo-theme-component-ical/hugo-theme-component-ical/.github/exampleSite/node_modules/fullcalendar/chunks/071ecdab.js
+  var l81 = {
     code: "zh-tw",
     prevText: "\u4E0A\u500B",
     nextText: "\u4E0B\u500B",
@@ -26450,7 +26487,7 @@
     l20,
     l21,
     l222,
-    l23,
+    RAW_EN_LOCALE,
     l24,
     l25,
     l26,
@@ -26507,7 +26544,8 @@
     l77,
     l78,
     l79,
-    l80
+    l80,
+    l81
   ];
 
   // node_modules/rrule/dist/esm/weekday.js
@@ -26539,10 +26577,10 @@
         return this.weekday === other.weekday && this.n === other.n;
       };
       Weekday2.prototype.toString = function() {
-        var s2 = ALL_WEEKDAYS[this.weekday];
+        var s3 = ALL_WEEKDAYS[this.weekday];
         if (this.n)
-          s2 = (this.n > 0 ? "+" : "") + String(this.n) + s2;
-        return s2;
+          s3 = (this.n > 0 ? "+" : "") + String(this.n) + s3;
+        return s3;
       };
       Weekday2.prototype.getJsWeekday = function() {
         return this.weekday === 6 ? 0 : this.weekday + 1;
@@ -26571,19 +26609,19 @@
       start = 0;
     }
     var rang = [];
-    for (var i3 = start; i3 < end; i3++)
-      rang.push(i3);
+    for (var i2 = start; i2 < end; i2++)
+      rang.push(i2);
     return rang;
   };
   var repeat = function(value, times) {
-    var i3 = 0;
+    var i2 = 0;
     var array = [];
     if (isArray(value)) {
-      for (; i3 < times; i3++)
-        array[i3] = [].concat(value);
+      for (; i2 < times; i2++)
+        array[i2] = [].concat(value);
     } else {
-      for (; i3 < times; i3++)
-        array[i3] = value;
+      for (; i2 < times; i2++)
+        array[i2] = value;
     }
     return array;
   };
@@ -26612,12 +26650,12 @@
     var splits = str.split(sep);
     return num ? splits.slice(0, num).concat([splits.slice(num).join(sep)]) : splits;
   };
-  var pymod = function(a3, b2) {
-    var r3 = a3 % b2;
+  var pymod = function(a4, b2) {
+    var r3 = a4 % b2;
     return r3 * b2 < 0 ? r3 + b2 : r3;
   };
-  var divmod = function(a3, b2) {
-    return { div: Math.floor(a3 / b2), mod: pymod(a3, b2) };
+  var divmod = function(a4, b2) {
+    return { div: Math.floor(a4 / b2), mod: pymod(a4, b2) };
   };
   var empty = function(obj) {
     return !isPresent(obj) || obj.length === 0;
@@ -26630,17 +26668,17 @@
   };
 
   // node_modules/rrule/dist/esm/dateutil.js
-  var datetime = function(y3, m3, d3, h3, i3, s2) {
+  var datetime = function(y3, m2, d3, h3, i2, s3) {
     if (h3 === void 0) {
       h3 = 0;
     }
-    if (i3 === void 0) {
-      i3 = 0;
+    if (i2 === void 0) {
+      i2 = 0;
     }
-    if (s2 === void 0) {
-      s2 = 0;
+    if (s3 === void 0) {
+      s3 = 0;
     }
-    return new Date(Date.UTC(y3, m3 - 1, d3, h3, i3, s2));
+    return new Date(Date.UTC(y3, m2 - 1, d3, h3, i2, s3));
   };
   var MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var ONE_DAY = 1e3 * 60 * 60 * 24;
@@ -26689,14 +26727,14 @@
   };
   var cloneDates = function(dates) {
     var clones = [];
-    for (var i3 = 0; i3 < dates.length; i3++) {
-      clones.push(clone2(dates[i3]));
+    for (var i2 = 0; i2 < dates.length; i2++) {
+      clones.push(clone2(dates[i2]));
     }
     return clones;
   };
   var sort = function(dates) {
-    dates.sort(function(a3, b2) {
-      return a3.getTime() - b2.getTime();
+    dates.sort(function(a4, b2) {
+      return a4.getTime() - b2.getTime();
     });
   };
   var timeToUntilString = function(time, utc) {
@@ -26818,19 +26856,19 @@
   }
   var __assign = function() {
     __assign = Object.assign || function __assign2(t3) {
-      for (var s2, i3 = 1, n2 = arguments.length; i3 < n2; i3++) {
-        s2 = arguments[i3];
-        for (var p3 in s2) if (Object.prototype.hasOwnProperty.call(s2, p3)) t3[p3] = s2[p3];
+      for (var s3, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
+        s3 = arguments[i2];
+        for (var p3 in s3) if (Object.prototype.hasOwnProperty.call(s3, p3)) t3[p3] = s3[p3];
       }
       return t3;
     };
     return __assign.apply(this, arguments);
   };
   function __spreadArray(to, from, pack) {
-    if (pack || arguments.length === 2) for (var i3 = 0, l81 = from.length, ar; i3 < l81; i3++) {
-      if (ar || !(i3 in from)) {
-        if (!ar) ar = Array.prototype.slice.call(from, 0, i3);
-        ar[i3] = from[i3];
+    if (pack || arguments.length === 2) for (var i2 = 0, l23 = from.length, ar; i2 < l23; i2++) {
+      if (ar || !(i2 in from)) {
+        if (!ar) ar = Array.prototype.slice.call(from, 0, i2);
+        ar[i2] = from[i2];
       }
     }
     return to.concat(ar || Array.prototype.slice.call(from));
@@ -26963,11 +27001,11 @@
         if (this.origOptions.bymonthday) {
           var bymonthday = [].concat(this.options.bymonthday);
           var bynmonthday = [].concat(this.options.bynmonthday);
-          bymonthday.sort(function(a3, b2) {
-            return a3 - b2;
+          bymonthday.sort(function(a4, b2) {
+            return a4 - b2;
           });
-          bynmonthday.sort(function(a3, b2) {
-            return b2 - a3;
+          bynmonthday.sort(function(a4, b2) {
+            return b2 - a4;
           });
           this.bymonthday = bymonthday.concat(bynmonthday);
           if (!this.bymonthday.length)
@@ -26986,8 +27024,8 @@
             isWeekdays: days.indexOf("MO") !== -1 && days.indexOf("TU") !== -1 && days.indexOf("WE") !== -1 && days.indexOf("TH") !== -1 && days.indexOf("FR") !== -1 && days.indexOf("SA") === -1 && days.indexOf("SU") === -1,
             isEveryDay: days.indexOf("MO") !== -1 && days.indexOf("TU") !== -1 && days.indexOf("WE") !== -1 && days.indexOf("TH") !== -1 && days.indexOf("FR") !== -1 && days.indexOf("SA") !== -1 && days.indexOf("SU") !== -1
           };
-          var sortWeekDays = function(a3, b2) {
-            return a3.weekday - b2.weekday;
+          var sortWeekDays = function(a4, b2) {
+            return a4.weekday - b2.weekday;
           };
           this.byweekday.allWeeks.sort(sortWeekDays);
           this.byweekday.someWeeks.sort(sortWeekDays);
@@ -27200,8 +27238,8 @@
         }
         return n2 < 0 ? nth + " " + gettext("last") : nth;
       };
-      ToText2.prototype.monthtext = function(m3) {
-        return this.language.monthNames[m3 - 1];
+      ToText2.prototype.monthtext = function(m2) {
+        return this.language.monthNames[m2 - 1];
       };
       ToText2.prototype.weekdaytext = function(wday) {
         var weekday = isNumber(wday) ? (wday + 1) % 7 : wday.getJsWeekday();
@@ -27210,9 +27248,9 @@
       ToText2.prototype.plural = function(n2) {
         return n2 % 100 !== 1;
       };
-      ToText2.prototype.add = function(s2) {
+      ToText2.prototype.add = function(s3) {
         this.text.push(" ");
-        this.text.push(s2);
+        this.text.push(s3);
         return this;
       };
       ToText2.prototype.list = function(arr, callback, finalDelim, delim) {
@@ -27225,20 +27263,20 @@
         }
         var delimJoin = function(array, delimiter, finalDelimiter) {
           var list = "";
-          for (var i3 = 0; i3 < array.length; i3++) {
-            if (i3 !== 0) {
-              if (i3 === array.length - 1) {
+          for (var i2 = 0; i2 < array.length; i2++) {
+            if (i2 !== 0) {
+              if (i2 === array.length - 1) {
                 list += " " + finalDelimiter + " ";
               } else {
                 list += delimiter + " ";
               }
             }
-            list += array[i3];
+            list += array[i2];
           }
           return list;
         };
-        callback = callback || function(o2) {
-          return o2.toString();
+        callback = callback || function(o3) {
+          return o3.toString();
         };
         var realCallback = function(arg) {
           return callback && callback.call(_this, arg);
@@ -27444,11 +27482,11 @@
           while (ttr.accept("comma")) {
             if (ttr.isDone())
               throw new Error("Unexpected end");
-            var m3 = decodeM();
-            if (!m3) {
+            var m2 = decodeM();
+            if (!m2) {
               throw new Error("Unexpected symbol " + ttr.symbol + ", expected month");
             }
-            options.bymonth.push(m3);
+            options.bymonth.push(m2);
             ttr.nextSymbol();
           }
           ON();
@@ -27459,14 +27497,14 @@
       }
     }
     function ON() {
-      var on2 = ttr.accept("on");
+      var on = ttr.accept("on");
       var the = ttr.accept("the");
-      if (!(on2 || the))
+      if (!(on || the))
         return;
       do {
         var nth = decodeNTH();
         var wkd = decodeWKD();
-        var m3 = decodeM();
+        var m2 = decodeM();
         if (nth) {
           if (wkd) {
             ttr.nextSymbol();
@@ -27503,11 +27541,11 @@
             }
             options.byweekno.push(parseInt(n2[0], 10));
           }
-        } else if (m3) {
+        } else if (m2) {
           ttr.nextSymbol();
           if (!options.bymonth)
             options.bymonth = [];
-          options.bymonth.push(m3);
+          options.bymonth.push(m2);
         } else {
           return;
         }
@@ -27883,8 +27921,8 @@
     if (isPresent(opts.bysetpos)) {
       if (isNumber(opts.bysetpos))
         opts.bysetpos = [opts.bysetpos];
-      for (var i3 = 0; i3 < opts.bysetpos.length; i3++) {
-        var v3 = opts.bysetpos[i3];
+      for (var i2 = 0; i2 < opts.bysetpos.length; i2++) {
+        var v3 = opts.bysetpos[i2];
         if (v3 === 0 || !(v3 >= -366 && v3 <= 366)) {
           throw new Error("bysetpos must be between 1 and 366, or between -366 and -1");
         }
@@ -27917,8 +27955,8 @@
     } else if (isArray(opts.bymonthday)) {
       var bymonthday = [];
       var bynmonthday = [];
-      for (var i3 = 0; i3 < opts.bymonthday.length; i3++) {
-        var v3 = opts.bymonthday[i3];
+      for (var i2 = 0; i2 < opts.bymonthday.length; i2++) {
+        var v3 = opts.bymonthday[i2];
         if (v3 > 0) {
           bymonthday.push(v3);
         } else if (v3 < 0) {
@@ -27956,8 +27994,8 @@
     } else {
       var byweekday = [];
       var bynweekday = [];
-      for (var i3 = 0; i3 < opts.byweekday.length; i3++) {
-        var wday = opts.byweekday[i3];
+      for (var i2 = 0; i2 < opts.byweekday.length; i2++) {
+        var wday = opts.byweekday[i2];
         if (isNumber(wday)) {
           byweekday.push(wday);
           continue;
@@ -28009,8 +28047,8 @@
 
   // node_modules/rrule/dist/esm/parsestring.js
   function parseString2(rfcString) {
-    var options = rfcString.split("\n").map(parseLine).filter(function(x3) {
-      return x3 !== null;
+    var options = rfcString.split("\n").map(parseLine).filter(function(x4) {
+      return x4 !== null;
     });
     return __assign(__assign({}, options[0]), options[1]);
   }
@@ -28169,13 +28207,13 @@
     var dtstart = "";
     var keys = Object.keys(options);
     var defaultKeys2 = Object.keys(DEFAULT_OPTIONS);
-    for (var i3 = 0; i3 < keys.length; i3++) {
-      if (keys[i3] === "tzid")
+    for (var i2 = 0; i2 < keys.length; i2++) {
+      if (keys[i2] === "tzid")
         continue;
-      if (!includes(defaultKeys2, keys[i3]))
+      if (!includes(defaultKeys2, keys[i2]))
         continue;
-      var key = keys[i3].toUpperCase();
-      var value = options[keys[i3]];
+      var key = keys[i2].toUpperCase();
+      var value = options[keys[i2]];
       var outValue = "";
       if (!isPresent(value) || isArray(value) && !value.length)
         continue;
@@ -28211,8 +28249,8 @@
         default:
           if (isArray(value)) {
             var strValues = [];
-            for (var j4 = 0; j4 < value.length; j4++) {
-              strValues[j4] = String(value[j4]);
+            for (var j3 = 0; j3 < value.length; j3++) {
+              strValues[j3] = String(value[j3]);
             }
             outValue = strValues.toString();
           } else {
@@ -28231,8 +28269,8 @@
     if (rules !== "") {
       ruleString = "RRULE:".concat(rules);
     }
-    return [dtstart, ruleString].filter(function(x3) {
-      return !!x3;
+    return [dtstart, ruleString].filter(function(x4) {
+      return !!x4;
     }).join("\n");
   }
   function buildDtstart(dtstart, tzid) {
@@ -28249,8 +28287,8 @@
         return false;
       if (left.length !== right.length)
         return false;
-      return left.every(function(date, i3) {
-        return date.getTime() === right[i3].getTime();
+      return left.every(function(date, i2) {
+        return date.getTime() === right[i2].getTime();
       });
     }
     if (left instanceof Date) {
@@ -28282,8 +28320,8 @@
         var cached = false;
         var argsKeys = args ? Object.keys(args) : [];
         var findCacheDiff = function(item2) {
-          for (var i4 = 0; i4 < argsKeys.length; i4++) {
-            var key = argsKeys[i4];
+          for (var i3 = 0; i3 < argsKeys.length; i3++) {
+            var key = argsKeys[i3];
             if (!argsMatch(args[key], item2[key])) {
               return true;
             }
@@ -28294,8 +28332,8 @@
         if (what === "all") {
           cached = this.all;
         } else if (isArray(cachedObject)) {
-          for (var i3 = 0; i3 < cachedObject.length; i3++) {
-            var item = cachedObject[i3];
+          for (var i2 = 0; i2 < cachedObject.length; i2++) {
+            var item = cachedObject[i2];
             if (argsKeys.length && findCacheDiff(item))
               continue;
             cached = item._value;
@@ -28304,8 +28342,8 @@
         }
         if (!cached && this.all) {
           var iterResult = new iterresult_default(what, args);
-          for (var i3 = 0; i3 < this.all.length; i3++) {
-            if (!iterResult.accept(this.all[i3]))
+          for (var i2 = 0; i2 < this.all.length; i2++) {
+            if (!iterResult.accept(this.all[i2]))
               break;
           }
           cached = iterResult.getValue();
@@ -28336,7 +28374,7 @@
   var M365RANGE = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365];
   var WDAYMASK = (function() {
     var wdaymask = [];
-    for (var i3 = 0; i3 < 55; i3++)
+    for (var i2 = 0; i2 < 55; i2++)
       wdaymask = wdaymask.concat(range(7));
     return wdaymask;
   })();
@@ -28365,39 +28403,39 @@
     var div = Math.floor(wyearlen / 7);
     var mod = pymod(wyearlen, 7);
     var numweeks = Math.floor(div + mod / 4);
-    for (var j4 = 0; j4 < options.byweekno.length; j4++) {
-      var n2 = options.byweekno[j4];
+    for (var j3 = 0; j3 < options.byweekno.length; j3++) {
+      var n2 = options.byweekno[j3];
       if (n2 < 0) {
         n2 += numweeks + 1;
       }
       if (!(n2 > 0 && n2 <= numweeks)) {
         continue;
       }
-      var i3 = void 0;
+      var i2 = void 0;
       if (n2 > 1) {
-        i3 = no1wkst + (n2 - 1) * 7;
+        i2 = no1wkst + (n2 - 1) * 7;
         if (no1wkst !== firstwkst) {
-          i3 -= 7 - firstwkst;
+          i2 -= 7 - firstwkst;
         }
       } else {
-        i3 = no1wkst;
+        i2 = no1wkst;
       }
       for (var k3 = 0; k3 < 7; k3++) {
-        result.wnomask[i3] = 1;
-        i3++;
-        if (result.wdaymask[i3] === options.wkst)
+        result.wnomask[i2] = 1;
+        i2++;
+        if (result.wdaymask[i2] === options.wkst)
           break;
       }
     }
     if (includes(options.byweekno, 1)) {
-      var i3 = no1wkst + numweeks * 7;
+      var i2 = no1wkst + numweeks * 7;
       if (no1wkst !== firstwkst)
-        i3 -= 7 - firstwkst;
-      if (i3 < yearlen) {
-        for (var j4 = 0; j4 < 7; j4++) {
-          result.wnomask[i3] = 1;
-          i3 += 1;
-          if (result.wdaymask[i3] === options.wkst)
+        i2 -= 7 - firstwkst;
+      if (i2 < yearlen) {
+        for (var j3 = 0; j3 < 7; j3++) {
+          result.wnomask[i2] = 1;
+          i2 += 1;
+          if (result.wdaymask[i2] === options.wkst)
             break;
         }
       }
@@ -28420,8 +28458,8 @@
         lnumweeks = -1;
       }
       if (includes(options.byweekno, lnumweeks)) {
-        for (var i3 = 0; i3 < no1wkst; i3++)
-          result.wnomask[i3] = 1;
+        for (var i2 = 0; i2 < no1wkst; i2++)
+          result.wnomask[i2] = 1;
       }
     }
     return result;
@@ -28460,8 +28498,8 @@
       if (empty(options.bymonth)) {
         ranges = [[0, yearlen]];
       } else {
-        for (var j4 = 0; j4 < options.bymonth.length; j4++) {
-          month = options.bymonth[j4];
+        for (var j3 = 0; j3 < options.bymonth.length; j3++) {
+          month = options.bymonth[j3];
           ranges.push(mrange.slice(month - 1, month + 1));
         }
       }
@@ -28472,22 +28510,22 @@
       return result;
     }
     result.nwdaymask = repeat(0, yearlen);
-    for (var j4 = 0; j4 < ranges.length; j4++) {
-      var rang = ranges[j4];
+    for (var j3 = 0; j3 < ranges.length; j3++) {
+      var rang = ranges[j3];
       var first = rang[0];
       var last = rang[1] - 1;
       for (var k3 = 0; k3 < options.bynweekday.length; k3++) {
-        var i3 = void 0;
+        var i2 = void 0;
         var _a = options.bynweekday[k3], wday = _a[0], n2 = _a[1];
         if (n2 < 0) {
-          i3 = last + (n2 + 1) * 7;
-          i3 -= pymod(wdaymask[i3] - wday, 7);
+          i2 = last + (n2 + 1) * 7;
+          i2 -= pymod(wdaymask[i2] - wday, 7);
         } else {
-          i3 = first + (n2 - 1) * 7;
-          i3 += pymod(7 - wdaymask[i3] + wday, 7);
+          i2 = first + (n2 - 1) * 7;
+          i2 += pymod(7 - wdaymask[i2] + wday, 7);
         }
-        if (first <= i3 && i3 <= last)
-          result.nwdaymask[i3] = 1;
+        if (first <= i2 && i2 <= last)
+          result.nwdaymask[i2] = 1;
       }
     }
     return result;
@@ -28498,20 +28536,20 @@
     if (offset3 === void 0) {
       offset3 = 0;
     }
-    var a3 = y3 % 19;
+    var a4 = y3 % 19;
     var b2 = Math.floor(y3 / 100);
     var c3 = y3 % 100;
     var d3 = Math.floor(b2 / 4);
     var e3 = b2 % 4;
     var f4 = Math.floor((b2 + 8) / 25);
-    var g4 = Math.floor((b2 - f4 + 1) / 3);
-    var h3 = Math.floor(19 * a3 + b2 - d3 - g4 + 15) % 30;
-    var i3 = Math.floor(c3 / 4);
+    var g3 = Math.floor((b2 - f4 + 1) / 3);
+    var h3 = Math.floor(19 * a4 + b2 - d3 - g3 + 15) % 30;
+    var i2 = Math.floor(c3 / 4);
     var k3 = c3 % 4;
-    var l81 = Math.floor(32 + 2 * e3 + 2 * i3 - h3 - k3) % 7;
-    var m3 = Math.floor((a3 + 11 * h3 + 22 * l81) / 451);
-    var month = Math.floor((h3 + l81 - 7 * m3 + 114) / 31);
-    var day = (h3 + l81 - 7 * m3 + 114) % 31 + 1;
+    var l23 = Math.floor(32 + 2 * e3 + 2 * i2 - h3 - k3) % 7;
+    var m2 = Math.floor((a4 + 11 * h3 + 22 * l23) / 451);
+    var month = Math.floor((h3 + l23 - 7 * m2 + 114) / 31);
+    var day = (h3 + l23 - 7 * m2 + 114) % 31 + 1;
     var date = Date.UTC(y3, month - 1, day + offset3);
     var yearStart = Date.UTC(y3, 0, 1);
     return [Math.ceil((date - yearStart) / (1e3 * 60 * 60 * 24))];
@@ -28628,27 +28666,27 @@
         var start = this.mrange[month - 1];
         var end = this.mrange[month];
         var set = repeat(null, this.yearlen);
-        for (var i3 = start; i3 < end; i3++)
-          set[i3] = i3;
+        for (var i2 = start; i2 < end; i2++)
+          set[i2] = i2;
         return [set, start, end];
       };
       Iterinfo2.prototype.wdayset = function(year, month, day) {
         var set = repeat(null, this.yearlen + 7);
-        var i3 = toOrdinal(datetime(year, month, day)) - this.yearordinal;
-        var start = i3;
-        for (var j4 = 0; j4 < 7; j4++) {
-          set[i3] = i3;
-          ++i3;
-          if (this.wdaymask[i3] === this.options.wkst)
+        var i2 = toOrdinal(datetime(year, month, day)) - this.yearordinal;
+        var start = i2;
+        for (var j3 = 0; j3 < 7; j3++) {
+          set[i2] = i2;
+          ++i2;
+          if (this.wdaymask[i2] === this.options.wkst)
             break;
         }
-        return [set, start, i3];
+        return [set, start, i2];
       };
       Iterinfo2.prototype.ddayset = function(year, month, day) {
         var set = repeat(null, this.yearlen);
-        var i3 = toOrdinal(datetime(year, month, day)) - this.yearordinal;
-        set[i3] = i3;
-        return [set, i3, i3 + 1];
+        var i2 = toOrdinal(datetime(year, month, day)) - this.yearordinal;
+        set[i2] = i2;
+        return [set, i2, i2 + 1];
       };
       Iterinfo2.prototype.htimeset = function(hour, _3, second, millisecond) {
         var _this = this;
@@ -28701,10 +28739,10 @@
   // node_modules/rrule/dist/esm/iter/poslist.js
   function buildPoslist(bysetpos, timeset, start, end, ii, dayset) {
     var poslist = [];
-    for (var j4 = 0; j4 < bysetpos.length; j4++) {
+    for (var j3 = 0; j3 < bysetpos.length; j3++) {
       var daypos = void 0;
       var timepos = void 0;
-      var pos = bysetpos[j4];
+      var pos = bysetpos[j3];
       if (pos < 0) {
         daypos = Math.floor(pos / timeset.length);
         timepos = pymod(pos, timeset.length);
@@ -28719,14 +28757,14 @@
           continue;
         tmp.push(val);
       }
-      var i3 = void 0;
+      var i2 = void 0;
       if (daypos < 0) {
-        i3 = tmp.slice(daypos)[0];
+        i2 = tmp.slice(daypos)[0];
       } else {
-        i3 = tmp[daypos];
+        i2 = tmp[daypos];
       }
       var time = timeset[timepos];
-      var date = fromOrdinal(ii.yearordinal + i3);
+      var date = fromOrdinal(ii.yearordinal + i2);
       var res = combine(date, time);
       if (!includes(poslist, res))
         poslist.push(res);
@@ -28751,8 +28789,8 @@
       var filtered = removeFilteredDays(dayset, start, end, ii, options);
       if (notEmpty(bysetpos)) {
         var poslist = buildPoslist(bysetpos, timeset, start, end, ii, dayset);
-        for (var j4 = 0; j4 < poslist.length; j4++) {
-          var res = poslist[j4];
+        for (var j3 = 0; j3 < poslist.length; j3++) {
+          var res = poslist[j3];
           if (until && res > until) {
             return emitResult(iterResult);
           }
@@ -28770,8 +28808,8 @@
           }
         }
       } else {
-        for (var j4 = start; j4 < end; j4++) {
-          var currentDay = dayset[j4];
+        for (var j3 = start; j3 < end; j3++) {
+          var currentDay = dayset[j3];
           if (!isPresent(currentDay)) {
             continue;
           }
@@ -29056,8 +29094,8 @@
         return true;
       };
     }
-    for (var i3 = 0; i3 < _rdate.length; i3++) {
-      var zonedDate = new DateWithZone(_rdate[i3], tzid).rezonedDate();
+    for (var i2 = 0; i2 < _rdate.length; i2++) {
+      var zonedDate = new DateWithZone(_rdate[i2], tzid).rezonedDate();
       if (!iterResult.accept(new Date(zonedDate.getTime())))
         break;
     }
@@ -29087,15 +29125,15 @@
     compatible: false,
     tzid: null
   };
-  function parseInput(s2, options) {
+  function parseInput(s3, options) {
     var rrulevals = [];
     var rdatevals = [];
     var exrulevals = [];
     var exdatevals = [];
-    var parsedDtstart = parseDtstart(s2);
+    var parsedDtstart = parseDtstart(s3);
     var dtstart = parsedDtstart.dtstart;
     var tzid = parsedDtstart.tzid;
-    var lines = splitIntoLines(s2, options.unfold);
+    var lines = splitIntoLines(s3, options.unfold);
     lines.forEach(function(line) {
       var _a;
       if (!line)
@@ -29139,8 +29177,8 @@
       exdatevals
     };
   }
-  function buildRule(s2, options) {
-    var _a = parseInput(s2, options), rrulevals = _a.rrulevals, rdatevals = _a.rdatevals, exrulevals = _a.exrulevals, exdatevals = _a.exdatevals, dtstart = _a.dtstart, tzid = _a.tzid;
+  function buildRule(s3, options) {
+    var _a = parseInput(s3, options), rrulevals = _a.rrulevals, rdatevals = _a.rdatevals, exrulevals = _a.exrulevals, exdatevals = _a.exdatevals, dtstart = _a.dtstart, tzid = _a.tzid;
     var noCache = options.cache === false;
     if (options.compatible) {
       options.forceset = true;
@@ -29169,11 +29207,11 @@
     var val = rrulevals[0] || {};
     return new RRule(groomRruleOptions(val, val.dtstart || options.dtstart || dtstart, val.tzid || options.tzid || tzid), noCache);
   }
-  function rrulestr(s2, options) {
+  function rrulestr(s3, options) {
     if (options === void 0) {
       options = {};
     }
-    return buildRule(s2, initializeOptions2(options));
+    return buildRule(s3, initializeOptions2(options));
   }
   function groomRruleOptions(val, dtstart, tzid) {
     return __assign(__assign({}, val), { dtstart, tzid });
@@ -29215,27 +29253,27 @@
       value
     };
   }
-  function splitIntoLines(s2, unfold) {
+  function splitIntoLines(s3, unfold) {
     if (unfold === void 0) {
       unfold = false;
     }
-    s2 = s2 && s2.trim();
-    if (!s2)
+    s3 = s3 && s3.trim();
+    if (!s3)
       throw new Error("Invalid empty string");
     if (!unfold) {
-      return s2.split(/\s/);
+      return s3.split(/\s/);
     }
-    var lines = s2.split("\n");
-    var i3 = 0;
-    while (i3 < lines.length) {
-      var line = lines[i3] = lines[i3].replace(/\s+$/g, "");
+    var lines = s3.split("\n");
+    var i2 = 0;
+    while (i2 < lines.length) {
+      var line = lines[i2] = lines[i2].replace(/\s+$/g, "");
       if (!line) {
-        lines.splice(i3, 1);
-      } else if (i3 > 0 && line[0] === " ") {
-        lines[i3 - 1] += line.slice(1);
-        lines.splice(i3, 1);
+        lines.splice(i2, 1);
+      } else if (i2 > 0 && line[0] === " ") {
+        lines[i2 - 1] += line.slice(1);
+        lines.splice(i2, 1);
       } else {
-        i3 += 1;
+        i2 += 1;
       }
     }
     return lines;
@@ -29264,8 +29302,8 @@
       if (_this["_".concat(fieldName)] !== void 0) {
         return _this["_".concat(fieldName)];
       }
-      for (var i3 = 0; i3 < _this._rrule.length; i3++) {
-        var field_1 = _this._rrule[i3].origOptions[fieldName];
+      for (var i2 = 0; i2 < _this._rrule.length; i2++) {
+        var field_1 = _this._rrule[i2].origOptions[fieldName];
         if (field_1) {
           return field_1;
         }
