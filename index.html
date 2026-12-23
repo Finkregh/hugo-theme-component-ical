@@ -25,7 +25,7 @@
   
   <meta name="robots" content="noindex,nofollow">
   
-	<meta name="generator" content="Hugo 0.172.3">
+	<meta name="generator" content="Hugo 0.173.0">
 </head>
 <body>
 
@@ -215,12 +215,12 @@
 <p>This demo site shows regular pages (Articles) as well as pages with ical data (Events).</p>
 <p>It uses <a href="https://github.com/foundata/hugo-theme-dev">hugo-theme-dev</a> in combination with the ical component.</p>
 <p>The only change required was to copy the <code>baseof.html</code> <a href="https://github.com/foundata/hugo-theme-dev/blob/v1.0.0/layouts/baseof.html">from the theme</a> into <a href="https://github.com/Finkregh/hugo-theme-component-ical/blob/main/.github/exampleSite/layouts/_default/baseof.html">this site</a> and add the javascript part to show the ical files on the site:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span>  <span style="color:#75715e">&lt;!-- Start calendar javascript --&gt;</span>
-</span></span><span style="display:flex;"><span>    {{ if and (.OutputFormats.Get &#34;Calendar&#34;) (eq .Type &#34;events&#34;) }}
-</span></span><span style="display:flex;"><span>    &lt;<span style="color:#f92672">meta</span> <span style="color:#a6e22e">http-equiv</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Content-Security-Policy&#34;</span> <span style="color:#a6e22e">content</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;font-src data:&#34;</span> /&gt;
-</span></span><span style="display:flex;"><span>    {{ partial &#34;events/javascript.html&#34; . }}
-</span></span><span style="display:flex;"><span>    {{ end }}
-</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;!-- End calendar javascript --&gt;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-html" data-lang="html"><span style="display:flex"><span>  <span style="color:#75715e">&lt;!-- Start calendar javascript --&gt;</span>
+</span></span><span style="display:flex"><span>    {{ if and (.OutputFormats.Get &#34;Calendar&#34;) (eq .Type &#34;events&#34;) }}
+</span></span><span style="display:flex"><span>    &lt;<span style="color:#f92672">meta</span> <span style="color:#a6e22e">http-equiv</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Content-Security-Policy&#34;</span> <span style="color:#a6e22e">content</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;font-src data:&#34;</span> /&gt;
+</span></span><span style="display:flex"><span>    {{ partial &#34;events/javascript.html&#34; . }}
+</span></span><span style="display:flex"><span>    {{ end }}
+</span></span><span style="display:flex"><span><span style="color:#75715e">&lt;!-- End calendar javascript --&gt;</span>
 </span></span></code></pre></div><p>Debugging has been enabled in hugo-theme-dev, which is the big part in the end of each page. It is not relevant to the ical component, but might be helpful to understand the underlying mechanisms.</p>
 
   <!-- _partials/pageContent.html: end -->
@@ -237,7 +237,7 @@
       Debug dump of <code>.Page</code> (page object in the template context):
       <pre>{
   &#34;Date&#34;: &#34;0001-01-01T00:00:00Z&#34;,
-  &#34;Lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;Lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;PublishDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;ExpiryDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;BundleType&#34;: &#34;branch&#34;,
@@ -280,7 +280,7 @@
   &#34;Params&#34;: {
     &#34;draft&#34;: false,
     &#34;iscjklanguage&#34;: false,
-    &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+    &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
     &#34;title&#34;: &#34;Demo Page for ical events from hugo front matter&#34;
   }
 }</pre>
@@ -289,7 +289,7 @@
       <pre>{
   &#34;draft&#34;: false,
   &#34;iscjklanguage&#34;: false,
-  &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;title&#34;: &#34;Demo Page for ical events from hugo front matter&#34;
 }</pre>
 

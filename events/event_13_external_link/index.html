@@ -204,16 +204,16 @@
 <li><strong>Ticketing systems</strong> like Eventbrite</li>
 </ul>
 <h2 id="front-matter">Front Matter</h2>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">title</span>: <span style="color:#e6db74">&#34;Hugo Conference 2026&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">startDate</span>: <span style="color:#e6db74">&#34;2026-09-15T09:00:00&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">endDate</span>: <span style="color:#e6db74">&#34;2026-09-15T17:00:00&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">where</span>: <span style="color:#e6db74">&#34;Virtual Conference&#34;</span>  <span style="color:#75715e"># Use &#39;where&#39;, not &#39;location&#39;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">orga</span>: <span style="color:#e6db74">&#34;Hugo Community&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">orgaEmail</span>: <span style="color:#e6db74">&#34;contact@gohugo.io&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">externalUrl</span>: <span style="color:#e6db74">&#34;https://gohugo.io/conference/2026/&#34;</span>  <span style="color:#75715e"># External link</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-yaml" data-lang="yaml"><span style="display:flex"><span><span style="color:#f92672">title</span>: <span style="color:#e6db74">&#34;Hugo Conference 2026&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">startDate</span>: <span style="color:#e6db74">&#34;2026-09-15T09:00:00&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">endDate</span>: <span style="color:#e6db74">&#34;2026-09-15T17:00:00&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">where</span>: <span style="color:#e6db74">&#34;Virtual Conference&#34;</span>  <span style="color:#75715e"># Use &#39;where&#39;, not &#39;location&#39;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">orga</span>: <span style="color:#e6db74">&#34;Hugo Community&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">orgaEmail</span>: <span style="color:#e6db74">&#34;contact@gohugo.io&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">externalUrl</span>: <span style="color:#e6db74">&#34;https://gohugo.io/conference/2026/&#34;</span>  <span style="color:#75715e"># External link</span>
 </span></span></code></pre></div><h2 id="implementation">Implementation</h2>
 <p>The URL property in the iCalendar template uses:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#e6db74">&#34;url&#34;</span>: (<span style="color:#a6e22e">or</span> .<span style="color:#a6e22e">Params</span>.<span style="color:#a6e22e">externalUrl</span> ((.<span style="color:#a6e22e">OutputFormats</span>.<span style="color:#a6e22e">Get</span> <span style="color:#e6db74">&#34;HTML&#34;</span>).<span style="color:#a6e22e">Permalink</span>))
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-go" data-lang="go"><span style="display:flex"><span><span style="color:#e6db74">&#34;url&#34;</span>: (<span style="color:#a6e22e">or</span> .<span style="color:#a6e22e">Params</span>.<span style="color:#a6e22e">externalUrl</span> ((.<span style="color:#a6e22e">OutputFormats</span>.<span style="color:#a6e22e">Get</span> <span style="color:#e6db74">&#34;HTML&#34;</span>).<span style="color:#a6e22e">Permalink</span>))
 </span></span></code></pre></div><p>This means:</p>
 <ol>
 <li>If <code>externalUrl</code> is specified → use external URL</li>
@@ -370,7 +370,7 @@
       Debug dump of <code>.Page</code> (page object in the template context):
       <pre>{
   &#34;Date&#34;: &#34;0001-01-01T00:00:00Z&#34;,
-  &#34;Lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;Lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;PublishDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;ExpiryDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;BundleType&#34;: &#34;&#34;,
@@ -415,7 +415,7 @@
     &#34;enddate&#34;: &#34;2026-09-15T17:00:00&#34;,
     &#34;externalurl&#34;: &#34;https://gohugo.io/conference/2026/&#34;,
     &#34;iscjklanguage&#34;: false,
-    &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+    &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
     &#34;orga&#34;: &#34;Hugo Community&#34;,
     &#34;orgaemail&#34;: &#34;contact@gohugo.io&#34;,
     &#34;outputs&#34;: [
@@ -435,7 +435,7 @@
   &#34;enddate&#34;: &#34;2026-09-15T17:00:00&#34;,
   &#34;externalurl&#34;: &#34;https://gohugo.io/conference/2026/&#34;,
   &#34;iscjklanguage&#34;: false,
-  &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;orga&#34;: &#34;Hugo Community&#34;,
   &#34;orgaemail&#34;: &#34;contact@gohugo.io&#34;,
   &#34;outputs&#34;: [

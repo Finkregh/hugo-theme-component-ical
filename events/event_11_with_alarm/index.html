@@ -202,39 +202,39 @@
 </ol>
 <p>The alarms are configured in the front matter and will be included in the generated iCalendar file.</p>
 <p>Front matter:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">title</span>: <span style="color:#e6db74">&#34;Meeting with Alarm Reminders&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">startDate</span>: <span style="color:#e6db74">&#34;2025-01-15T14:00:00&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">endDate</span>: <span style="color:#e6db74">&#34;2025-01-15T15:30:00&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">location</span>: <span style="color:#e6db74">&#34;Conference Room A&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">orga</span>: <span style="color:#e6db74">&#34;John Doe&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">orgaEmail</span>: <span style="color:#e6db74">&#34;john.doe@example.com&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">alarms</span>:
-</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;DISPLAY&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">trigger</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT15M&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Meeting starts in 15 minutes&#34;</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
-</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;EMAIL&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">trigger</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT1H&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Don&#39;t forget about the meeting in 1 hour&#34;</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Meeting Reminder&#34;</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">attendee</span>:
-</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">email</span>: <span style="color:#e6db74">&#34;john.doe@example.com&#34;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">commonName</span>: <span style="color:#e6db74">&#34;John Doe&#34;</span>
-</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">email</span>: <span style="color:#e6db74">&#34;jane.smith@example.com&#34;</span>
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">commonName</span>: <span style="color:#e6db74">&#34;Jane Smith&#34;</span>
-</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;AUDIO&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">trigger</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT5M&#34;</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">attach</span>:
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">uri</span>: <span style="color:#e6db74">&#34;file:///System/Library/Sounds/Glass.aiff&#34;</span>
-</span></span><span style="display:flex;"><span>      <span style="color:#f92672">mediaType</span>: <span style="color:#e6db74">&#34;audio/aiff&#34;</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-yaml" data-lang="yaml"><span style="display:flex"><span><span style="color:#f92672">title</span>: <span style="color:#e6db74">&#34;Meeting with Alarm Reminders&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">startDate</span>: <span style="color:#e6db74">&#34;2025-01-15T14:00:00&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">endDate</span>: <span style="color:#e6db74">&#34;2025-01-15T15:30:00&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">location</span>: <span style="color:#e6db74">&#34;Conference Room A&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">orga</span>: <span style="color:#e6db74">&#34;John Doe&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">orgaEmail</span>: <span style="color:#e6db74">&#34;john.doe@example.com&#34;</span>
+</span></span><span style="display:flex"><span><span style="color:#f92672">alarms</span>:
+</span></span><span style="display:flex"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;DISPLAY&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">trigger</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT15M&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">description</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Meeting starts in 15 minutes&#34;</span>
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
+</span></span><span style="display:flex"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;EMAIL&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">trigger</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT1H&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">description</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Don&#39;t forget about the meeting in 1 hour&#34;</span>
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">summary</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">text</span>: <span style="color:#e6db74">&#34;Meeting Reminder&#34;</span>
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">lang</span>: <span style="color:#e6db74">&#34;en&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">attendee</span>:
+</span></span><span style="display:flex"><span>      - <span style="color:#f92672">email</span>: <span style="color:#e6db74">&#34;john.doe@example.com&#34;</span>
+</span></span><span style="display:flex"><span>        <span style="color:#f92672">commonName</span>: <span style="color:#e6db74">&#34;John Doe&#34;</span>
+</span></span><span style="display:flex"><span>      - <span style="color:#f92672">email</span>: <span style="color:#e6db74">&#34;jane.smith@example.com&#34;</span>
+</span></span><span style="display:flex"><span>        <span style="color:#f92672">commonName</span>: <span style="color:#e6db74">&#34;Jane Smith&#34;</span>
+</span></span><span style="display:flex"><span>  - <span style="color:#f92672">action</span>: <span style="color:#e6db74">&#34;AUDIO&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">trigger</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">duration</span>: <span style="color:#e6db74">&#34;-PT5M&#34;</span>
+</span></span><span style="display:flex"><span>    <span style="color:#f92672">attach</span>:
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">uri</span>: <span style="color:#e6db74">&#34;file:///System/Library/Sounds/Glass.aiff&#34;</span>
+</span></span><span style="display:flex"><span>      <span style="color:#f92672">mediaType</span>: <span style="color:#e6db74">&#34;audio/aiff&#34;</span>
 </span></span></code></pre></div>
 
 
@@ -424,7 +424,7 @@
       Debug dump of <code>.Page</code> (page object in the template context):
       <pre>{
   &#34;Date&#34;: &#34;0001-01-01T00:00:00Z&#34;,
-  &#34;Lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;Lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;PublishDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;ExpiryDate&#34;: &#34;0001-01-01T00:00:00Z&#34;,
   &#34;BundleType&#34;: &#34;&#34;,
@@ -514,7 +514,7 @@
     &#34;draft&#34;: false,
     &#34;enddate&#34;: &#34;2025-01-15T15:30:00&#34;,
     &#34;iscjklanguage&#34;: false,
-    &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+    &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
     &#34;location&#34;: &#34;Conference Room A&#34;,
     &#34;orga&#34;: &#34;John Doe&#34;,
     &#34;orgaemail&#34;: &#34;john.doe@example.com&#34;,
@@ -579,7 +579,7 @@
   &#34;draft&#34;: false,
   &#34;enddate&#34;: &#34;2025-01-15T15:30:00&#34;,
   &#34;iscjklanguage&#34;: false,
-  &#34;lastmod&#34;: &#34;2026-12-17T12:09:42&#43;01:00&#34;,
+  &#34;lastmod&#34;: &#34;2026-12-23T21:20:08&#43;01:00&#34;,
   &#34;location&#34;: &#34;Conference Room A&#34;,
   &#34;orga&#34;: &#34;John Doe&#34;,
   &#34;orgaemail&#34;: &#34;john.doe@example.com&#34;,
